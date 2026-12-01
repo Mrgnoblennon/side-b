@@ -6,16 +6,15 @@
 <!-- the main event -->
 <main>
 
-    <!-- hero section -->
+    <!-- original homepage hero -->
     <section id="hero">
         <h2>Discover the sound.</h2>
         <p>Explore the artist.</p>
-
-        <img
-            src="{{ url_for('static', filename=artists[1].image) }}"
-            alt="{{ artists[1].name }}"
-            onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}';"
-        >
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+               aria-label="SIDE B artist montage">
+            <source src="{{ url_for('static', filename='videos/hero.mp4') }}" type="video/mp4">
+            Your browser does not support background video.
+        </video>
     </section>
 
     <!-- featured artists -->

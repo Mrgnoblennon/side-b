@@ -1,11 +1,20 @@
 # import flask class
-from flask import Flask, render_template, url_for, request, abort, session, redirect, flash
+from flask import (
+    Flask,
+    render_template,
+    url_for,
+    request,
+    abort,
+    session,
+    redirect,
+    flash,
+)
 import os
 
 # initialise flask application
 app = Flask(__name__)
 # Set SIDE_B_SECRET_KEY in production to keep carts valid across restarts.
-app.secret_key = os.environ.get('SIDE_B_SECRET_KEY', 'side-b-local-development-only')
+app.secret_key = os.environ.get("SIDE_B_SECRET_KEY", "side-b-local-development-only")
 
 
 # SIDE B. sample artist catalogue (AUD). Replace sample prices and stock as needed.
@@ -1783,9 +1792,16 @@ def merch_shop():
     elif selected_sort == "name_asc":
         products.sort(key=lambda p: p["name"].casefold())
 
-    return render_template("shop.html", products=products, categories=categories,
-                           artist_names=artist_names, selected_category=selected_category,
-                           selected_artist=selected_artist, selected_sort=selected_sort)
+    return render_template(
+        "shop.html",
+        products=products,
+        categories=categories,
+        artist_names=artist_names,
+        selected_category=selected_category,
+        selected_artist=selected_artist,
+        selected_sort=selected_sort,
+    )
+
 
 # individual product page
 @app.route("/shop/<int:product_id>")
@@ -1812,9 +1828,7 @@ def product_detail(product_id):
     ][:4]
 
     return render_template(
-        "product.html",
-        product=product,
-        related_products=related_products
+        "product.html", product=product, related_products=related_products
     )
 
 
@@ -1827,7 +1841,14 @@ def cart_details():
         product = catalogue.get(str(entry.get("product_id")))
         if not product:
             continue
-        variant = next((v for v in product.get("variants", []) if str(v["id"]) == str(entry.get("variant_id"))), None)
+        variant = next(
+            (
+                v
+                for v in product.get("variants", [])
+                if str(v["id"]) == str(entry.get("variant_id"))
+            ),
+            None,
+        )
         if product.get("variants") and variant is None:
             continue
         stock = int(variant["stock"] if variant else product.get("stock", 0))
@@ -1836,10 +1857,22 @@ def cart_details():
             continue
         price = float(product["price"])
         subtotal += price * quantity
-        label = " · ".join(str(variant[k]) for k in ("size", "colour", "edition", "fit", "finish", "option") if variant and variant.get(k))
-        items.append({"product": product, "variant": variant, "variant_label": label,
-                      "quantity": quantity, "stock": stock, "line_total": price * quantity,
-                      "variant_id": entry.get("variant_id", "")})
+        label = " · ".join(
+            str(variant[k])
+            for k in ("size", "colour", "edition", "fit", "finish", "option")
+            if variant and variant.get(k)
+        )
+        items.append(
+            {
+                "product": product,
+                "variant": variant,
+                "variant_label": label,
+                "quantity": quantity,
+                "stock": stock,
+                "line_total": price * quantity,
+                "variant_id": entry.get("variant_id", ""),
+            }
+        )
     return items, round(subtotal, 2)
 
 
@@ -1856,7 +1889,9 @@ def add_to_cart():
     product = next((p for p in get_products() if str(p["id"]) == product_id), None)
     if not product:
         abort(404)
-    variant = next((v for v in product.get("variants", []) if str(v["id"]) == variant_id), None)
+    variant = next(
+        (v for v in product.get("variants", []) if str(v["id"]) == variant_id), None
+    )
     if product.get("variants") and variant is None:
         flash("Please select a valid option.")
         return redirect(url_for("product_detail", product_id=product["id"]))
@@ -1866,7 +1901,15 @@ def add_to_cart():
         quantity = 0
     stock = int(variant["stock"] if variant else product.get("stock", 0))
     cart = list(session.get("cart", []))
-    existing = next((item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id), None)
+    existing = next(
+        (
+            item
+            for item in cart
+            if str(item["product_id"]) == product_id
+            and str(item.get("variant_id", "")) == variant_id
+        ),
+        None,
+    )
     current = int(existing["quantity"]) if existing else 0
     if quantity < 1 or current + quantity > stock:
         flash("Invalid quantity or not enough stock available.")
@@ -1874,7 +1917,9 @@ def add_to_cart():
     if existing:
         existing["quantity"] += quantity
     else:
-        cart.append({"product_id": product_id, "variant_id": variant_id, "quantity": quantity})
+        cart.append(
+            {"product_id": product_id, "variant_id": variant_id, "quantity": quantity}
+        )
     session["cart"] = cart
     flash("Added to cart.")
     return redirect(url_for("view_cart"))
@@ -1887,7 +1932,9 @@ def update_cart():
     product = next((p for p in get_products() if str(p["id"]) == product_id), None)
     if not product:
         abort(404)
-    variant = next((v for v in product.get("variants", []) if str(v["id"]) == variant_id), None)
+    variant = next(
+        (v for v in product.get("variants", []) if str(v["id"]) == variant_id), None
+    )
     if product.get("variants") and variant is None:
         abort(400)
     try:
@@ -1896,7 +1943,12 @@ def update_cart():
         quantity = -1
     stock = int(variant["stock"] if variant else product.get("stock", 0))
     cart = list(session.get("cart", []))
-    matching = [item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id]
+    matching = [
+        item
+        for item in cart
+        if str(item["product_id"]) == product_id
+        and str(item.get("variant_id", "")) == variant_id
+    ]
     if not matching:
         abort(404)
     if quantity == 0:
