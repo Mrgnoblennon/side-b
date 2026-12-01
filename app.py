@@ -7,6 +7,7 @@ import re
 import smtplib
 from order_email import send_order_confirmation
 from pathlib import Path
+from urllib.parse import urlsplit, quote
 from uuid import uuid4
 from werkzeug.utils import secure_filename
 from database import initialise_database, seed_products, load_products, place_order, load_order, list_orders, order_stats, update_product, seed_artists, load_artists, save_artist, create_product, set_archived, list_categories, category_details, create_category, archive_category, add_product_variant, edit_product_variant
@@ -15,6 +16,18 @@ from database import initialise_database, seed_products, load_products, place_or
 app = Flask(__name__)
 # set side_b_secret_key in production to keep carts valid across restarts.
 app.secret_key = os.environ.get('SIDE_B_SECRET_KEY', 'side-b-local-development-only')
+
+
+# resolve cloudinary urls and existing local image paths
+@app.template_global()
+def image_url(path):
+    if not path:
+        return url_for("static", filename="images/placeholders/product-placeholder.png")
+    path = str(path)
+    parsed = urlsplit(path)
+    if parsed.scheme == "https" and parsed.netloc == "res.cloudinary.com":
+        return quote(path, safe=":/?&=%#,+-._~")
+    return url_for("static", filename=path.lstrip("/"))
 
 
 from seed_data import artists as sample_artists
