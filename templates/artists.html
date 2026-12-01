@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<!-- usual HTML setup -->
+<!-- usual html setup -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +18,7 @@
         <h1>Explore Artists</h1>
 
         <div class="artist-grid">
+            {# loop through artists #}
             {% for artist in artists %}
         
                 <a href="{{ url_for('artist_page', slug=artist.slug) }}" class="artist-link">
@@ -25,7 +26,7 @@
                         <img
                             src="{{ url_for('static', filename=artist.portrait) }}"
                             alt="{{ artist.name }}"
-                            onerror="this.onerror=null; this.src='{{ url_for('static', filename='/images/placeholders/artist-placeholder.png') }}';"
+                            data-fallback="{{ url_for('static', filename='images/placeholders/artist-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                         >
         
                         <h3>{{ artist.name }}</h3>
