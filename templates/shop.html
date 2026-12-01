@@ -30,7 +30,7 @@
     </section>
 
     <!-- artist filter and sort -->
-    {# form for user input #}
+    {# send artist and sorting filters as url parameters #}
     <form class="shop-browse-controls" action="{{ url_for('merch_shop') }}" method="get">
         <input type="hidden" name="category" value="{{ selected_category }}">
         <label for="shopArtist">Artist</label>
