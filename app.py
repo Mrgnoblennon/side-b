@@ -68,7 +68,7 @@ def artists_page():
 @app.route("/artists/<slug>")
 def artist_page(slug):
 
-    # Find the artist matching the URL slug
+    # find the artist matching the url slug
     for artist in load_artists():
         
         # check if the artist slug matches the url
@@ -172,7 +172,7 @@ def product_detail(product_id):
     )
 
 
-# Cart stores only IDs and quantities; product details come from the catalogue.
+# cart stores only ids and quantities; product details come from the catalogue.
 def cart_details():
     catalogue = {str(p["id"]): p for p in get_products()}
     items = []
@@ -348,6 +348,7 @@ def checkout():
 @app.route("/order/<int:order_id>")
 # display the completed order
 def order_confirmation(order_id):
+    # only show the order confirmation to the session that placed it
     if session.get("last_order_id") != order_id:
         abort(404)
     order, items = load_order(order_id)
