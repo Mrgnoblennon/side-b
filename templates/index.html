@@ -32,7 +32,7 @@
             <a href="{{ url_for('artist_page', slug=artist.slug) }}" class="artist-link">
                 <div class="artist-card">
                     <img
-                    src="{{ url_for('static', filename=artist.portrait) }}"
+                    src="{{ image_url(artist.portrait) }}"
                     alt="{{ artist.name }}"
                     data-fallback="{{ url_for('static', filename='images/placeholders/artist-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                     >
@@ -57,7 +57,7 @@
                 {% if artist.merch %}
                 {% set product = artist.merch[0] %}
                 <div class="artist-card product-card">
-                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;">
+                    <img src="{{ image_url(product.image) }}" alt="{{ product.name }}" data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;">
                     <h3>{{ product.name }}</h3>
                     <p>${{ "%.2f"|format(product.price) }}</p>
                     <a href="{{ url_for('product_detail', product_id=product.id) }}">View Product</a>
