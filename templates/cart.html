@@ -26,14 +26,14 @@
                     <h2>{{ item.product.name }}</h2>
                     <p>{{ item.variant_label }}</p>
                     <p>${{ "%.2f"|format(item.product.price|float) }} each</p>
-                    {# form for user input #}
+                    {# submit the updated item quantity #}
                     <form action="{{ url_for('update_cart') }}" method="post" class="cart-update">
                         <input type="hidden" name="product_id" value="{{ item.product.id }}">
                         <input type="hidden" name="variant_id" value="{{ item.variant_id }}">
                         <label>Quantity <input type="number" name="quantity" min="1" max="{{ item.stock }}" value="{{ item.quantity }}" required></label>
                         <button type="submit" class="shop-filter">Update</button>
                     </form>
-                    {# form for user input #}
+                    {# remove the selected item from the cart #}
                     <form action="{{ url_for('update_cart') }}" method="post">
                         <input type="hidden" name="product_id" value="{{ item.product.id }}">
                         <input type="hidden" name="variant_id" value="{{ item.variant_id }}">

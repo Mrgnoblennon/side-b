@@ -10,7 +10,7 @@
     {# cart summary #}
     <section class="cart-summary">
       <h2>Add Category</h2>
-      {# form for user input #}
+      {# submit a new category name #}
       <form method="post" action="{{ url_for('admin_categories') }}" class="admin-search">
         <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
         <input type="text" name="name" required maxlength="100" placeholder="New category name" aria-label="Category name">
@@ -22,7 +22,8 @@
         {# loop through categories #}
         {% for category in categories %}
         <tr><td>{{ category.name }}</td><td>{{ category.product_count }}</td><td>{{ 'Archived' if category.archived else 'Active' }}</td>
-          <td><form class="admin-action-form" method="post" action="{{ url_for('admin_category_archive') }}" onsubmit="return confirm('Change this category status? Products and orders will be preserved.')">
+          {# archive or restore the category without deleting its products #}
+<td><form class="admin-action-form" method="post" action="{{ url_for('admin_category_archive') }}" onsubmit="return confirm('Change this category status? Products and orders will be preserved.')">
             <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
             <input type="hidden" name="name" value="{{ category.name }}">
             <input type="hidden" name="archived" value="{{ 0 if category.archived else 1 }}">

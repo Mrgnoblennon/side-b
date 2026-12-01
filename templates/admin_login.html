@@ -8,7 +8,7 @@
     {# loop through get_flashed_messages #}
     {% for message in get_flashed_messages() %}<p class="cart-notice" role="alert">{{ message }}</p>{% endfor %}
     {% if not configured %}<p>Admin access is disabled. Set SIDE_B_ADMIN_PASSWORD before starting Flask.</p>{% endif %}
-    {# form for user input #}
+    {# submit the password for server-side authentication #}
     <form method="post" class="checkout-form">
       <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
       <button type="submit" class="product-add-cart" {% if not configured %}disabled{% endif %}>Log In</button>

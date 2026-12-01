@@ -63,7 +63,7 @@
             {% if product.colour %}<p class="product-description"><strong>Colour:</strong> {{ product.colour }}</p>{% endif %}
 
             <!-- product options -->
-            {# form for user input #}
+            {# submit the selected product, variant and quantity to the cart #}
             <form id="productForm" method="post" action="{{ url_for('add_to_cart') }}">
 
                 <input type="hidden" name="product_id" value="{{ product.id }}">
@@ -75,7 +75,7 @@
                     <select id="productVariant" name="variant" required>
                         <option value="">Select an option</option>
 
-                        {# loop through product.variants #}
+                        {# list product options and disable unavailable variants #}
                         {% for variant in product.variants %}
                         <option value="{{ variant.id }}"
                                 data-stock="{{ variant.stock | default(0) }}"
