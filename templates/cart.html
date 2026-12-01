@@ -19,7 +19,7 @@
             {% for item in items %}
             <article class="cart-item">
                 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
-                    <img src="{{ url_for('static', filename=item.product.image) }}" alt="{{ item.product.name }}">
+                    <img src="{{ image_url(item.product.image) }}" alt="{{ item.product.name }}">
                 </a>
                 <div class="cart-item-info">
                     <p class="shop-card-artist">{{ item.product.artist }}</p>
