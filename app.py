@@ -13,7 +13,7 @@ from database import initialise_database, seed_products, load_products, place_or
 
 # initialise flask application
 app = Flask(__name__)
-# Set SIDE_B_SECRET_KEY in production to keep carts valid across restarts.
+# set side_b_secret_key in production to keep carts valid across restarts.
 app.secret_key = os.environ.get('SIDE_B_SECRET_KEY', 'side-b-local-development-only')
 
 
@@ -22,6 +22,7 @@ from seed_data import artists as sample_artists
 @app.route("/")
 # define route function that will handle reququests
 def home():
+    # display featured artists and their merchandise
     # sends a response back to the browser
     catalogue = load_artists()
     products = get_products()
@@ -34,13 +35,15 @@ def home():
 
 @app.route("/artists")
 def artists_page():
+    # display all active artists
     return render_template("artists.html", artists=load_artists())
 
 
 @app.route("/artists/<slug>")
 def artist_page(slug):
 
-    # Find the artist matching the URL slug
+    # find the artist matching the url
+    # find the artist matching the url slug
     for artist in load_artists():
         if artist["slug"] == slug:
             artist["merch"] = [p for p in get_products() if p["artist_id"] == artist["id"]]
@@ -51,16 +54,18 @@ def artist_page(slug):
 
 @app.context_processor
 def shared_navigation():
+    # make the cart quantity available to all templates
     return {"cart_count": sum(max(0, int(item.get("quantity", 0))) for item in session.get("cart", []) if str(item.get("quantity", "")).isdigit())}
 
 
-# Initialise and seed the SQLite catalogue on first startup only.
+# initialise and seed the sqlite catalogue on first startup only.
 initialise_database()
 seed_products(sample_artists)
 seed_artists(sample_artists)
 
 
 def get_products(include_archived=False):
+    # load products and attach artist names
     products = load_products(include_archived=include_archived)
     artist_names = {artist["id"]: artist["name"] for artist in load_artists(include_archived=True)}
     for product in products:
@@ -71,13 +76,16 @@ def get_products(include_archived=False):
 # merch shop page
 @app.route("/shop")
 def merch_shop():
+    # filter and sort merchandise
     products = get_products()
     categories = [c for c in list_categories() if any(p["category"].casefold() == c.casefold() for p in products)]
     artist_names = sorted(set(p["artist"] for p in products))
+    # retrieve the selected filters from the url
     selected_category = request.args.get("category", "All")
     selected_artist = request.args.get("artist", "All")
     selected_sort = request.args.get("sort", "default")
 
+    # reset invalid filter values
     if selected_category not in categories:
         selected_category = "All"
     if selected_artist not in artist_names:
@@ -85,11 +93,13 @@ def merch_shop():
     if selected_sort not in ("default", "price_asc", "price_desc", "name_asc"):
         selected_sort = "default"
 
+    # apply the selected filters
     if selected_category != "All":
         products = [p for p in products if p["category"] == selected_category]
     if selected_artist != "All":
         products = [p for p in products if p["artist"] == selected_artist]
 
+    # sort the products by price or name
     if selected_sort == "price_asc":
         products.sort(key=lambda p: float(p["price"]))
     elif selected_sort == "price_desc":
@@ -104,6 +114,7 @@ def merch_shop():
 # individual product page
 @app.route("/shop/<int:product_id>")
 def product_detail(product_id):
+    # display a product and related merchandise
     products = get_products()
 
     # find the product using its id
@@ -132,11 +143,13 @@ def product_detail(product_id):
     )
 
 
-# Cart stores only IDs and quantities; product details come from the catalogue.
+# cart stores only ids and quantities; product details come from the catalogue.
 def cart_details():
+    # calculate cart quantities and totals using current stock
     catalogue = {str(p["id"]): p for p in get_products()}
     items = []
     subtotal = 0.0
+    # loop through items saved in the session
     for entry in session.get("cart", []):
         product = catalogue.get(str(entry.get("product_id")))
         if not product:
@@ -144,6 +157,7 @@ def cart_details():
         variant = next((v for v in product.get("variants", []) if str(v["id"]) == str(entry.get("variant_id"))), None)
         if product.get("variants") and variant is None:
             continue
+        # get the available stock for the product or variant
         stock = int(variant["stock"] if variant else product.get("stock", 0))
         quantity = min(max(1, int(entry.get("quantity", 1))), stock)
         if stock <= 0:
@@ -159,12 +173,14 @@ def cart_details():
 
 @app.route("/cart")
 def view_cart():
+    # display the shopping cart
     items, subtotal = cart_details()
     return render_template("cart.html", items=items, subtotal=subtotal)
 
 
 @app.route("/cart/add", methods=["POST"])
 def add_to_cart():
+    # validate stock and add the selected item to the session
     product_id = request.form.get("product_id", "")
     variant_id = request.form.get("variant", "")
     product = next((p for p in get_products() if str(p["id"]) == product_id), None)
@@ -178,13 +194,16 @@ def add_to_cart():
         quantity = int(request.form.get("quantity", "1"))
     except ValueError:
         quantity = 0
+    # get the available stock for the product or variant
     stock = int(variant["stock"] if variant else product.get("stock", 0))
     cart = list(session.get("cart", []))
     existing = next((item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id), None)
     current = int(existing["quantity"]) if existing else 0
+    # prevent quantities exceeding available stock
     if quantity < 1 or current + quantity > stock:
         flash("Invalid quantity or not enough stock available.")
         return redirect(url_for("product_detail", product_id=product["id"]))
+    # increase the quantity or add a new cart item
     if existing:
         existing["quantity"] += quantity
     else:
@@ -196,6 +215,7 @@ def add_to_cart():
 
 @app.route("/cart/update", methods=["POST"])
 def update_cart():
+    # update or remove a cart item
     product_id = request.form.get("product_id", "")
     variant_id = request.form.get("variant_id", "")
     product = next((p for p in get_products() if str(p["id"]) == product_id), None)
@@ -208,11 +228,13 @@ def update_cart():
         quantity = int(request.form.get("quantity", "0"))
     except ValueError:
         quantity = -1
+    # get the available stock for the product or variant
     stock = int(variant["stock"] if variant else product.get("stock", 0))
     cart = list(session.get("cart", []))
     matching = [item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id]
     if not matching:
         abort(404)
+    # remove the item when the quantity is zero
     if quantity == 0:
         cart = [item for item in cart if item not in matching]
     elif 1 <= quantity <= stock:
@@ -224,26 +246,30 @@ def update_cart():
     return redirect(url_for("view_cart"))
 
 
-# Simulated checkout: no payment details are collected.
+# simulated checkout: no payment details are collected.
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
+    # validate customer details and save the order
     items, subtotal = cart_details()
     if not session.get("cart") or not items:
         flash("Add something to your cart before checking out.")
         return redirect(url_for("view_cart"))
     if request.method == "POST":
+        # retrieve customer details from the form
         customer = {key: request.form.get(key, "").strip() for key in ("name", "email", "phone", "suburb")}
-        # Validate on the server too: browser-side required/type checks can be bypassed.
+        # validate on the server too: browser-side required/type checks can be bypassed.
         errors = []
         if not 2 <= len(customer["name"]) <= 100 or not re.fullmatch(r"[\w .,'’\-]+", customer["name"], re.UNICODE):
             errors.append("Enter a valid full name (2–100 characters).")
         if len(customer["email"]) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", customer["email"]):
             errors.append("Enter a valid email address.")
+        # remove non numeric characters from the phone number
         phone_digits = re.sub(r"\D", "", customer["phone"])
         if not re.fullmatch(r"[+\d() .\-]+", customer["phone"]) or not 8 <= len(phone_digits) <= 15:
             errors.append("Enter a valid phone number (8–15 digits).")
         if not 2 <= len(customer["suburb"]) <= 100 or not re.fullmatch(r"[\w .,'’\-]+", customer["suburb"], re.UNICODE):
             errors.append("Enter a valid suburb (2–100 characters).")
+        # display validation errors to the customer
         if errors:
             for error in errors:
                 flash(error)
@@ -253,7 +279,7 @@ def checkout():
             except ValueError as exc:
                 flash(str(exc))
                 return redirect(url_for("view_cart"))
-            # Save the order before sending; email failure must not undo checkout.
+            # save the order before sending; email failure must not undo checkout.
             email_status = "not_configured"
             try:
                 saved_order, saved_items = load_order(order_id)
@@ -262,6 +288,7 @@ def checkout():
             except (OSError, ValueError, smtplib.SMTPException) as exc:
                 app.logger.warning("Order %s confirmation email failed: %s", order_id, exc)
                 email_status = "failed"
+            # clear the cart after a successful order
             session.pop("cart", None)
             session["order_email_status"] = email_status
             session["last_order_id"] = order_id
@@ -271,6 +298,7 @@ def checkout():
 
 @app.route("/order/<int:order_id>")
 def order_confirmation(order_id):
+    # display the order belonging to this session
     if session.get("last_order_id") != order_id:
         abort(404)
     order, items = load_order(order_id)
@@ -280,13 +308,15 @@ def order_confirmation(order_id):
 
 
 
-# Admin access is disabled until SIDE_B_ADMIN_PASSWORD is configured.
+# admin access is disabled until side_b_admin_password is configured.
 def admin_authenticated():
+    # check if admin access is enabled and authenticated
     return bool(os.environ.get("SIDE_B_ADMIN_PASSWORD")) and session.get("admin_authenticated") is True
 
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
+    # validate the admin password and start an admin session
     if admin_authenticated():
         return redirect(url_for("admin_orders"))
     configured_password = os.environ.get("SIDE_B_ADMIN_PASSWORD", "")
@@ -295,6 +325,7 @@ def admin_login():
         if configured_password and hmac.compare_digest(supplied, configured_password):
             session.clear()
             session["admin_authenticated"] = True
+            # generate a token to protect admin forms
             session["admin_csrf"] = secrets.token_urlsafe(32)
             return redirect(url_for("admin_orders"))
         flash("Incorrect password, or admin access has not been configured.")
@@ -303,6 +334,7 @@ def admin_login():
 
 @app.route("/admin/logout", methods=["POST"])
 def admin_logout():
+    # check the security token and clear the session
     if not admin_authenticated():
         abort(403)
     if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
@@ -313,6 +345,7 @@ def admin_logout():
 
 @app.route("/admin/orders")
 def admin_orders():
+    # display orders and statistics
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     return render_template("admin_orders.html", orders=list_orders(), stats=order_stats())
@@ -320,6 +353,7 @@ def admin_orders():
 
 @app.route("/admin/orders/<int:order_id>")
 def admin_order_detail(order_id):
+    # display a selected order
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     order, items = load_order(order_id)
@@ -331,6 +365,7 @@ def admin_order_detail(order_id):
 
 @app.route("/admin/categories", methods=["GET", "POST"])
 def admin_categories():
+    # display and create categories
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     if request.method == "POST":
@@ -348,6 +383,7 @@ def admin_categories():
 
 @app.route("/admin/categories/archive", methods=["POST"])
 def admin_category_archive():
+    # archive or restore a category
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
@@ -362,6 +398,7 @@ def admin_category_archive():
 
 @app.route("/admin/products")
 def admin_products():
+    # display and search products including archived items
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     products = get_products(include_archived=True)
@@ -375,6 +412,7 @@ def admin_products():
 
 @app.route("/admin/products/<int:product_id>/edit", methods=["GET", "POST"])
 def admin_edit_product(product_id):
+    # update product details and stock
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     product = next((p for p in get_products(include_archived=True) if p["id"] == product_id), None)
@@ -399,6 +437,7 @@ def admin_edit_product(product_id):
 
 @app.route("/admin/products/<int:product_id>/variants/new", methods=["POST"])
 def admin_add_variant(product_id):
+    # add a product option
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
@@ -417,6 +456,7 @@ def admin_add_variant(product_id):
 
 @app.route("/admin/products/<int:product_id>/variants/<variant_id>/edit", methods=["POST"])
 def admin_edit_variant(product_id, variant_id):
+    # update a product option
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
@@ -433,17 +473,19 @@ def admin_edit_variant(product_id, variant_id):
     return redirect(url_for("admin_edit_product", product_id=product_id))
 
 
-# Images are saved as files, not database blobs. Only image types are accepted.
+# images are saved as files, not database blobs. only image types are accepted.
 UPLOAD_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 
 def store_image(upload, existing=""):
+    # validate and save uploaded images
     if not upload or not upload.filename:
         return existing
     extension = Path(secure_filename(upload.filename)).suffix.lower()
     if extension not in UPLOAD_EXTENSIONS:
         raise ValueError("Upload a JPG, PNG, WebP or GIF image.")
+    # check the actual file header
     header = upload.stream.read(32)
     upload.stream.seek(0)
     valid = (header.startswith(bytes.fromhex("ffd8ff")) and extension in {".jpg", ".jpeg"}) or (
@@ -452,8 +494,10 @@ def store_image(upload, existing=""):
         header.startswith(b"RIFF") and header[8:12] == b"WEBP" and extension == ".webp")
     if not valid:
         raise ValueError("That file is not a recognised image.")
+    # create the upload folder if needed
     folder = Path(app.static_folder) / "images" / "uploads"
     folder.mkdir(parents=True, exist_ok=True)
+    # generate a unique image filename
     filename = uuid4().hex + extension
     upload.save(folder / filename)
     return "images/uploads/" + filename
@@ -461,6 +505,7 @@ def store_image(upload, existing=""):
 
 @app.route("/admin/artists")
 def admin_artists():
+    # display artists including archived artists
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     return render_template("admin_artists.html", artists=load_artists(include_archived=True))
@@ -469,6 +514,7 @@ def admin_artists():
 @app.route("/admin/artists/new", methods=["GET", "POST"])
 @app.route("/admin/artists/<int:artist_id>/edit", methods=["GET", "POST"])
 def admin_artist_form(artist_id=None):
+    # create or edit an artist and their images
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     artist = next((a for a in load_artists(include_archived=True) if a["id"] == artist_id), None)
@@ -499,6 +545,7 @@ def admin_artist_form(artist_id=None):
 
 @app.route("/admin/products/new", methods=["GET", "POST"])
 def admin_new_product():
+    # create a new merchandise product
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     if request.method == "POST":
@@ -519,6 +566,7 @@ def admin_new_product():
 
 @app.route("/admin/<kind>/<int:record_id>/archive", methods=["POST"])
 def admin_archive(kind, record_id):
+    # archive or restore an artist or product
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     if kind not in ("artists", "products"):
