@@ -38,6 +38,7 @@ nav a {
   text-decoration: none;
 }
 
+/* homepage hero layout */
 #hero {
   padding: 120px 6%;
   min-height: 60vh;
@@ -71,32 +72,32 @@ nav a {
   transform: translateY(-6px);
 }
 
-/* Grid layout for artists and products */
+/* grid layout for artists and products */
 .artist-grid, .product-grid {
   display: grid;
   gap: 24px;
 }
 
-/* Mobile - 1 column */
+/* mobile - 1 column */
 .artist-grid {
   grid-template-columns: 1fr;
 }
 
-/* Larger phones - 2 columns */
+/* larger phones - 2 columns */
 @media (min-width: 480px) {
   .artist-grid {
       grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Tablets - 3 columns */
+/* tablets - 3 columns */
 @media (min-width: 768px) {
   .artist-grid {
       grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Desktop - 4 columns */
+/* desktop - 4 columns */
 @media (min-width: 1200px) {
   .artist-grid {
       grid-template-columns: repeat(4, 1fr);
@@ -107,7 +108,7 @@ nav a {
   padding: 60px clamp(16px, 6vw, 100px);
 }
 
-/* Keep product grid responsive */
+/* keep product grid responsive */
 .product-grid {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
@@ -126,27 +127,27 @@ nav a {
     display: block;
 }
 
-/* More space between artist cards */
+/* more space between artist cards */
 .artist-grid {
   row-gap: 40px;
   column-gap: 24px;
 }
 
-/* Artist card */
+/* artist card */
 .artist-card {
   overflow: hidden;
   border-radius: 12px;
   background-color: var(--surface);
 }
 
-/* Artist name */
+/* artist name */
 .artist-card h3 {
   margin: 0;
   padding: 16px 16px 4px;
   font-size: 1.25rem;
 }
 
-/* Artist genre */
+/* artist genre */
 .artist-card p {
   margin: 0;
   padding: 0 16px 20px;
@@ -172,7 +173,7 @@ nav a {
   height: 100%;
 }
 
-/* Individual artist hero */
+/* individual artist hero */
 /* artist hero section */
 .artist-hero {
 
@@ -221,7 +222,7 @@ nav a {
   }
 }
 
-/* Text content */
+/* text content */
 .artist-hero-content {
   max-width: 650px;
 }
@@ -243,7 +244,7 @@ nav a {
   max-width: 550px;
 }
 
-/* Mobile */
+/* mobile */
 @media (max-width: 600px) {
   .artist-hero {
       min-height: 55vh;
@@ -266,6 +267,7 @@ footer {
     gap: 16px;
   }
 
+  /* homepage hero layout */
   #hero {
     width: 100%;
     min-width: 0;
@@ -482,7 +484,7 @@ footer {
   scrollbar-width: none;
 }
 
-/* hide scrollbar in Chrome and Safari */
+/* hide scrollbar in chrome and safari */
 .merch-carousel::-webkit-scrollbar {
   display: none;
 }
@@ -606,28 +608,30 @@ footer {
 }
 
 
-/* Consistent centred artist photography */
+/* consistent centred artist photography */
 .artist-card img,
 .gallery-image {
   object-fit: cover;
   object-position: 50% 50%;
 }
 
-/* Hero uses a CSS variable so the gradient remains visible. */
+/* hero uses a css variable so the gradient remains visible. */
 .artist-hero {
   background-position: center center;
   background-size: cover;
 }
 
-/* Homepage featured artist images */
+/* homepage featured artist images */
 #hero img {
   object-position: center center;
 }
 
-/* Shared navigation, homepage and footer */
+/* shared navigation, homepage and footer */
 header nav {align-items:center;flex-wrap:wrap}
+/* cart icon and quantity badge */
 .cart-nav {position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:28px}
 .cart-nav-count {position:absolute;top:-10px;right:-12px;background:var(--accent);color:#151419;border-radius:50%;min-width:19px;height:19px;padding:2px 5px;font-size:11px;text-align:center;font-weight:700}
+/* footer layout and links */
 .site-footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:36px 6%;margin-top:0;background:var(--surface)}
 .site-footer p,.site-footer small {color:#b9b4c0}
 .site-footer-links {display:flex;gap:18px;flex-wrap:wrap}
@@ -637,7 +641,7 @@ header nav {align-items:center;flex-wrap:wrap}
 .home-feature-link {display:inline-block;margin-top:12px;padding:13px 22px;border-radius:28px;background:var(--accent);color:#151419;text-decoration:none;font-weight:bold}
 @media(max-width:700px){.home-feature-hero{grid-template-columns:1fr}.site-footer{flex-direction:column;align-items:flex-start}header nav{justify-content:center}}
 
-/* Homepage: restore original editorial headline rather than oversized artist name */
+/* homepage: restore original editorial headline rather than oversized artist name */
 .home-editorial-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;padding:65px 6%!important;min-height:clamp(440px,55vh,680px)!important}
 .home-editorial-copy h2 {font-size:clamp(2.7rem,6vw,5.5rem)!important;line-height:1.05;max-width:620px;margin:16px 0!important}
 .home-editorial-copy p {margin:0 0 25px;font-size:clamp(1.1rem,2vw,1.5rem)}
@@ -645,7 +649,7 @@ header nav {align-items:center;flex-wrap:wrap}
 .home-editorial-image img {display:block;width:100%;height:clamp(280px,33vw,480px);object-fit:cover;object-position:center;border-radius:14px}
 .home-editorial-image span {position:absolute;left:18px;bottom:18px;padding:8px 13px;border-radius:30px;background:rgba(18,16,23,.8);font-size:.85rem}
 @media(max-width:700px){.home-editorial-hero{grid-template-columns:1fr;padding-top:48px!important;padding-bottom:48px!important;min-height:0!important}.home-editorial-image img{height:300px}}
-/* Artist carousel: make the entire action visible, not clipped at the card edge */
+/* artist carousel: make the entire action visible, not clipped at the card edge */
 .merch-card {display:flex;flex-direction:column}
 .merch-card>img {display:block;object-fit:contain;object-position:center;background:#f5f3ef}
 .merch-card-info {flex:1;padding:18px 20px 12px}
@@ -654,7 +658,8 @@ header nav {align-items:center;flex-wrap:wrap}
 .merch-card .merch-add-button {display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:auto;max-width:calc(100% - 40px);margin:12px 20px 22px;padding:12px 18px;text-decoration:none;line-height:1.25;border-radius:9px;box-sizing:border-box}
 .merch-card .merch-add-button:hover {filter:brightness(1.08)}
 
-/* Full-bleed homepage video hero */
+/* full-bleed homepage video hero */
+/* homepage hero layout */
 #hero {
   position: relative;
   width: 100%;
@@ -691,6 +696,7 @@ header nav {align-items:center;flex-wrap:wrap}
 #hero h2, #hero p { position: relative; z-index: 1; }
 #hero img { border-radius: 0; }
 @media (max-width: 600px) {
+  /* homepage hero layout */
   #hero { min-height: 85svh; }
   #hero .hero-video { object-position: center; }
 }
