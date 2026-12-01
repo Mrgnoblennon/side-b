@@ -211,7 +211,7 @@ artists = [
             {
                 "id": 12,
                 "artist_id": 2,
-                "name": "Mac DeMarco Salad Days Vinyl",
+                "name": "Mac DeMarco 2 Vinyl",
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Mac DeMarco.",
                 "price": 49.99,
@@ -229,7 +229,7 @@ artists = [
             {
                 "id": 13,
                 "artist_id": 2,
-                "name": "Mac DeMarco Salad Days Art Print",
+                "name": "Mac DeMarco Canned Soup Art Print",
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Mac DeMarco.",
                 "price": 24.99,
