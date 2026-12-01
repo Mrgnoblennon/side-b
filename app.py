@@ -488,7 +488,9 @@ def admin_edit_product(product_id):
         # store the existing stock for each product option
         variant_stock = {str(v["id"]): str(v["stock"]) for v in product["variants"]}
         try:
-            fields["image"] = store_image(request.files.get("image"), "" if request.form.get("remove_image") == "1" else (product.get("image") or ""))
+            # use the artist and selected category for the image folder
+            folder = product_image_folder(product["artist_id"], fields["category"])
+            fields["image"] = store_image(request.files.get("image"), "" if request.form.get("remove_image") == "1" else (product.get("image") or ""), folder=folder)
             # save the updated product details
             update_product(product_id, fields, variant_stock)
         except ValueError as exc:
@@ -547,8 +549,24 @@ UPLOAD_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 
+# build a safe folder name from a category
+def image_folder_name(value):
+    name = re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
+    if not name:
+        raise ValueError("Enter a valid image folder name.")
+    return name
+
+
+# find the artist folder for a product
+def product_image_folder(artist_id, category):
+    for artist in load_artists(include_archived=True):
+        if str(artist["id"]) == str(artist_id):
+            return f"side-b/images/artists/{image_folder_name(artist['slug'])}/merch/{image_folder_name(category)}"
+    raise ValueError("Select a valid artist.")
+
+
 # validate and upload images to cloudinary
-def store_image(upload, existing=""):
+def store_image(upload, existing="", folder="side-b/images/uploads"):
     if not upload or not upload.filename:
         return existing
     # get the file extension from the cleaned filename
@@ -575,7 +593,7 @@ def store_image(upload, existing=""):
     try:
         result = cloudinary.uploader.upload(
             upload.stream,
-            folder="side-b/images/uploads",
+            folder=folder,
             resource_type="image",
             overwrite=False
         )
@@ -612,8 +630,13 @@ def admin_artist_form(artist_id=None):
             fields = {key: request.form.get(key, "") for key in
                       ("name", "slug", "genre", "description", "biography")}
             fields["featured"] = request.form.get("featured") == "1"
-            fields["image"] = store_image(request.files.get("image"), "" if request.form.get("remove_image") == "1" else (artist["image"] if artist else ""))
-            fields["portrait"] = store_image(request.files.get("portrait"), "" if request.form.get("remove_portrait") == "1" else (artist["portrait"] if artist else ""))
+            # use the artist slug to organise image uploads
+            slug = fields["slug"].strip().lower()
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or len(slug) > 100:
+                raise ValueError("Enter a valid artist slug.")
+            folder = f"side-b/images/artists/{slug}"
+            fields["image"] = store_image(request.files.get("image"), "" if request.form.get("remove_image") == "1" else (artist["image"] if artist else ""), folder=f"{folder}/heroes")
+            fields["portrait"] = store_image(request.files.get("portrait"), "" if request.form.get("remove_portrait") == "1" else (artist["portrait"] if artist else ""), folder=f"{folder}/portraits")
             # get the current gallery images
             existing_gallery = list(artist["gallery"]) if artist else []
             # get the images selected for removal
@@ -621,7 +644,7 @@ def admin_artist_form(artist_id=None):
             # keep gallery images that have not been removed
             gallery = [path for path in existing_gallery if path not in removed]
             # add newly uploaded images to the gallery
-            gallery.extend(store_image(upload) for upload in request.files.getlist("gallery") if upload.filename)
+            gallery.extend(store_image(upload, folder=f"{folder}/gallery") for upload in request.files.getlist("gallery") if upload.filename)
             fields["gallery"] = gallery
             # save the new or updated artist to the database
             saved_id = save_artist(fields, artist_id)
@@ -646,7 +669,9 @@ def admin_new_product():
             # collect the submitted form values
             fields = {key: request.form.get(key, "") for key in
                       ("artist_id", "name", "category", "description", "price", "colour", "stock")}
-            fields["image"] = store_image(request.files.get("image"))
+            # use the selected artist and category for the image folder
+            folder = product_image_folder(fields["artist_id"], fields["category"])
+            fields["image"] = store_image(request.files.get("image"), folder=folder)
             # save the new product to the database
             product_id = create_product(fields)
         except ValueError as exc:
