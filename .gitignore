@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# sqlite database
+side_b.db
+side_b.db-journal
+side_b.db-wal
+side_b.db-shm
+
+# macos files
+.DS_Store
