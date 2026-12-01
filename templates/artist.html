@@ -4,6 +4,7 @@
 
 <main class="artist-detail-page">
 
+    {# artist hero #}
     <section class="artist-hero"
     style="--hero-image: url('{{ url_for('static', filename=artist.image) }}');"
     >
@@ -17,6 +18,7 @@
     </section>
 
     <!-- about the artist section -->
+    {# artist about #}
     <section class="artist-about">
 
       <div class="artist-about-content">
@@ -36,6 +38,7 @@
 
     
     <!-- artist gallery -->
+    {# artist gallery #}
     <section class="artist-gallery">
       <div class="artist-gallery-content">
 
@@ -43,6 +46,7 @@
           <h2>{{ artist.name }} Gallery</h2>
 
           <div class="gallery-grid">
+              {# loop through artist.gallery #}
               {% for image in artist.gallery %}
 
                   <img
@@ -50,7 +54,7 @@
                       alt="{{ artist.name }} gallery image"
                       class="gallery-image"
                       onclick="openGallery(this.src)"
-                      onerror="this.onerror=null; this.src='{{ url_for('static', filename='/images/placeholders/artist-placeholder.png') }}';"
+                      data-fallback="{{ url_for('static', filename='images/placeholders/artist-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                   >
 
               {% endfor %}
@@ -69,6 +73,7 @@
     </div>
         
     <!-- artist merchandise section -->
+    {# artist merch #}
     <section class="artist-merch">
 
         <div class="artist-merch-content">
@@ -96,6 +101,7 @@
             <!-- scrollable product container -->
             <div class="merch-carousel" id="merch-carousel">
 
+                {# loop through artist.get #}
                 {% for product in artist.get('merch', []) %}
 
                 <div class="merch-card">
@@ -104,7 +110,7 @@
                     <img
                         src="{{ url_for('static', filename=product.image) }}"
                         alt="{{ product.name }}"
-                        onerror="this.onerror=null; this.src='{{ url_for('static', filename='/images/placeholders/product-placeholder.png') }}';"
+                        data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                     >
 
                     <!-- product information -->

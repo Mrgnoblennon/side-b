@@ -1,7 +1,9 @@
 {% extends "base.html" %}{% block content %}
 <main class="shop-page"><section class="shop-hero"><p class="shop-eyebrow">SIDE-B STAFF</p><h1>Add Product</h1></section>
 <div class="admin-wrap"><div class="admin-top"><a class="shop-filter" href="{{ url_for('admin_products') }}">Back to Products</a></div>
+{# loop through get_flashed_messages #}
 {% for message in get_flashed_messages() %}<p class="cart-notice">{{ message }}</p>{% endfor %}
+{# cart summary #}
 <section class="cart-summary" style="max-width:720px"><form method="post" enctype="multipart/form-data" class="checkout-form">
 <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
 <label>Artist <select name="artist_id" required>{% for artist in artists %}<option value="{{ artist.id }}">{{ artist.name }}</option>{% endfor %}</select></label>

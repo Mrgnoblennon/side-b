@@ -5,6 +5,7 @@
 <main class="shop-page">
 
     <!-- shop heading -->
+    {# shop hero #}
     <section class="shop-hero">
         <p class="shop-eyebrow">SIDE-B COLLECTIONS</p>
         <h1>Merch Shop</h1>
@@ -12,12 +13,14 @@
     </section>
 
     <!-- category filters -->
+    {# shop filters #}
     <section class="shop-filters">
         <a href="{{ url_for('merch_shop', artist=selected_artist, sort=selected_sort) }}"
            class="shop-filter {% if selected_category == 'All' %}active{% endif %}">
             All
         </a>
 
+        {# loop through categories #}
         {% for category in categories %}
         <a href="{{ url_for('merch_shop', category=category, artist=selected_artist, sort=selected_sort) }}"
            class="shop-filter {% if selected_category == category %}active{% endif %}">
@@ -27,11 +30,13 @@
     </section>
 
     <!-- artist filter and sort -->
+    {# form for user input #}
     <form class="shop-browse-controls" action="{{ url_for('merch_shop') }}" method="get">
         <input type="hidden" name="category" value="{{ selected_category }}">
         <label for="shopArtist">Artist</label>
         <select id="shopArtist" name="artist">
             <option value="All">All Artists</option>
+            {# loop through artist_names #}
             {% for artist_name in artist_names %}
             <option value="{{ artist_name }}" {% if selected_artist == artist_name %}selected{% endif %}>{{ artist_name }}</option>
             {% endfor %}
@@ -49,8 +54,10 @@
     <p class="shop-results-count">{{ products | length }} products found</p>
 
     <!-- product grid -->
+    {# shop grid #}
     <section class="shop-grid">
 
+        {# loop through products #}
         {% for product in products %}
         <article class="shop-card">
 
@@ -60,7 +67,7 @@
                 {% if product.image %}
                 <img src="{{ url_for('static', filename=product.image) }}"
                      alt="{{ product.name }}"
-                     onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}';"
+                     data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                      >
                 {% else %}
                 <div class="shop-no-image">SIDE-B</div>

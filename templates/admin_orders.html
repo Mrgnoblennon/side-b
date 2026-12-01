@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
 <main class="shop-page">
+  {# shop hero #}
   <section class="shop-hero"><p class="shop-eyebrow">SIDE-B STAFF</p><h1>Order Dashboard</h1><p>Simulated checkout orders saved in SQLite.</p></section>
   <div class="admin-wrap">
     <div class="admin-top"><h2>Overview</h2><a href="{{ url_for('admin_products') }}" class="shop-filter">Manage Products</a><a href="{{ url_for('admin_artists') }}" class="shop-filter">Manage Artists</a>
+      {# form for user input #}
       <form action="{{ url_for('admin_logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}"><button type="submit" class="admin-logout">Log Out</button></form>
     </div>
     <div class="admin-stat-grid">
       <div class="cart-summary"><h3>Total Orders</h3><strong>{{ stats.order_count }}</strong></div>
       <div class="cart-summary"><h3>Simulated Sales</h3><strong>${{ "%.2f"|format(stats.revenue_cents / 100) }}</strong></div>
     </div>
+    {# cart summary #}
     <section class="cart-summary">
       <h2>Recent Orders</h2>
       {% if orders %}

@@ -1,4 +1,4 @@
-# SIDE B. sample artist catalogue (AUD). Replace sample prices and stock as needed.
+# side b. sample artist catalogue (aud). replace sample prices and stock as needed.
 artists = [
     {
         "id": 1,

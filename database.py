@@ -7,6 +7,7 @@ DB_PATH = Path(__file__).resolve().parent / "side_b.db"
 
 
 def connect():
+    # connect to the sqlite database
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
@@ -14,6 +15,7 @@ def connect():
 
 
 def initialise_database():
+    # create the database tables if needed
     with connect() as db:
         db.executescript("""
             CREATE TABLE IF NOT EXISTS artists (
@@ -89,6 +91,7 @@ def initialise_database():
 
 
 def set_archived(kind, record_id, archived):
+    # update the archive status of a record
     if kind not in ("artists", "products"):
         raise ValueError("Invalid catalogue type.")
     with connect() as db:
@@ -98,6 +101,7 @@ def set_archived(kind, record_id, archived):
 
 
 def list_categories(include_archived=False):
+    # retrieve available categories
     with connect() as db:
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
@@ -106,6 +110,7 @@ def list_categories(include_archived=False):
 
 
 def category_details():
+    # retrieve category details
     with connect() as db:
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
@@ -117,6 +122,7 @@ def category_details():
 
 
 def create_category(name):
+    # add a new category
     name = name.strip()
     if not name or len(name) > 100:
         raise ValueError("Category name must be between 1 and 100 characters.")
@@ -127,6 +133,7 @@ def create_category(name):
 
 
 def archive_category(name, archived):
+    # update the category archive status
     with connect() as db:
         result = db.execute("UPDATE categories SET archived=? WHERE name=?", (int(bool(archived)), name))
         if result.rowcount != 1:
@@ -134,6 +141,7 @@ def archive_category(name, archived):
 
 
 def place_order(customer, cart):
+    # save an order and update stock
     """Validate stock and write an order atomically. Returns its new ID."""
     from decimal import Decimal
     if not cart:
@@ -162,7 +170,7 @@ def place_order(customer, cart):
             label = " · ".join(str(variant[k]) for k in ("size", "edition", "fit", "finish", "option") if variant and variant[k])
             cents = int(Decimal(str(product["price"])) * 100)
             lines.append((product, variant_id, label, quantity, cents))
-        # Aggregate quantities for duplicate cart entries before stock changes.
+        # aggregate quantities for duplicate cart entries before stock changes.
         counts = {}
         for product, variant_id, _, quantity, _ in lines:
             key = (product["id"], variant_id)
@@ -189,6 +197,7 @@ def place_order(customer, cart):
 
 
 def load_order(order_id):
+    # retrieve an order and its items
     with connect() as db:
         order = db.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
         if not order:
@@ -198,6 +207,7 @@ def load_order(order_id):
 
 
 def seed_products(artists):
+    # populate the initial product catalogue
     """Import sample products once; never overwrite later DB edits."""
     initialise_database()
     with connect() as db:
@@ -207,7 +217,7 @@ def seed_products(artists):
             for product in artist.get("merch", []):
                 variants = product.get("variants", [])
                 colours = {v["colour"] for v in variants if v.get("colour")}
-                # Only a shared colour can be represented by one product.
+                # only a shared colour can be represented by one product.
                 colour = product.get("colour") or (next(iter(colours)) if len(colours) == 1 else None)
                 db.execute(
                     """INSERT INTO products
@@ -230,6 +240,7 @@ def seed_products(artists):
 
 
 def load_products(include_archived=False):
+    # retrieve products from the database
     """Return dictionaries compatible with the existing Flask templates/cart."""
     with connect() as db:
         products = [dict(row) for row in db.execute("SELECT * FROM products ORDER BY id" if include_archived else "SELECT * FROM products WHERE archived=0 AND artist_id IN (SELECT id FROM artists WHERE archived=0) ORDER BY id")]
@@ -242,6 +253,7 @@ def load_products(include_archived=False):
 
 
 def list_orders():
+    # retrieve saved orders
     """Newest orders first, with a count of purchased items."""
     with connect() as db:
         return [dict(row) for row in db.execute("""
@@ -254,6 +266,7 @@ def list_orders():
 
 
 def order_stats():
+    # calculate order statistics
     with connect() as db:
         row = db.execute("""
             SELECT COUNT(*) AS order_count,
@@ -264,6 +277,7 @@ def order_stats():
 
 
 def update_product(product_id, fields, variant_stock):
+    # update product details and variant stock
     """Persist editable product fields and stock in a single transaction."""
     from decimal import Decimal, InvalidOperation
     try:
@@ -296,6 +310,7 @@ def update_product(product_id, fields, variant_stock):
 
 
 def seed_artists(catalogue):
+    # populate the initial artist catalogue
     """One-time, non-destructive migration of existing artist dictionaries."""
     initialise_database()
     with connect() as db:
@@ -314,6 +329,7 @@ def seed_artists(catalogue):
 
 
 def load_artists(include_archived=False):
+    # retrieve artists from the database
     with connect() as db:
         artists = [dict(row) for row in db.execute("SELECT * FROM artists ORDER BY id" if include_archived else "SELECT * FROM artists WHERE archived=0 ORDER BY id")]
         for artist in artists:
@@ -323,6 +339,7 @@ def load_artists(include_archived=False):
 
 
 def save_artist(fields, artist_id=None):
+    # create or update an artist
     name = fields.get("name", "").strip()
     slug = fields.get("slug", "").strip().lower()
     if len(name) < 2 or len(name) > 200 or not slug or len(slug) > 100 or not __import__("re").fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
@@ -360,6 +377,7 @@ def save_artist(fields, artist_id=None):
 
 
 def create_product(fields):
+    # add a new product
     from decimal import Decimal, InvalidOperation
     try:
         artist_id = int(fields.get("artist_id", ""))
@@ -383,6 +401,7 @@ def create_product(fields):
 
 
 def add_product_variant(product_id, fields):
+    # add a product option
     """Add a stock-tracked option; retain existing variants for order history."""
     from uuid import uuid4
     try:
@@ -412,6 +431,7 @@ def add_product_variant(product_id, fields):
 
 
 def edit_product_variant(product_id, variant_id, fields):
+    # update an existing product option
     """Edit an existing option without changing its ID or historical order references."""
     try:
         stock = int(fields.get("stock", ""))

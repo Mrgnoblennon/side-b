@@ -7,6 +7,7 @@
 <main>
 
     <!-- original homepage hero -->
+    {# hero #}
     <section id="hero">
         <h2>Discover the sound.</h2>
         <p>Explore the artist.</p>
@@ -18,12 +19,14 @@
     </section>
 
     <!-- featured artists -->
+    {# artists #}
     <section id="artists">
         <h2>Featured Artists</h2>
 
         <div class="artist-grid">
 
             <!-- show first 4 artists -->
+            {# loop through artists #}
             {% for artist in artists %}
 
             <a href="{{ url_for('artist_page', slug=artist.slug) }}" class="artist-link">
@@ -31,7 +34,7 @@
                     <img
                     src="{{ url_for('static', filename=artist.portrait) }}"
                     alt="{{ artist.name }}"
-                    onerror="this.onerror=null; this.src='/static/images/placeholders/artist-placeholder.png';"
+                    data-fallback="{{ url_for('static', filename='images/placeholders/artist-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                     >
     
                     <h3>{{ artist.name }}</h3>
@@ -45,14 +48,16 @@
     </section>
 
     <!-- featured merchandise -->
+    {# merch #}
     <section id="merch">
         <h2>Featured Merchandise</h2>
         <div class="product-grid">
+            {# loop through artists #}
             {% for artist in artists[:4] %}
                 {% if artist.merch %}
                 {% set product = artist.merch[0] %}
                 <div class="artist-card product-card">
-                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" onerror="this.onerror=null; this.src='/static/images/placeholders/product-placeholder.png';">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;">
                     <h3>{{ product.name }}</h3>
                     <p>${{ "%.2f"|format(product.price) }}</p>
                     <a href="{{ url_for('product_detail', product_id=product.id) }}">View Product</a>

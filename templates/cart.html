@@ -1,17 +1,21 @@
 {% extends "base.html" %}
 {% block content %}
 <main class="shop-page">
+    {# shop hero #}
     <section class="shop-hero">
         <p class="shop-eyebrow">SIDE-B COLLECTIONS</p>
         <h1>Your Cart</h1>
         <p>Review your items before checkout.</p>
     </section>
+    {# loop through get_flashed_messages #}
     {% for message in get_flashed_messages() %}
     <p class="cart-notice" role="status">{{ message }}</p>
     {% endfor %}
     {% if items %}
     <div class="cart-layout">
+        {# cart items #}
         <section class="cart-items">
+            {# loop through items #}
             {% for item in items %}
             <article class="cart-item">
                 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
@@ -22,12 +26,14 @@
                     <h2>{{ item.product.name }}</h2>
                     <p>{{ item.variant_label }}</p>
                     <p>${{ "%.2f"|format(item.product.price|float) }} each</p>
+                    {# form for user input #}
                     <form action="{{ url_for('update_cart') }}" method="post" class="cart-update">
                         <input type="hidden" name="product_id" value="{{ item.product.id }}">
                         <input type="hidden" name="variant_id" value="{{ item.variant_id }}">
                         <label>Quantity <input type="number" name="quantity" min="1" max="{{ item.stock }}" value="{{ item.quantity }}" required></label>
                         <button type="submit" class="shop-filter">Update</button>
                     </form>
+                    {# form for user input #}
                     <form action="{{ url_for('update_cart') }}" method="post">
                         <input type="hidden" name="product_id" value="{{ item.product.id }}">
                         <input type="hidden" name="variant_id" value="{{ item.variant_id }}">
