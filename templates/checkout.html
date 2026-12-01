@@ -13,8 +13,9 @@
         {# cart summary #}
         <section class="cart-summary">
             <h2>Customer Details</h2>
-            {# form for user input #}
+            {# send customer details to the checkout route #}
             <form class="checkout-form" action="{{ url_for('checkout') }}" method="post">
+                {# retain submitted details if validation fails #}
                 <label>Full name <input name="name" minlength="2" maxlength="100" autocomplete="name" required value="{{ request.form.get('name', '') }}"></label>
                 <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required value="{{ request.form.get('email', '') }}"></label>
                 <label>Phone <input type="tel" name="phone" autocomplete="tel" inputmode="tel" minlength="8" maxlength="25" required value="{{ request.form.get('phone', '') }}"></label>
