@@ -9,6 +9,7 @@
         ← Back to Merch Shop
     </a>
 
+    {# product layout #}
     <section class="product-layout">
 
         <!-- product images -->
@@ -28,6 +29,7 @@
             {% if product.images %}
             <div class="product-thumbnails">
 
+                {# loop through product.images #}
                 {% for image in product.images %}
                 <button type="button"
                         class="product-thumbnail {% if loop.first %}active{% endif %}"
@@ -61,6 +63,7 @@
             {% if product.colour %}<p class="product-description"><strong>Colour:</strong> {{ product.colour }}</p>{% endif %}
 
             <!-- product options -->
+            {# form for user input #}
             <form id="productForm" method="post" action="{{ url_for('add_to_cart') }}">
 
                 <input type="hidden" name="product_id" value="{{ product.id }}">
@@ -72,6 +75,7 @@
                     <select id="productVariant" name="variant" required>
                         <option value="">Select an option</option>
 
+                        {# loop through product.variants #}
                         {% for variant in product.variants %}
                         <option value="{{ variant.id }}"
                                 data-stock="{{ variant.stock | default(0) }}"
@@ -116,6 +120,7 @@
 
             </form>
 
+            {# loop through get_flashed_messages #}
             {% for message in get_flashed_messages() %}<p class="product-cart-message">{{ message }}</p>{% endfor %}
             <p class="product-cart-message" id="cartMessage" aria-live="polite"></p>
 
@@ -130,12 +135,14 @@
 
     <!-- related merchandise -->
     {% if related_products %}
+    {# related products #}
     <section class="related-products">
 
         <h2>You Might Also Like</h2>
 
         <div class="shop-grid">
 
+            {# loop through related_products #}
             {% for item in related_products %}
             <article class="shop-card">
 
@@ -145,7 +152,7 @@
                     {% if item.image %}
                     <img src="{{ url_for('static', filename=item.image) }}"
                          alt="{{ item.name }}"
-                         onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}';"
+                         data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                          >
                          
                     {% else %}
