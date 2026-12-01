@@ -6,7 +6,7 @@
 
     {# artist hero #}
     <section class="artist-hero"
-    style="--hero-image: url('{{ url_for('static', filename=artist.image) }}');"
+    style="--hero-image: url('{{ image_url(artist.image) }}');"
     >
 
         <div class="artist-hero-content">
@@ -50,7 +50,7 @@
               {% for image in artist.gallery %}
 
                   <img
-                      src="{{ url_for('static', filename=image) }}"
+                      src="{{ image_url(image) }}"
                       alt="{{ artist.name }} gallery image"
                       class="gallery-image"
                       onclick="openGallery(this.src)"
@@ -108,7 +108,7 @@
 
                     <!-- product image -->
                     <img
-                        src="{{ url_for('static', filename=product.image) }}"
+                        src="{{ image_url(product.image) }}"
                         alt="{{ product.name }}"
                         data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                     >
