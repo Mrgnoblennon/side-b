@@ -12,6 +12,7 @@ from email.message import EmailMessage
 
 
 def send_order_confirmation(order, items):
+    # send an order confirmation using the configured email server
     """Send a confirmation; return False when SMTP is not configured."""
     keys = ("SIDE_B_SMTP_HOST", "SIDE_B_SMTP_USER", "SIDE_B_SMTP_PASSWORD", "SIDE_B_EMAIL_FROM")
     if not all(os.environ.get(key) for key in keys):
