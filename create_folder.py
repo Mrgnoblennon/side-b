@@ -1,7 +1,7 @@
 
 import os
 
-# all SIDE B. artists
+# all side b. artists
 artists = [
     "tame-impala",
     "mac-demarco",
