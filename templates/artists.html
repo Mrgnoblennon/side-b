@@ -24,7 +24,7 @@
                 <a href="{{ url_for('artist_page', slug=artist.slug) }}" class="artist-link">
                     <div class="artist-card">
                         <img
-                            src="{{ url_for('static', filename=artist.portrait) }}"
+                            src="{{ image_url(artist.portrait) }}"
                             alt="{{ artist.name }}"
                             data-fallback="{{ url_for('static', filename='images/placeholders/artist-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                         >
