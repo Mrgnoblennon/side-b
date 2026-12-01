@@ -1,11 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 <main class="shop-page">
+  {# shop hero #}
   <section class="shop-hero"><p class="shop-eyebrow">SIDE-B STAFF</p><h1>Edit Product</h1><p>{{ product.artist }} — {{ product.name }}</p></section>
   <div class="admin-wrap">
     <div class="admin-top"><a href="{{ url_for('admin_products') }}" class="shop-filter">Back to Products</a><a href="{{ url_for('product_detail', product_id=product.id) }}" class="shop-filter">View in Shop</a></div>
+    {# loop through get_flashed_messages #}
     {% for message in get_flashed_messages() %}<p class="cart-notice" role="status">{{ message }}</p>{% endfor %}
+    {# cart summary #}
     <section class="cart-summary" style="max-width:720px">
+      {# form for user input #}
       <form method="post" enctype="multipart/form-data" class="checkout-form">
         <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
         <label>Product name <input type="text" name="name" value="{{ product.name }}" maxlength="200" required></label>
@@ -30,7 +34,9 @@
       {% if product.variants %}
       <h2>Edit existing options</h2>
       <div class="admin-option-list">
+      {# loop through product.variants #}
       {% for variant in product.variants %}
+        {# form for user input #}
         <form method="post" action="{{ url_for('admin_edit_variant', product_id=product.id, variant_id=variant.id) }}" class="checkout-form admin-option-form">
           <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
           <h3>Option {{ loop.index }}</h3>
@@ -50,6 +56,7 @@
       {% endif %}
       <h2>Add a product option</h2>
       <p class="admin-edit-note">Enter a size, edition or another option. Each combination gets its own stock count. For example: size M, or edition Deluxe.</p>
+      {# form for user input #}
       <form method="post" action="{{ url_for('admin_add_variant', product_id=product.id) }}" class="checkout-form">
         <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
         <label>Size (optional) <input name="size" maxlength="100" placeholder="XS, S, M, L, XL, A4, A3"></label>
