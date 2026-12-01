@@ -18,7 +18,7 @@
             <div class="product-main-image">
                 {% if product.image %}
                 <img id="mainProductImage"
-                     src="{{ url_for('static', filename=product.image) }}"
+                     src="{{ image_url(product.image) }}"
                      alt="{{ product.name }}">
                 {% else %}
                 <div class="shop-no-image">SIDE-B</div>
@@ -33,9 +33,9 @@
                 {% for image in product.images %}
                 <button type="button"
                         class="product-thumbnail {% if loop.first %}active{% endif %}"
-                        data-image="{{ url_for('static', filename=image) }}">
+                        data-image="{{ image_url(image) }}">
 
-                    <img src="{{ url_for('static', filename=image) }}"
+                    <img src="{{ image_url(image) }}"
                          alt="{{ product.name }} image {{ loop.index }}">
                 </button>
                 {% endfor %}
@@ -150,7 +150,7 @@
                    class="shop-card-image">
 
                     {% if item.image %}
-                    <img src="{{ url_for('static', filename=item.image) }}"
+                    <img src="{{ image_url(item.image) }}"
                          alt="{{ item.name }}"
                          data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                          >
