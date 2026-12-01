@@ -65,7 +65,7 @@
                class="shop-card-image">
 
                 {% if product.image %}
-                <img src="{{ url_for('static', filename=product.image) }}"
+                <img src="{{ image_url(product.image) }}"
                      alt="{{ product.name }}"
                      data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                      >
