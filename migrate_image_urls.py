@@ -12,6 +12,7 @@ COLUMNS = [("artists", "image"), ("artists", "portrait"),
 
 
 def main():
+    # read cloudinary credentials from environment variables
     cloudinary.config(
         cloud_name=os.environ["CLOUDINARY_CLOUD_NAME"],
         api_key=os.environ["CLOUDINARY_API_KEY"],
@@ -21,6 +22,7 @@ def main():
     if not DB.is_file():
         raise SystemExit("Database not found. Initialise Side B first.")
     with sqlite3.connect(DB) as db:
+        # collect unique local image paths from the catalogue
         paths = set()
         for table, column in COLUMNS:
             for (path,) in db.execute(f"SELECT DISTINCT {column} FROM {table}"):
@@ -33,6 +35,7 @@ def main():
             if not image.is_relative_to(ROOT / "static") or not image.is_file():
                 print("Skipping missing or invalid image:", path)
                 continue
+            # preserve the original folder structure when uploading
             public_id = "side-b/" + relative.with_suffix("").as_posix()
             result = cloudinary.uploader.upload(
                 str(image), public_id=public_id, overwrite=False,
