@@ -23,6 +23,7 @@ def send_order_confirmation(order, items):
         raise ValueError("SIDE_B_SMTP_SECURITY must be 'starttls' or 'ssl'.")
     port = int(os.environ.get("SIDE_B_SMTP_PORT", "465" if security == "ssl" else "587"))
 
+    # build the confirmation email using the saved order
     message = EmailMessage()
     message["Subject"] = f"SIDE B. — Order #{order['id']} confirmation"
     message["From"] = os.environ["SIDE_B_EMAIL_FROM"]
@@ -36,6 +37,7 @@ def send_order_confirmation(order, items):
         "",
         "Your order:",
     ]
+    # include each purchased item and its total
     for item in items:
         label = item["product_name"]
         if item.get("variant_label"):
@@ -45,6 +47,7 @@ def send_order_confirmation(order, items):
     lines.extend(["", f"Total: AUD ${order['total_cents'] / 100:.2f}", "", "SIDE B."])
     message.set_content("\n".join(lines))
 
+    # connect to the email server using the configured encryption method
     context = ssl.create_default_context()
     host = os.environ["SIDE_B_SMTP_HOST"]
     if security == "ssl":
