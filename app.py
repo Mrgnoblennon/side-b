@@ -8,7 +8,9 @@ import smtplib
 from order_email import send_order_confirmation
 from pathlib import Path
 from urllib.parse import urlsplit, quote
-from uuid import uuid4
+import cloudinary
+import cloudinary.uploader
+from cloudinary.exceptions import Error as CloudinaryError
 from werkzeug.utils import secure_filename
 from database import initialise_database, seed_products, load_products, place_order, load_order, list_orders, order_stats, update_product, seed_artists, load_artists, save_artist, create_product, set_archived, list_categories, category_details, create_category, archive_category, add_product_variant, edit_product_variant
 
@@ -28,6 +30,15 @@ def image_url(path):
     if parsed.scheme == "https" and parsed.netloc == "res.cloudinary.com":
         return quote(path, safe=":/?&=%#,+-._~")
     return url_for("static", filename=path.lstrip("/"))
+
+
+# configure cloudinary using environment variables
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    secure=True
+)
 
 
 from seed_data import artists as sample_artists
@@ -531,12 +542,12 @@ def admin_edit_variant(product_id, variant_id):
     return redirect(url_for("admin_edit_product", product_id=product_id))
 
 
-# images are saved as files, not database blobs. only image types are accepted.
+# only image types are accepted and urls are saved in the database
 UPLOAD_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 
-# validate and save uploaded images
+# validate and upload images to cloudinary
 def store_image(upload, existing=""):
     if not upload or not upload.filename:
         return existing
@@ -554,12 +565,25 @@ def store_image(upload, existing=""):
         header.startswith(b"RIFF") and header[8:12] == b"WEBP" and extension == ".webp")
     if not valid:
         raise ValueError("That file is not a recognised image.")
-    folder = Path(app.static_folder) / "images" / "uploads"
-    folder.mkdir(parents=True, exist_ok=True)
-    filename = uuid4().hex + extension
-    # save the image to the uploads folder
-    upload.save(folder / filename)
-    return "images/uploads/" + filename
+    # check that cloudinary credentials are available
+    if not all(os.getenv(key) for key in (
+        "CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"
+    )):
+        raise ValueError("Cloudinary is not configured.")
+
+    # upload the image without replacing existing files
+    try:
+        result = cloudinary.uploader.upload(
+            upload.stream,
+            folder="side-b/images/uploads",
+            resource_type="image",
+            overwrite=False
+        )
+    except (CloudinaryError, OSError):
+        raise ValueError("Image upload failed. Please try again.")
+
+    # return the url to save in the database
+    return result["secure_url"]
 
 
 @app.route("/admin/artists")
