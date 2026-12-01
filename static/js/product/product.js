@@ -1,8 +1,10 @@
-// SIDE B. product page interactions
+// side b. product page interactions
 document.addEventListener("DOMContentLoaded", () => {
+    // get the main image and thumbnails
     const mainImage = document.getElementById("mainProductImage");
     const thumbnails = document.querySelectorAll(".product-thumbnail");
 
+    // change the main image when a thumbnail is clicked
     thumbnails.forEach(thumbnail => {
         thumbnail.addEventListener("click", () => {
             if (mainImage) mainImage.src = thumbnail.dataset.image;
@@ -11,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // get the product form controls
     const form = document.getElementById("productForm");
     const quantityInput = document.getElementById("productQuantity");
     const decreaseButton = document.getElementById("decreaseQuantity");
@@ -22,9 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form || !quantityInput || !decreaseButton || !increaseButton) return;
 
-    // Each variant has its own stock. If no variants exist, use product stock.
+    // each variant has its own stock. if no variants exist, use product stock.
     const productStock = Number(quantityInput.max) || 0;
 
+    // get stock for the selected option
     function availableStock() {
         if (!variantSelect) return productStock;
         if (!variantSelect.value) return 0;
@@ -32,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return Math.max(0, Number(option.dataset.stock) || 0);
     }
 
+    // update the quantity limits and stock message
     function updateStock() {
         const stock = availableStock();
         const waitingForVariant = variantSelect && !variantSelect.value;
@@ -47,23 +52,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // decrease the quantity
     decreaseButton.addEventListener("click", () => {
         quantityInput.value = String(Math.max(1, Number(quantityInput.value) - 1));
         updateStock();
     });
 
+    // increase the quantity
     increaseButton.addEventListener("click", () => {
         quantityInput.value = String(Math.min(availableStock(), Number(quantityInput.value) + 1));
         updateStock();
     });
 
+    // reset the quantity when the option changes
     if (variantSelect) variantSelect.addEventListener("change", () => {
         quantityInput.value = "1";
         if (cartMessage) cartMessage.textContent = "";
         updateStock();
     });
 
-    // Allow the form to POST to Flask; browser validates required variant.
+    // allow the form to post to flask; browser validates required variant.
 
     updateStock();
 });
