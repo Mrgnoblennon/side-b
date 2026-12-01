@@ -9,7 +9,7 @@
     {% for message in get_flashed_messages() %}<p class="cart-notice">{{ message }}</p>{% endfor %}
     {# cart summary #}
     <section class="cart-summary">
-      {# form for user input #}
+      {# send the search query as a url parameter #}
       <form method="get" class="admin-search">
         <input type="search" name="q" value="{{ query }}" placeholder="Search product or artist" aria-label="Search products">
         <button type="submit" class="shop-filter">Search</button>
