@@ -32,6 +32,10 @@ nav {
   gap: 24px;
 }
 
+.nav-header {
+  color: var(--accent);
+}
+
 nav a {
   /* remove underline */ 
   color: var(--text);
