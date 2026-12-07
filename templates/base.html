@@ -31,6 +31,8 @@
                         <span class="cart-nav-count">{{ cart_count }}</span>
                     {% endif %}
                 </a>
+                <!-- switch between light and dark mode -->
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">Light Mode</button>
                 <!-- show the admin link only when logged in -->
                 {% if session.get("admin_authenticated") %}
                     <a href="{{ url_for('admin_orders') }}">Admin</a>
