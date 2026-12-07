@@ -380,17 +380,17 @@ def checkout():
         # validate on the server too: browser-side required/type checks can be bypassed.
         errors = []
         # validate the customer name
-        if not 2 <= len(customer["name"]) <= 100 or not re.fullmatch(r"[\w .,'’\-]+", customer["name"], re.UNICODE):
-            errors.append("Enter a valid full name (2–100 characters).")
+        if not 2 <= len(customer["name"]) <= 100 or not re.fullmatch(r"[\w .,''\-]+", customer["name"], re.UNICODE):
+            errors.append("Enter a valid full name (2-100 characters).")
         # validate the email address
         if len(customer["email"]) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", customer["email"]):
             errors.append("Enter a valid email address.")
         phone_digits = re.sub(r"\D", "", customer["phone"])
         if not re.fullmatch(r"[+\d() .\-]+", customer["phone"]) or not 8 <= len(phone_digits) <= 15:
-            errors.append("Enter a valid phone number (8–15 digits).")
+            errors.append("Enter a valid phone number (8-15 digits).")
         # validate the suburb
-        if not 2 <= len(customer["suburb"]) <= 100 or not re.fullmatch(r"[\w .,'’\-]+", customer["suburb"], re.UNICODE):
-            errors.append("Enter a valid suburb (2–100 characters).")
+        if not 2 <= len(customer["suburb"]) <= 100 or not re.fullmatch(r"[\w .,''\-]+", customer["suburb"], re.UNICODE):
+            errors.append("Enter a valid suburb (2-100 characters).")
         if errors:
             for error in errors:
                 flash(error)

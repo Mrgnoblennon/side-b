@@ -511,7 +511,7 @@ artists = [
                 "variants": [
                     {
                         "id": "27-V01",
-                        "colour": "Black",
+                        "colour": "",
                         "fit": "Adjustable",
                         "stock": 12,
                     }
