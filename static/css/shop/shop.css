@@ -264,7 +264,7 @@
 }
 .quantity-control button {
   background: transparent;
-  color: white;
+  color: var(--shop-text);
   border: none;
   padding: 14px 20px;
   font-size: 1.2rem;
@@ -276,7 +276,7 @@
 .quantity-control input {
   width: 45px;
   background: transparent;
-  color: white;
+  color: var(--shop-text);
   border: none;
   text-align: center;
   font-size: 1rem;
@@ -444,7 +444,7 @@
   border-radius: 8px;
   border: 1px solid var(--shop-border);
   background: var(--shop-card-hover, #24242b);
-  color: white;
+  color: var(--shop-text);
 }
 .cart-update button {
   cursor: pointer;
@@ -783,7 +783,8 @@
 }
 
 /* light mode for shop and admin pages */
-:root[data-theme="light"] {
+:root[data-theme="light"] .shop-page,
+:root[data-theme="light"] .product-page {
   --shop-bg: #f5f2ed;
   --shop-card: #ffffff;
   --shop-card-hover: #eee9ef;
