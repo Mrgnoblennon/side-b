@@ -4,7 +4,7 @@
 
 <main class="artist-detail-page">
 
-    {# artist hero #}
+    <!-- artist hero -->
     <section class="artist-hero"
     style="--hero-image: url('{{ image_url(artist.image) }}');"
     >
@@ -18,7 +18,7 @@
     </section>
 
     <!-- about the artist section -->
-    {# artist about #}
+    <!-- artist about -->
     <section class="artist-about">
 
       <div class="artist-about-content">
@@ -38,7 +38,7 @@
 
     
     <!-- artist gallery -->
-    {# artist gallery #}
+    <!-- artist gallery -->
     <section class="artist-gallery">
       <div class="artist-gallery-content">
 
@@ -46,7 +46,7 @@
           <h2>{{ artist.name }} Gallery</h2>
 
           <div class="gallery-grid">
-              {# loop through artist.gallery #}
+              <!-- loop through artist.gallery -->
               {% for image in artist.gallery %}
 
                   <img
@@ -73,7 +73,7 @@
     </div>
         
     <!-- artist merchandise section -->
-    {# artist merch #}
+    <!-- artist merch -->
     <section class="artist-merch">
 
         <div class="artist-merch-content">
@@ -101,7 +101,7 @@
             <!-- scrollable product container -->
             <div class="merch-carousel" id="merch-carousel">
 
-                {# loop through artist.get #}
+                <!-- loop through artist.get -->
                 {% for product in artist.get('merch', []) %}
 
                 <div class="merch-card">
