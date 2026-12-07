@@ -39,3 +39,32 @@ function scrollMerch(direction, carouselId = "merch-carousel") {
       behavior: "smooth"
   });
 }
+// restore the saved theme and update the button
+const themeToggle = document.getElementById("theme-toggle");
+const root = document.documentElement;
+
+function setTheme(theme) {
+    if (theme === "light") {
+        root.setAttribute("data-theme", "light");
+        themeToggle.textContent = "Dark Mode";
+        themeToggle.setAttribute("aria-pressed", "true");
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    } else {
+        root.removeAttribute("data-theme");
+        themeToggle.textContent = "Light Mode";
+        themeToggle.setAttribute("aria-pressed", "false");
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    }
+}
+
+if (themeToggle) {
+    setTheme(localStorage.getItem("side-b-theme"));
+    themeToggle.addEventListener("click", function () {
+        let theme = "light";
+        if (root.getAttribute("data-theme") === "light") {
+            theme = "dark";
+        }
+        setTheme(theme);
+        localStorage.setItem("side-b-theme", theme);
+    });
+}
