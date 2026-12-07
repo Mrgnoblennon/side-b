@@ -24,10 +24,14 @@
                     <strong>{{ stats.order_count }}</strong>
                 </div>
                 <div class="cart-summary">
-                    <h3>Simulated Sales</h3>
+                    <h3>Total Sale Price</h3>
                     <strong>
                         ${{ "%.2f"|format(stats.revenue_cents / 100) }}
                     </strong>
+                </div>
+                <div class="cart-summary">
+                    <h3>Total Cost Price</h3>
+                    <strong>${{ "%.2f"|format(stats.cost_cents / 100) }}</strong>
                 </div>
             </div>
             <!-- cart summary -->
@@ -42,7 +46,8 @@
                                     <th>Placed (UTC)</th>
                                     <th>Customer</th>
                                     <th>Items</th>
-                                    <th>Total</th>
+                                    <th>Cost Price</th>
+                                    <th>Sale Price</th>
                                     <th>Details</th>
                                 </tr>
                             </thead>
@@ -55,6 +60,7 @@
                                         <td>{{ order.created_at }}</td>
                                         <td>{{ order.customer_name }}</td>
                                         <td>{{ order.item_count }}</td>
+                                        <td>${{ "%.2f"|format(order.cost_cents / 100) }}</td>
                                         <td>
                                             ${{ "%.2f"|format(order.total_cents / 100) }}
                                         </td>
