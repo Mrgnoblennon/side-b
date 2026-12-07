@@ -1,20 +1,105 @@
-{% extends "base.html" %}{% block content %}
-<main class="shop-page"><section class="shop-hero"><p class="shop-eyebrow">SIDE-B STAFF</p><h1>{{ 'Edit Artist' if artist else 'Add Artist' }}</h1></section>
-<div class="admin-wrap"><div class="admin-top"><a class="shop-filter" href="{{ url_for('admin_artists') }}">Back to Artists</a></div>
-{# loop through get_flashed_messages #}
-{% for message in get_flashed_messages() %}<p class="cart-notice">{{ message }}</p>{% endfor %}
-{# submit artist details and image files #}
-<section class="cart-summary" style="max-width:720px"><form method="post" enctype="multipart/form-data" class="checkout-form">
-<input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
-<label>Name <input name="name" required minlength="2" maxlength="200" value="{{ artist.name if artist else '' }}"></label>
-<label>URL slug <input name="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="{{ artist.slug if artist else '' }}" placeholder="artist-name"></label>
-<label class="admin-check-row"><input type="checkbox" name="featured" value="1" {% if artist and artist.featured %}checked{% endif %}> Feature this artist on the homepage</label>
-<label>Genre <input name="genre" value="{{ artist.genre if artist else '' }}"></label>
-<label>Short description <textarea name="description" rows="3">{{ artist.description if artist else '' }}</textarea></label>
-<label>Biography <textarea name="biography" rows="6">{{ artist.biography if artist else '' }}</textarea></label>
-<label>Hero image <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-<label>Portrait <input type="file" name="portrait" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-<label>Gallery images (multiple allowed) <input type="file" name="gallery" multiple accept="image/jpeg,image/png,image/webp,image/gif"></label>
-{# show existing images and allow individual removals #}
-{% if artist %}<div class="admin-existing-images"><p>Existing hero image</p>{% if artist.image %}<label class="admin-check-row"><input type="checkbox" name="remove_image" value="1"> Remove existing hero image</label>{% endif %}{% if artist.image %}<img src="{{ image_url(artist.image) }}" alt="Hero preview" style="max-width:180px;max-height:160px;object-fit:contain">{% else %}<p>No image</p>{% endif %}<p>Existing portrait</p>{% if artist.portrait %}<label class="admin-check-row"><input type="checkbox" name="remove_portrait" value="1"> Remove existing portrait</label>{% endif %}{% if artist.portrait %}<img src="{{ image_url(artist.portrait) }}" alt="Portrait preview" style="max-width:180px;max-height:160px;object-fit:contain">{% else %}<p>No image</p>{% endif %}<p>Gallery ({{ artist.gallery|length }} images)</p><div style="display:flex;flex-wrap:wrap;gap:12px">{% for path in artist.gallery %}<label style="display:inline-flex;flex-direction:column;gap:6px"><img src="{{ image_url(path) }}" alt="Gallery image {{ loop.index }}" style="width:110px;height:110px;object-fit:cover"><span class="admin-gallery-remove"><input type="checkbox" name="remove_gallery" value="{{ path }}"> Remove</span></label>{% endfor %}</div></div><p class="admin-edit-note">Select individual gallery images to remove. New uploads replace the hero/portrait or append to the gallery.</p>{% endif %}
-<button type="submit" class="product-add-cart">Save Artist</button></form></section></div></main>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+    <main class="shop-page">
+        <section class="shop-hero">
+            <p class="shop-eyebrow">SIDE-B STAFF</p>
+            <h1>{{ 'Edit Artist' if artist else 'Add Artist' }}</h1>
+        </section>
+        <div class="admin-wrap">
+            <div class="admin-top">
+                <a class="shop-filter" href="{{ url_for('admin_artists') }}">Back to Artists</a>
+            </div>
+            {# loop through get_flashed_messages #}
+            {% for message in get_flashed_messages() %}
+                <p class="cart-notice">{{ message }}</p>
+            {% endfor %}
+            {# submit artist details and image files #}
+            <section class="cart-summary" style="max-width:720px">
+                <form method="post" enctype="multipart/form-data" class="checkout-form">
+                    <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
+                    <label>
+                        Name
+                        <input name="name" required minlength="2" maxlength="200" value="{{ artist.name if artist else '' }}">
+                    </label>
+                    <label>
+                        URL slug
+                        <input name="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="{{ artist.slug if artist else '' }}" placeholder="artist-name">
+                    </label>
+                    <label class="admin-check-row">
+                        <input type="checkbox" name="featured" value="1" {% if artist and artist.featured %}checked{% endif %}>
+                        Feature this artist on the homepage
+                    </label>
+                    <label>
+                        Genre
+                        <input name="genre" value="{{ artist.genre if artist else '' }}">
+                    </label>
+                    <label>
+                        Short description
+                        <textarea name="description" rows="3">{{ artist.description if artist else '' }}</textarea>
+                    </label>
+                    <label>
+                        Biography
+                        <textarea name="biography" rows="6">{{ artist.biography if artist else '' }}</textarea>
+                    </label>
+                    <label>
+                        Hero image
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+                    </label>
+                    <label>
+                        Portrait
+                        <input type="file" name="portrait" accept="image/jpeg,image/png,image/webp,image/gif">
+                    </label>
+                    <label>
+                        Gallery images (multiple allowed)
+                        <input type="file" name="gallery" multiple accept="image/jpeg,image/png,image/webp,image/gif">
+                    </label>
+                    {# show existing images and allow individual removals #}
+                    {% if artist %}
+                        <div class="admin-existing-images">
+                            <p>Existing hero image</p>
+                            {% if artist.image %}
+                                <label class="admin-check-row">
+                                    <input type="checkbox" name="remove_image" value="1">
+                                    Remove existing hero image
+                                </label>
+                            {% endif %}
+                            {% if artist.image %}
+                                <img src="{{ image_url(artist.image) }}" alt="Hero preview" style="max-width:180px;max-height:160px;object-fit:contain">
+                            {% else %}
+                                <p>No image</p>
+                            {% endif %}
+                            <p>Existing portrait</p>
+                            {% if artist.portrait %}
+                                <label class="admin-check-row">
+                                    <input type="checkbox" name="remove_portrait" value="1">
+                                    Remove existing portrait
+                                </label>
+                            {% endif %}
+                            {% if artist.portrait %}
+                                <img src="{{ image_url(artist.portrait) }}" alt="Portrait preview" style="max-width:180px;max-height:160px;object-fit:contain">
+                            {% else %}
+                                <p>No image</p>
+                            {% endif %}
+                            <p>
+                                Gallery ({{ artist.gallery|length }} images)
+                            </p>
+                            <div style="display:flex;flex-wrap:wrap;gap:12px">
+                                {% for path in artist.gallery %}
+                                    <label style="display:inline-flex;flex-direction:column;gap:6px">
+                                        <img src="{{ image_url(path) }}" alt="Gallery image {{ loop.index }}" style="width:110px;height:110px;object-fit:cover">
+                                        <span class="admin-gallery-remove">
+                                            <input type="checkbox" name="remove_gallery" value="{{ path }}">
+                                            Remove
+                                        </span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <p class="admin-edit-note">Select individual gallery images to remove. New uploads replace the hero/portrait or append to the gallery.</p>
+                    {% endif %}
+                    <button type="submit" class="product-add-cart">Save Artist</button>
+                </form>
+            </section>
+        </div>
+    </main>
+{% endblock %}
