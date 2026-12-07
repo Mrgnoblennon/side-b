@@ -80,6 +80,10 @@ def initialise_database():
         )""")
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
+        # calculate a simulated cost price for every catalogue product
+        product_columns = {row["name"] for row in db.execute("PRAGMA table_xinfo(products)")}
+        if "cost_price" not in product_columns:
+            db.execute("ALTER TABLE products ADD COLUMN cost_price REAL GENERATED ALWAYS AS (ROUND(price / 2.0, 2)) VIRTUAL")
         # store simulated cost prices for completed purchases
         order_item_columns = {row["name"] for row in db.execute("PRAGMA table_info(order_items)")}
         if "unit_cost_cents" not in order_item_columns:
@@ -197,7 +201,7 @@ def place_order(customer, cart):
             db.execute("""INSERT INTO order_items
                 (order_id, product_id, variant_id, product_name, variant_label, quantity, unit_price_cents, unit_cost_cents)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (order_id, product["id"], variant_id, product["name"], label, quantity, cents, (cents + 1) // 2))
+                (order_id, product["id"], variant_id, product["name"], label, quantity, cents, int(Decimal(str(product["cost_price"])) * 100)))
     return order_id
 
 
