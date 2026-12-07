@@ -9,15 +9,15 @@
             <div class="admin-top">
                 <a class="shop-filter" href="{{ url_for('admin_products') }}">Back to Products</a>
             </div>
-            {# loop through get_flashed_messages #}
+            <!-- loop through get_flashed_messages -->
             {% for message in get_flashed_messages() %}
                 <p class="cart-notice">{{ message }}</p>
             {% endfor %}
-            {# submit new product details and an optional image file #}
+            <!-- submit new product details and an optional image file -->
             <section class="cart-summary" style="max-width:720px">
                 <form method="post" enctype="multipart/form-data" class="checkout-form">
                     <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
-                    {# use artist ids to associate the product with an artist #}
+                    <!-- use artist ids to associate the product with an artist -->
                     <label>
                         Artist
                         <select name="artist_id" required>
