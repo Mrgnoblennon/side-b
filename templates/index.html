@@ -7,7 +7,7 @@
 <main>
 
     <!-- original homepage hero -->
-    {# hero #}
+    <!-- hero -->
     <section id="hero">
         <h2>Discover the sound.</h2>
         <p>Explore the artist.</p>
@@ -19,14 +19,14 @@
     </section>
 
     <!-- featured artists -->
-    {# artists #}
+    <!-- artists -->
     <section id="artists">
         <h2>Featured Artists</h2>
 
         <div class="artist-grid">
 
             <!-- show first 4 artists -->
-            {# loop through artists #}
+            <!-- loop through artists -->
             {% for artist in artists %}
 
             <a href="{{ url_for('artist_page', slug=artist.slug) }}" class="artist-link">
@@ -48,11 +48,11 @@
     </section>
 
     <!-- featured merchandise -->
-    {# merch #}
+    <!-- merch -->
     <section id="merch">
         <h2>Featured Merchandise</h2>
         <div class="product-grid">
-            {# loop through artists #}
+            <!-- loop through artists -->
             {% for artist in artists[:4] %}
                 {% if artist.merch %}
                 {% set product = artist.merch[0] %}
