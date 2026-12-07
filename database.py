@@ -86,11 +86,16 @@ def initialise_database():
         for row in db.execute("PRAGMA table_info(products)"):
             product_columns.add(row["name"])
         if "cost_price" not in product_columns:
-            for row in db.execute("PRAGMA table_xinfo(products)"):
+            # preserve existing costs for products added through the admin
+            previous_costs = []
+            for row in db.execute("PRAGMA table_xinfo(products)").fetchall():
                 if row["name"] == "cost_price":
+                    previous_costs = db.execute("SELECT id, cost_price FROM products").fetchall()
                     db.execute("ALTER TABLE products DROP COLUMN cost_price")
                     break
             db.execute("ALTER TABLE products ADD COLUMN cost_price REAL NOT NULL DEFAULT 0 CHECK(cost_price >= 0)")
+            for row in previous_costs:
+                db.execute("UPDATE products SET cost_price = ? WHERE id = ?", (row["cost_price"], row["id"]))
             from seed_data import artists
             for artist in artists:
                 for product in artist.get("merch", []):
