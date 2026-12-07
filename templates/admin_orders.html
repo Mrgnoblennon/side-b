@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     <main class="shop-page">
-        {# shop hero #}
+        <!-- shop hero -->
         <section class="shop-hero">
             <p class="shop-eyebrow">SIDE-B STAFF</p>
             <h1>Order Dashboard</h1>
@@ -12,7 +12,7 @@
                 <h2>Overview</h2>
                 <a href="{{ url_for('admin_products') }}" class="shop-filter">Manage Products</a>
                 <a href="{{ url_for('admin_artists') }}" class="shop-filter">Manage Artists</a>
-                {# submit a logout request with the session security token #}
+                <!-- submit a logout request with the session security token -->
                 <form action="{{ url_for('admin_logout') }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
                     <button type="submit" class="admin-logout">Log Out</button>
@@ -30,7 +30,7 @@
                     </strong>
                 </div>
             </div>
-            {# cart summary #}
+            <!-- cart summary -->
             <section class="cart-summary">
                 <h2>Recent Orders</h2>
                 {% if orders %}
