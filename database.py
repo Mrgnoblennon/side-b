@@ -80,6 +80,11 @@ def initialise_database():
         )""")
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
+        # store simulated cost prices for completed purchases
+        order_item_columns = {row["name"] for row in db.execute("PRAGMA table_info(order_items)")}
+        if "unit_cost_cents" not in order_item_columns:
+            db.execute("ALTER TABLE order_items ADD COLUMN unit_cost_cents INTEGER NOT NULL DEFAULT 0")
+            db.execute("UPDATE order_items SET unit_cost_cents = (unit_price_cents + 1) / 2")
         artist_columns = {row["name"] for row in db.execute("PRAGMA table_info(artists)")}
         if "featured" not in artist_columns:
             db.execute("ALTER TABLE artists ADD COLUMN featured INTEGER NOT NULL DEFAULT 0")
@@ -190,9 +195,9 @@ def place_order(customer, cart):
         order_id = cursor.lastrowid
         for product, variant_id, label, quantity, cents in lines:
             db.execute("""INSERT INTO order_items
-                (order_id, product_id, variant_id, product_name, variant_label, quantity, unit_price_cents)
-                VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (order_id, product["id"], variant_id, product["name"], label, quantity, cents))
+                (order_id, product_id, variant_id, product_name, variant_label, quantity, unit_price_cents, unit_cost_cents)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                (order_id, product["id"], variant_id, product["name"], label, quantity, cents, (cents + 1) // 2))
     return order_id
 
 
@@ -203,7 +208,11 @@ def load_order(order_id):
         if not order:
             return None, []
         items = [dict(row) for row in db.execute("SELECT * FROM order_items WHERE order_id = ?", (order_id,))]
-    return dict(order), items
+    order = dict(order)
+    order["cost_cents"] = 0
+    for item in items:
+        order["cost_cents"] += item["unit_cost_cents"] * item["quantity"]
+    return order, items
 
 
 def seed_products(artists):
@@ -257,7 +266,8 @@ def list_orders():
     """Newest orders first, with a count of purchased items."""
     with connect() as db:
         return [dict(row) for row in db.execute("""
-            SELECT o.*, COALESCE(SUM(oi.quantity), 0) AS item_count
+            SELECT o.*, COALESCE(SUM(oi.quantity), 0) AS item_count,
+                   COALESCE(SUM(oi.unit_cost_cents * oi.quantity), 0) AS cost_cents
             FROM orders AS o
             LEFT JOIN order_items AS oi ON oi.order_id = o.id
             GROUP BY o.id
@@ -270,7 +280,8 @@ def order_stats():
     with connect() as db:
         row = db.execute("""
             SELECT COUNT(*) AS order_count,
-                   COALESCE(SUM(total_cents), 0) AS revenue_cents
+                   COALESCE(SUM(total_cents), 0) AS revenue_cents,
+                   (SELECT COALESCE(SUM(unit_cost_cents * quantity), 0) FROM order_items) AS cost_cents
             FROM orders
         """).fetchone()
         return dict(row)
