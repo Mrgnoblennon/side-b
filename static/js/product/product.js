@@ -47,10 +47,20 @@ document.addEventListener("DOMContentLoaded", () => {
         quantityInput.value = String(Math.min(Math.max(1, Number(quantityInput.value) || 1), Math.max(1, stock)));
         increaseButton.disabled = stock === 0 || Number(quantityInput.value) >= stock;
         decreaseButton.disabled = stock === 0 || Number(quantityInput.value) <= 1;
-        if (addButton) addButton.disabled = stock === 0;
+        // explain why the cart button is disabled
+        if (addButton) {
+            addButton.disabled = stock === 0;
+            if (waitingForVariant) {
+                addButton.textContent = "Select an option first";
+            } else if (stock === 0) {
+                addButton.textContent = "Out of stock";
+            } else {
+                addButton.textContent = "Add to Cart";
+            }
+        }
         if (stockMessage) {
             if (waitingForVariant) {
-                stockMessage.textContent = "Choose an option to check availability.";
+                stockMessage.textContent = "No option selected. Please choose an option above.";
             } else if (stock === 0) {
                 stockMessage.textContent = "Out of stock.";
             } else {
