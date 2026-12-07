@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
     <main class="shop-page">
-        {# shop hero #}
+        <!-- shop hero -->
         <section class="shop-hero">
             <p class="shop-eyebrow">SIDE-B COLLECTIONS</p>
             <h1>Checkout</h1>
             <p>Simulated checkout — no payment information required.</p>
         </section>
-        {# loop through get_flashed_messages #}
+        <!-- loop through get_flashed_messages -->
         {% for message in get_flashed_messages() %}
             <p class="cart-notice" role="alert">{{ message }}</p>
         {% endfor %}
         <div class="cart-layout">
-            {# cart summary #}
+            <!-- cart summary -->
             <section class="cart-summary">
                 <h2>Customer Details</h2>
-                {# send customer details to the checkout route #}
+                <!-- send customer details to the checkout route -->
                 <form class="checkout-form" action="{{ url_for('checkout') }}" method="post">
-                    {# retain submitted details if validation fails #}
+                    <!-- retain submitted details if validation fails -->
                     <label>
                         Full name
                         <input name="name" minlength="2" maxlength="100" autocomplete="name" required value="{{ request.form.get('name', '') }}">
@@ -39,7 +39,7 @@
             </section>
             <aside class="cart-summary">
                 <h2>Order Summary</h2>
-                {# loop through items #}
+                <!-- loop through items -->
                 {% for item in items %}
                     <div class="checkout-summary-item">
                         <span>
