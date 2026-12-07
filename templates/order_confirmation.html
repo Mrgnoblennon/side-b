@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 {% block content %}
 <main class="shop-page">
-    {# shop hero #}
+    <!-- shop hero -->
     <section class="shop-hero">
         <p class="shop-eyebrow">SIDE-B COLLECTIONS</p>
         <h1>Order Confirmed</h1>
         <p>Your simulated order has been saved. No payment was taken.</p>
     </section>
-    {# cart summary #}
+    <!-- cart summary -->
     <section class="cart-summary" style="max-width:720px;margin:auto">
         <h2>Order #{{ order.id }}</h2>
         <p>Customer <strong>{{ order.customer_name }}</strong></p>
         <p>Email <strong>{{ order.email }}</strong></p>
         <p>Suburb <strong>{{ order.suburb }}</strong></p>
-        {# loop through items #}
+        <!-- loop through items -->
         {% for item in items %}
         <div class="checkout-summary-item">
             <span>{{ item.product_name }}{% if item.variant_label %} ({{ item.variant_label }}){% endif %} × {{ item.quantity }}</span>
