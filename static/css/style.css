@@ -24,6 +24,9 @@ header {
   align-items: center;
   padding: 24px 6%;
 }
+header a{
+  text-decoration: none;
+}
 nav {
   /* display nav as row */
   display: flex;
