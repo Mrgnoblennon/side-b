@@ -36,8 +36,9 @@
                     {% endfor %}
                     <hr>
                     <p>
-                        Total <strong>${{ "%.2f"|format(order.total_cents / 100) }}</strong>
+                        Total sale price <strong>${{ "%.2f"|format(order.total_cents / 100) }}</strong>
                     </p>
+                    <p>Total cost price <strong>${{ "%.2f"|format(order.cost_cents / 100) }}</strong></p>
                 </section>
                 <aside class="cart-summary">
                     <h2>Customer</h2>
