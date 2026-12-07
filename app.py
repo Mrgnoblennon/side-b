@@ -4,8 +4,6 @@ import os
 import hmac
 import secrets
 import re
-import smtplib
-from order_email import send_order_confirmation
 from pathlib import Path
 from urllib.parse import urlsplit, quote
 import cloudinary
@@ -50,13 +48,22 @@ def home():
     catalogue = load_artists()
     products = get_products()
     # loop through catalogue and create a new list of artists who are featured
-    featured = [artist for artist in catalogue if artist.get("featured")]
+    featured = []
+    for artist in catalogue:
+        if artist.get("featured"):
+            featured.append(artist)
     # diplay up to 4 featured artists
-    featured = (featured + [artist for artist in catalogue if artist not in featured])[:4]
+    for artist in catalogue:
+        if artist not in featured:
+            featured.append(artist)
+    featured = featured[:4]
     # loop through featured artists
     for artist in featured:
         # attach artist's merch to artist by looping through products to check that product's artist id matches artists id
-        artist["merch"] = [product for product in products if product["artist_id"] == artist["id"]]
+        artist["merch"] = []
+        for product in products:
+            if product["artist_id"] == artist["id"]:
+                artist["merch"].append(product)
     return render_template("index.html", artists=featured)
 
 
@@ -74,7 +81,10 @@ def artist_page(slug):
         # check if the artist slug matches the url
         if artist["slug"] == slug:
             # get products belonging to this artist
-            artist["merch"] = [product for product in get_products() if product["artist_id"] == artist["id"]]
+            artist["merch"] = []
+            for product in get_products():
+                if product["artist_id"] == artist["id"]:
+                    artist["merch"].append(product)
             return render_template("artist.html", artist=artist)
 
     return "Artist not found", 404
@@ -83,7 +93,11 @@ def artist_page(slug):
 @app.context_processor
 # make the cart count available to all templates
 def shared_navigation():
-    return {"cart_count": sum(max(0, int(item.get("quantity", 0))) for item in session.get("cart", []) if str(item.get("quantity", "")).isdigit())}
+    cart_count = 0
+    for item in session.get("cart", []):
+        if str(item.get("quantity", "")).isdigit():
+            cart_count += max(0, int(item.get("quantity", 0)))
+    return {"cart_count": cart_count}
 
 
 # initialise and seed the sqlite catalogue on first startup only.
@@ -96,7 +110,9 @@ seed_artists(sample_artists)
 def get_products(include_archived=False):
     products = load_products(include_archived=include_archived)
     # create a dictionary of artist ids and names
-    artist_names = {artist["id"]: artist["name"] for artist in load_artists(include_archived=True)}
+    artist_names = {}
+    for artist in load_artists(include_archived=True):
+        artist_names[artist["id"]] = artist["name"]
     for product in products:
         # attach the artist name to the product
         product["artist"] = artist_names.get(product["artist_id"], "Unknown Artist")
@@ -109,9 +125,18 @@ def merch_shop():
     # filter and sort merchandise
     products = get_products()
     # only show categories that contain products
-    categories = [c for c in list_categories() if any(p["category"].casefold() == c.casefold() for p in products)]
+    categories = []
+    for category in list_categories():
+        for product in products:
+            if product["category"].casefold() == category.casefold():
+                categories.append(category)
+                break
     # get a sorted list of unique artist names
-    artist_names = sorted(set(p["artist"] for p in products))
+    artist_names = []
+    for product in products:
+        if product["artist"] not in artist_names:
+            artist_names.append(product["artist"])
+    artist_names.sort()
     selected_category = request.args.get("category", "All")
     selected_artist = request.args.get("artist", "All")
     selected_sort = request.args.get("sort", "default")
@@ -124,9 +149,17 @@ def merch_shop():
         selected_sort = "default"
 
     if selected_category != "All":
-        products = [p for p in products if p["category"] == selected_category]
+        filtered = []
+        for product in products:
+            if product["category"] == selected_category:
+                filtered.append(product)
+        products = filtered
     if selected_artist != "All":
-        products = [p for p in products if p["artist"] == selected_artist]
+        filtered = []
+        for product in products:
+            if product["artist"] == selected_artist:
+                filtered.append(product)
+        products = filtered
 
     if selected_sort == "price_asc":
         products.sort(key=lambda p: float(p["price"]))
@@ -146,24 +179,22 @@ def product_detail(product_id):
     products = get_products()
 
     # find the product using its id
-    product = next(
-        (product for product in products if str(product.get("id")) == str(product_id)),
-        None,
-    )
-
-    print("PRODUCT IDS:", [product.get("id") for product in products])
+    product = None
+    for item in products:
+        if str(item.get("id")) == str(product_id):
+            product = item
+            break
 
     # return a not found error if the product does not exist
     if product is None:
         abort(404)
 
     # get other products from the same artist
-    related_products = [
-        item
-        for item in products
-        if item["artist"] == product["artist"]
-        and str(item.get("id")) != str(product_id)
-    ][:4]
+    related_products = []
+    for item in products:
+        if item["artist"] == product["artist"] and str(item.get("id")) != str(product_id):
+            related_products.append(item)
+    related_products = related_products[:4]
 
     return render_template(
         "product.html",
@@ -174,7 +205,9 @@ def product_detail(product_id):
 
 # cart stores only ids and quantities; product details come from the catalogue.
 def cart_details():
-    catalogue = {str(p["id"]): p for p in get_products()}
+    catalogue = {}
+    for product in get_products():
+        catalogue[str(product["id"])] = product
     items = []
     subtotal = 0.0
     for entry in session.get("cart", []):
@@ -182,7 +215,11 @@ def cart_details():
         if not product:
             continue
         # find the selected product option
-        variant = next((v for v in product.get("variants", []) if str(v["id"]) == str(entry.get("variant_id"))), None)
+        variant = None
+        for v in product.get("variants", []):
+            if str(v["id"]) == str(entry.get("variant_id")):
+                variant = v
+                break
         # check that a valid option has been selected
         if product.get("variants") and variant is None:
             continue
@@ -217,11 +254,19 @@ def add_to_cart():
     product_id = request.form.get("product_id", "")
     variant_id = request.form.get("variant", "")
     # find the matching product
-    product = next((p for p in get_products() if str(p["id"]) == product_id), None)
+    product = None
+    for p in get_products():
+        if str(p["id"]) == product_id:
+            product = p
+            break
     if not product:
         abort(404)
     # find the selected product option
-    variant = next((v for v in product.get("variants", []) if str(v["id"]) == variant_id), None)
+    variant = None
+    for v in product.get("variants", []):
+        if str(v["id"]) == variant_id:
+            variant = v
+            break
     # check that a valid option has been selected
     if product.get("variants") and variant is None:
         flash("Please select a valid option.")
@@ -235,7 +280,11 @@ def add_to_cart():
     # retrieve the current cart from the session
     cart = list(session.get("cart", []))
     # check if the same product and option are already in the cart
-    existing = next((item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id), None)
+    existing = None
+    for item in cart:
+        if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id:
+            existing = item
+            break
     current = int(existing["quantity"]) if existing else 0
     if quantity < 1 or current + quantity > stock:
         flash("Invalid quantity or not enough stock available.")
@@ -257,11 +306,19 @@ def update_cart():
     product_id = request.form.get("product_id", "")
     variant_id = request.form.get("variant_id", "")
     # find the matching product
-    product = next((p for p in get_products() if str(p["id"]) == product_id), None)
+    product = None
+    for p in get_products():
+        if str(p["id"]) == product_id:
+            product = p
+            break
     if not product:
         abort(404)
     # find the selected product option
-    variant = next((v for v in product.get("variants", []) if str(v["id"]) == variant_id), None)
+    variant = None
+    for v in product.get("variants", []):
+        if str(v["id"]) == variant_id:
+            variant = v
+            break
     # check that a valid option has been selected
     if product.get("variants") and variant is None:
         abort(400)
@@ -301,7 +358,9 @@ def checkout():
         flash("Add something to your cart before checking out.")
         return redirect(url_for("view_cart"))
     if request.method == "POST":
-        customer = {key: request.form.get(key, "").strip() for key in ("name", "email", "phone", "suburb")}
+        customer = {}
+        for key in ("name", "email", "phone", "suburb"):
+            customer[key] = request.form.get(key, "").strip()
         # validate on the server too: browser-side required/type checks can be bypassed.
         errors = []
         # validate the customer name
@@ -326,20 +385,8 @@ def checkout():
             except ValueError as exc:
                 flash(str(exc))
                 return redirect(url_for("view_cart"))
-            # save the order before sending; email failure must not undo checkout.
-            email_status = "not_configured"
-            try:
-                # retrieve the saved order for the confirmation email
-                saved_order, saved_items = load_order(order_id)
-                # send the confirmation email if email is configured
-                if send_order_confirmation(saved_order, saved_items):
-                    email_status = "sent"
-            except (OSError, ValueError, smtplib.SMTPException) as exc:
-                app.logger.warning("Order %s confirmation email failed: %s", order_id, exc)
-                email_status = "failed"
             # clear the cart after a successful order
             session.pop("cart", None)
-            session["order_email_status"] = email_status
             session["last_order_id"] = order_id
             return redirect(url_for("order_confirmation", order_id=order_id))
     return render_template("checkout.html", items=items, subtotal=subtotal)
@@ -354,7 +401,7 @@ def order_confirmation(order_id):
     order, items = load_order(order_id)
     if not order:
         abort(404)
-    return render_template("order_confirmation.html", order=order, items=items, email_status=session.get("order_email_status", "not_configured"))
+    return render_template("order_confirmation.html", order=order, items=items)
 
 
 
@@ -476,7 +523,11 @@ def admin_edit_product(product_id):
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     # find the matching product
-    product = next((p for p in get_products(include_archived=True) if p["id"] == product_id), None)
+    product = None
+    for p in get_products(include_archived=True):
+        if p["id"] == product_id:
+            product = p
+            break
     # return a not found error if the product does not exist
     if product is None:
         abort(404)
@@ -619,7 +670,11 @@ def admin_artists():
 def admin_artist_form(artist_id=None):
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
-    artist = next((a for a in load_artists(include_archived=True) if a["id"] == artist_id), None)
+    artist = None
+    for a in load_artists(include_archived=True):
+        if a["id"] == artist_id:
+            artist = a
+            break
     if artist_id is not None and artist is None:
         abort(404)
     if request.method == "POST":
