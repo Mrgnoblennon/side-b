@@ -1,191 +1,165 @@
 {% extends "base.html" %}
-
 {% block content %}
-
-<main class="product-page">
-
-    <!-- back button -->
-    <a href="{{ url_for('merch_shop') }}" class="product-back">
+    <main class="product-page">
+        <!-- back button -->
+        <a href="{{ url_for('merch_shop') }}" class="product-back">
         ← Back to Merch Shop
     </a>
-
-    {# product layout #}
-    <section class="product-layout">
-
-        <!-- product images -->
-        <div class="product-gallery">
-
-            <div class="product-main-image">
-                {% if product.image %}
-                <img id="mainProductImage"
+        {# product layout #}
+        <section class="product-layout">
+            <!-- product images -->
+            <div class="product-gallery">
+                <div class="product-main-image">
+                    {% if product.image %}
+                        <img id="mainProductImage"
                      src="{{ image_url(product.image) }}"
                      alt="{{ product.name }}">
-                {% else %}
-                <div class="shop-no-image">SIDE-B</div>
-                {% endif %}
-            </div>
-
-            <!-- image thumbnails -->
-            {% if product.images %}
-            <div class="product-thumbnails">
-
-                {# loop through product.images #}
-                {% for image in product.images %}
-                <button type="button"
+                    {% else %}
+                        <div class="shop-no-image">SIDE-B</div>
+                    {% endif %}
+                </div>
+                <!-- image thumbnails -->
+                {% if product.images %}
+                    <div class="product-thumbnails">
+                        {# loop through product.images #}
+                        {% for image in product.images %}
+                            <button type="button"
                         class="product-thumbnail {% if loop.first %}active{% endif %}"
                         data-image="{{ image_url(image) }}">
-
-                    <img src="{{ image_url(image) }}"
+                                <img src="{{ image_url(image) }}"
                          alt="{{ product.name }} image {{ loop.index }}">
-                </button>
-                {% endfor %}
-
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
-            {% endif %}
-
-        </div>
-
-        <!-- product information -->
-        <div class="product-info">
-
-            <span class="product-artist">{{ product.artist }}</span>
-
-            <h1>{{ product.name }}</h1>
-
-            <p class="product-price">
-                ${{ "%.2f"|format(product.price|float) }}
-            </p>
-
-            <p class="product-description">
-                {{ product.description | default('Officially inspired merchandise for music lovers.', true) }}
-            </p>
-
-            {% if product.colour %}<p class="product-description"><strong>Colour:</strong> {{ product.colour }}</p>{% endif %}
-
-            <!-- product options -->
-            {# submit the selected product, variant and quantity to the cart #}
-            <form id="productForm" method="post" action="{{ url_for('add_to_cart') }}">
-
-                <input type="hidden" name="product_id" value="{{ product.id }}">
-
-                {% if product.variants %}
-                <div class="product-option">
-                    <label for="productVariant">Choose an option</label>
-
-                    <select id="productVariant" name="variant" required>
-                        <option value="">Select an option</option>
-
-                        {# list product options and disable unavailable variants #}
-                        {% for variant in product.variants %}
-                        <option value="{{ variant.id }}"
+            <!-- product information -->
+            <div class="product-info">
+                <span class="product-artist">{{ product.artist }}</span>
+                <h1>{{ product.name }}</h1>
+                <p class="product-price">
+                    ${{ "%.2f"|format(product.price|float) }}
+                </p>
+                <p class="product-description">
+                    {{ product.description | default('Officially inspired merchandise for music lovers.', true) }}
+                </p>
+                {% if product.colour %}
+                    <p class="product-description">
+                        <strong>Colour:</strong>
+                        {{ product.colour }}
+                    </p>
+                {% endif %}
+                <!-- product options -->
+                {# submit the selected product, variant and quantity to the cart #}
+                <form id="productForm" method="post" action="{{ url_for('add_to_cart') }}">
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    {% if product.variants %}
+                        <div class="product-option">
+                            <label for="productVariant">Choose an option</label>
+                            <select id="productVariant" name="variant" required>
+                                <option value="">
+                                Select an option</option>
+                                {# list product options and disable unavailable variants #}
+                                {% for variant in product.variants %}
+                                    <option value="{{ variant.id }}"
                                 data-stock="{{ variant.stock | default(0) }}"
                                 {% if variant.stock | default(0) | int <= 0 %}disabled{% endif %}>
-                            {% if variant.size %}{{ variant.size }}{% endif %}
-                            {% if variant.edition %} · {{ variant.edition }}{% endif %}
-                            {% if variant.fit %} · {{ variant.fit }}{% endif %}
-                            {% if variant.finish %} · {{ variant.finish }}{% endif %}
-                            {% if variant.option %} · {{ variant.option }}{% endif %}
-                            {% if variant.stock | default(0) | int <= 0 %} (Out of stock){% endif %}
-                        </option>
-                        {% endfor %}
-                    </select>
-                </div>
-                {% endif %}
-
-                <!-- quantity selector -->
-                <div class="product-option">
-                    <label for="productQuantity">Quantity</label>
-
-                    <div class="quantity-control">
-                        <button type="button" id="decreaseQuantity">−</button>
-
-                        <input type="number"
+                                    {% if variant.size %}
+                                        {{ variant.size }}
+                                    {% endif %}
+                                    {% if variant.edition %}
+                                        · {{ variant.edition }}
+                                    {% endif %}
+                                    {% if variant.fit %}
+                                        · {{ variant.fit }}
+                                    {% endif %}
+                                    {% if variant.finish %}
+                                        · {{ variant.finish }}
+                                    {% endif %}
+                                    {% if variant.option %}
+                                        · {{ variant.option }}
+                                    {% endif %}
+                                    {% if variant.stock | default(0) | int <= 0 %}
+                                        (Out of stock)
+                                    {% endif %}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endif %}
+                    <!-- quantity selector -->
+                    <div class="product-option">
+                        <label for="productQuantity">Quantity</label>
+                        <div class="quantity-control">
+                            <button type="button" id="decreaseQuantity">−</button>
+                            <input type="number"
                                id="productQuantity"
                                name="quantity"
                                value="1"
                                min="1"
                                max="{{ product.stock | default(0) }}"
                                readonly>
-
-                        <button type="button" id="increaseQuantity">+</button>
+                            <button type="button" id="increaseQuantity">+</button>
+                        </div>
                     </div>
-                </div>
-
-                <p id="stockMessage" class="product-cart-message" aria-live="polite"></p>
-
-                <!-- cart button -->
-                <button type="submit" class="product-add-cart">
+                    <p id="stockMessage" class="product-cart-message" aria-live="polite">
+                    </p>
+                    <!-- cart button -->
+                    <button type="submit" class="product-add-cart">
                     Add to Cart
                 </button>
-
-            </form>
-
-            {# loop through get_flashed_messages #}
-            {% for message in get_flashed_messages() %}<p class="product-cart-message">{{ message }}</p>{% endfor %}
-            <p class="product-cart-message" id="cartMessage" aria-live="polite"></p>
-
-            <div class="product-extra">
-                <span>♫ SIDE-B Merchandise</span>
-                <span>Secure simulated checkout</span>
+                </form>
+                {# loop through get_flashed_messages #}
+                {% for message in get_flashed_messages() %}
+                    <p class="product-cart-message">{{ message }}</p>
+                {% endfor %}
+                <p class="product-cart-message" id="cartMessage" aria-live="polite">
+                </p>
+                <div class="product-extra">
+                    <span>♫ SIDE-B Merchandise</span>
+                    <span>Secure simulated checkout</span>
+                </div>
             </div>
-
-        </div>
-
-    </section>
-
-    <!-- related merchandise -->
-    {% if related_products %}
-    {# related products #}
-    <section class="related-products">
-
-        <h2>You Might Also Like</h2>
-
-        <div class="shop-grid">
-
-            {# loop through related_products #}
-            {% for item in related_products %}
-            <article class="shop-card">
-
-                <a href="{{ url_for('product_detail', product_id=item.id) }}"
+        </section>
+        <!-- related merchandise -->
+        {% if related_products %}
+            {# related products #}
+            <section class="related-products">
+                <h2>You Might Also Like</h2>
+                <div class="shop-grid">
+                    {# loop through related_products #}
+                    {% for item in related_products %}
+                        <article class="shop-card">
+                            <a href="{{ url_for('product_detail', product_id=item.id) }}"
                    class="shop-card-image">
-
-                    {% if item.image %}
-                    <img src="{{ image_url(item.image) }}"
+                                {% if item.image %}
+                                    <img src="{{ image_url(item.image) }}"
                          alt="{{ item.name }}"
                          data-fallback="{{ url_for('static', filename='images/placeholders/product-placeholder.png') }}" onerror="this.onerror=null; this.src=this.dataset.fallback;"
                          >
-                         
-                    {% else %}
-                    <div class="shop-no-image">SIDE-B</div>
-                    {% endif %}
-
-                </a>
-
-                <div class="shop-card-content">
-                    <p class="shop-card-artist">{{ item.artist }}</p>
-                    <h3>{{ item.name }}</h3>
-
-                    <div class="shop-card-bottom">
-                        <span class="shop-card-price">
-                            ${{ "%.2f"|format(item.price|float) }}
-                        </span>
-
-                        <a href="{{ url_for('product_detail', product_id=item.id) }}"
+                                {% else %}
+                                    <div class="shop-no-image">SIDE-B</div>
+                                {% endif %}
+                            </a>
+                            <div class="shop-card-content">
+                                <p class="shop-card-artist">{{ item.artist }}</p>
+                                <h3>{{ item.name }}</h3>
+                                <div class="shop-card-bottom">
+                                    <span class="shop-card-price">
+                                        ${{ "%.2f"|format(item.price|float) }}
+                                    </span>
+                                    <a href="{{ url_for('product_detail', product_id=item.id) }}"
                            class="shop-card-button">
                             View
                         </a>
-                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
                 </div>
-
-            </article>
-            {% endfor %}
-
-        </div>
-    </section>
-    {% endif %}
-
-</main>
-
-<script src="{{ url_for('static', filename='js/product/product.js') }}"></script>
-
+            </section>
+        {% endif %}
+    </main>
+    <script src="{{ url_for('static', filename='js/product/product.js') }}">
+    </script>
 {% endblock %}
