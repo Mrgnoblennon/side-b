@@ -24,7 +24,7 @@
                     <strong>{{ stats.order_count }}</strong>
                 </div>
                 <div class="cart-summary">
-                    <h3>Total Sale Price</h3>
+                    <h3>Total Sale Price (Revenue)</h3>
                     <strong>
                         ${{ "%.2f"|format(stats.revenue_cents / 100) }}
                     </strong>
@@ -32,6 +32,11 @@
                 <div class="cart-summary">
                     <h3>Total Cost Price</h3>
                     <strong>${{ "%.2f"|format(stats.cost_cents / 100) }}</strong>
+                </div>
+                <!-- gross profit is revenue minus product costs -->
+                <div class="cart-summary">
+                    <h3>Gross Profit</h3>
+                    <strong>${{ "%.2f"|format((stats.revenue_cents - stats.cost_cents) / 100) }}</strong>
                 </div>
             </div>
             <!-- cart summary -->
@@ -47,7 +52,8 @@
                                     <th>Customer</th>
                                     <th>Items</th>
                                     <th>Cost Price</th>
-                                    <th>Sale Price</th>
+                                    <th>Sale Price (Revenue)</th>
+                                    <th>Gross Profit</th>
                                     <th>Details</th>
                                 </tr>
                             </thead>
@@ -64,6 +70,8 @@
                                         <td>
                                             ${{ "%.2f"|format(order.total_cents / 100) }}
                                         </td>
+                                        <!-- calculate gross profit for this order -->
+                                        <td>${{ "%.2f"|format((order.total_cents - order.cost_cents) / 100) }}</td>
                                         <td>
                                             <a href="{{ url_for('admin_order_detail', order_id=order.id) }}">View</a>
                                         </td>
