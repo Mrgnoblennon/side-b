@@ -81,20 +81,28 @@ def initialise_database():
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
         # calculate a simulated cost price for every catalogue product
-        product_columns = {row["name"] for row in db.execute("PRAGMA table_xinfo(products)")}
+        product_columns = set()
+        for row in db.execute("PRAGMA table_xinfo(products)"):
+            product_columns.add(row["name"])
         if "cost_price" not in product_columns:
             db.execute("ALTER TABLE products ADD COLUMN cost_price REAL GENERATED ALWAYS AS (ROUND(price / 2.0, 2)) VIRTUAL")
         # store simulated cost prices for completed purchases
-        order_item_columns = {row["name"] for row in db.execute("PRAGMA table_info(order_items)")}
+        order_item_columns = set()
+        for row in db.execute("PRAGMA table_info(order_items)"):
+            order_item_columns.add(row["name"])
         if "unit_cost_cents" not in order_item_columns:
             db.execute("ALTER TABLE order_items ADD COLUMN unit_cost_cents INTEGER NOT NULL DEFAULT 0")
             db.execute("UPDATE order_items SET unit_cost_cents = (unit_price_cents + 1) / 2")
-        artist_columns = {row["name"] for row in db.execute("PRAGMA table_info(artists)")}
+        artist_columns = set()
+        for row in db.execute("PRAGMA table_info(artists)"):
+            artist_columns.add(row["name"])
         if "featured" not in artist_columns:
             db.execute("ALTER TABLE artists ADD COLUMN featured INTEGER NOT NULL DEFAULT 0")
             db.execute("UPDATE artists SET featured=1 WHERE id IN (SELECT id FROM artists ORDER BY id LIMIT 4)")
         for table in ("artists", "products"):
-            columns = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
+            columns = set()
+            for row in db.execute(f"PRAGMA table_info({table})"):
+                columns.add(row["name"])
             if "archived" not in columns:
                 db.execute(f"ALTER TABLE {table} ADD COLUMN archived INTEGER NOT NULL DEFAULT 0")
 
@@ -115,7 +123,10 @@ def list_categories(include_archived=False):
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
         query = "SELECT name FROM categories" + ("" if include_archived else " WHERE archived=0") + " ORDER BY name COLLATE NOCASE"
-        return [row["name"] for row in db.execute(query)]
+        names = []
+        for row in db.execute(query):
+            names.append(row["name"])
+        return names
 
 
 def category_details():
@@ -176,7 +187,11 @@ def place_order(customer, cart):
             stock = variant["stock"] if variant else product["stock"]
             if quantity > stock:
                 raise ValueError(f"Not enough stock for {product['name']}.")
-            label = " · ".join(str(variant[k]) for k in ("size", "edition", "fit", "finish", "option") if variant and variant[k])
+            labels = []
+            for key in ("size", "edition", "fit", "finish", "option"):
+                if variant and variant[key]:
+                    labels.append(str(variant[key]))
+            label = " · ".join(labels)
             cents = int(Decimal(str(product["price"])) * 100)
             lines.append((product, variant_id, label, quantity, cents))
         # aggregate quantities for duplicate cart entries before stock changes.
@@ -193,7 +208,9 @@ def place_order(customer, cart):
                                     (quantity, product_id, quantity))
             if result.rowcount != 1:
                 raise ValueError("Stock changed. Please review your cart.")
-        total = sum(quantity * cents for _, _, _, quantity, cents in lines)
+        total = 0
+        for product, variant_id, label, quantity, cents in lines:
+            total += quantity * cents
         cursor = db.execute("INSERT INTO orders (customer_name, email, phone, suburb, total_cents) VALUES (?, ?, ?, ?, ?)",
                             (customer["name"], customer["email"], customer["phone"], customer["suburb"], total))
         order_id = cursor.lastrowid
@@ -211,7 +228,9 @@ def load_order(order_id):
         order = db.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
         if not order:
             return None, []
-        items = [dict(row) for row in db.execute("SELECT * FROM order_items WHERE order_id = ?", (order_id,))]
+        items = []
+        for row in db.execute("SELECT * FROM order_items WHERE order_id = ?", (order_id,)):
+            items.append(dict(row))
     order = dict(order)
     order["cost_cents"] = 0
     for item in items:
@@ -229,7 +248,10 @@ def seed_products(artists):
         for artist in artists:
             for product in artist.get("merch", []):
                 variants = product.get("variants", [])
-                colours = {v["colour"] for v in variants if v.get("colour")}
+                colours = set()
+                for variant in variants:
+                    if variant.get("colour"):
+                        colours.add(variant["colour"])
                 # only a shared colour can be represented by one product.
                 colour = product.get("colour") or (next(iter(colours)) if len(colours) == 1 else None)
                 db.execute(
@@ -256,7 +278,9 @@ def load_products(include_archived=False):
     # retrieve products from the database
     """Return dictionaries compatible with the existing Flask templates/cart."""
     with connect() as db:
-        products = [dict(row) for row in db.execute("SELECT * FROM products ORDER BY id" if include_archived else "SELECT * FROM products WHERE archived=0 AND artist_id IN (SELECT id FROM artists WHERE archived=0) ORDER BY id")]
+        products = []
+        for row in db.execute("SELECT * FROM products ORDER BY id" if include_archived else "SELECT * FROM products WHERE archived=0 AND artist_id IN (SELECT id FROM artists WHERE archived=0) ORDER BY id"):
+            products.append(dict(row))
         for product in products:
             product["variants"] = [
                 {key: value for key, value in dict(row).items() if value is not None and key != "product_id"}
@@ -305,7 +329,9 @@ def update_product(product_id, fields, variant_stock):
         stock = int(fields["stock"])
         if not name or len(name) > 200 or not category or len(category) > 100 or len(description) > 10000 or len(colour) > 100 or not price.is_finite() or price < 0 or price > 999999 or price.as_tuple().exponent < -2 or stock < 0:
             raise ValueError
-        parsed_variants = {str(key): int(value) for key, value in variant_stock.items()}
+        parsed_variants = {}
+        for key, value in variant_stock.items():
+            parsed_variants[str(key)] = int(value)
         if any(value < 0 for value in parsed_variants.values()):
             raise ValueError
     except (KeyError, ValueError, TypeError, InvalidOperation):
@@ -314,7 +340,9 @@ def update_product(product_id, fields, variant_stock):
         product = db.execute("SELECT id FROM products WHERE id = ?", (product_id,)).fetchone()
         if not product:
             raise LookupError("Product not found.")
-        existing = {row["id"] for row in db.execute("SELECT id FROM variants WHERE product_id = ?", (product_id,))}
+        existing = set()
+        for row in db.execute("SELECT id FROM variants WHERE product_id = ?", (product_id,)):
+            existing.add(row["id"])
         if existing != set(parsed_variants):
             raise ValueError("Product options have changed. Refresh the page and try again.")
         db.execute("UPDATE products SET name = ?, category = ?, description = ?, colour = ?, price = ?, stock = ?, image = ? WHERE id = ?",
@@ -346,7 +374,9 @@ def seed_artists(catalogue):
 def load_artists(include_archived=False):
     # retrieve artists from the database
     with connect() as db:
-        artists = [dict(row) for row in db.execute("SELECT * FROM artists ORDER BY id" if include_archived else "SELECT * FROM artists WHERE archived=0 ORDER BY id")]
+        artists = []
+        for row in db.execute("SELECT * FROM artists ORDER BY id" if include_archived else "SELECT * FROM artists WHERE archived=0 ORDER BY id"):
+            artists.append(dict(row))
         for artist in artists:
             artist["gallery"] = [row["image"] for row in db.execute(
                 "SELECT image FROM artist_gallery WHERE artist_id = ? ORDER BY id", (artist["id"],))]
@@ -425,7 +455,9 @@ def add_product_variant(product_id, fields):
             raise ValueError
     except (TypeError, ValueError):
         raise ValueError("Variant stock must be a non-negative whole number.")
-    values = {key: fields.get(key, "").strip() for key in ("size", "edition", "fit", "finish", "option")}
+    values = {}
+    for key in ("size", "edition", "fit", "finish", "option"):
+        values[key] = fields.get(key, "").strip()
     if not any(values.values()):
         raise ValueError("Enter at least one option, such as a size or edition.")
     if any(len(value) > 100 for value in values.values()):
@@ -455,7 +487,9 @@ def edit_product_variant(product_id, variant_id, fields):
     except (TypeError, ValueError):
         raise ValueError("Variant stock must be a non-negative whole number.")
     keys = ("size", "edition", "fit", "finish", "option")
-    values = {key: fields.get(key, "").strip() for key in keys}
+    values = {}
+    for key in keys:
+        values[key] = fields.get(key, "").strip()
     if not any(values.values()):
         raise ValueError("Enter at least one option, such as a size or edition.")
     if any(len(value) > 100 for value in values.values()):
