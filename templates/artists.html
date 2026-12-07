@@ -18,7 +18,7 @@
         <h1>Explore Artists</h1>
 
         <div class="artist-grid">
-            {# loop through artists #}
+            <!-- loop through artists -->
             {% for artist in artists %}
         
                 <a href="{{ url_for('artist_page', slug=artist.slug) }}" class="artist-link">
