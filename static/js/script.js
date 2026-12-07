@@ -19,7 +19,10 @@ function scrollMerch(direction, carouselId = "merch-carousel") {
   const carousel = document.getElementById(carouselId);
 
   // find the first product card
-  const card = carousel?.querySelector(".merch-card");
+  let card = null;
+  if (carousel) {
+      card = carousel.querySelector(".merch-card");
+  }
 
   // stop if no products exist
   if (!carousel || !card) {
