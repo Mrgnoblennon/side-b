@@ -74,6 +74,7 @@ nav a {
   transition: transform 0.25s ease;
 }
 
+/* lift the product card when hovered */
 .product-card:hover {
   transform: translateY(-6px);
 }
@@ -169,6 +170,7 @@ nav a {
   transform: translateY(-6px);
 }
 
+/* make the entire artist card clickable */
 .artist-link {
   text-decoration: none;
   color: inherit;

@@ -73,6 +73,7 @@
     background: #35313e;
 }
 
+/* highlight the selected category */
 .shop-filter.active {
     background: var(--shop-accent);
     border-color: var(--shop-accent);
@@ -102,6 +103,7 @@
     background: var(--shop-card-hover);
 }
 
+/* keep product images inside a consistent frame */
 .shop-card-image {
     display: block;
     background: #ffffff;
@@ -185,6 +187,7 @@
     margin-bottom: 35px;
 }
 
+/* place the product gallery beside the details */
 .product-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -209,6 +212,7 @@
     object-fit: contain;
 }
 
+/* arrange the smaller gallery images */
 .product-thumbnails {
     display: flex;
     flex-wrap: wrap;
@@ -292,6 +296,7 @@
     cursor: pointer;
 }
 
+/* group the quantity input and adjustment buttons */
 .quantity-control {
     display: inline-flex;
     align-items: center;
@@ -450,14 +455,17 @@
 .cart-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
 .cart-items { display: grid; gap: 18px; }
 .cart-item, .cart-summary, .cart-empty { background: var(--shop-card); border: 1px solid var(--shop-border); border-radius: 22px; padding: 24px; }
+/* arrange the product image and cart controls */
 .cart-item { display: grid; grid-template-columns: 125px minmax(0,1fr) auto; align-items: start; gap: 20px; }
 .cart-item img { width: 125px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .cart-item h2 { font-size: 1.1rem; margin: 4px 0; }
 .cart-item-info p { color: var(--shop-muted); margin: 6px 0; }
+/* group the quantity input and update button */
 .cart-update { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
 .cart-update input { width: 65px; padding: 8px; border-radius: 8px; border: 1px solid var(--shop-border); background: #24242b; color: white; }
 .cart-update button { cursor: pointer; }
 .cart-remove { background: none; border: 0; color: #d9a6e8; padding: 6px 0; cursor: pointer; }
+/* display the order totals separately */
 .cart-summary { align-self: start; }
 .cart-summary p { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0; }
 .cart-summary .shop-filter, .cart-empty .shop-filter { display: inline-block; }
@@ -468,6 +476,7 @@
 
 /* simulated checkout */
 .cart-checkout-link { display: block; text-align: center; max-width: none; margin: 18px 0; }
+/* arrange the customer details form */
 .checkout-form { display: grid; gap: 15px; }
 .checkout-form label { display: grid; gap: 6px; font-weight: 600; }
 .checkout-form input { background: #24242b; color: var(--shop-text); border: 1px solid var(--shop-border); border-radius: 12px; padding: 13px; width: 100%; }
@@ -476,8 +485,10 @@
 
 /* admin order views */
 .admin-wrap { max-width: 1100px; margin: 0 auto; }
+/* arrange the order statistics */
 .admin-stat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-bottom: 24px; }
 .admin-stat-grid .cart-summary strong { font-size: 1.6rem; }
+/* allow wide admin tables to scroll */
 .admin-table-wrap { overflow-x: auto; }
 .admin-table { width: 100%; border-collapse: collapse; text-align: left; }
 .admin-table th,.admin-table td { padding: 14px 12px; border-bottom: 1px solid var(--shop-border); }
@@ -493,6 +504,7 @@
 .admin-product-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .admin-search { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
 .admin-search input { background: #24242b; color: var(--shop-text); border: 1px solid var(--shop-border); border-radius: 12px; padding: 12px; min-width: 220px; flex: 1; }
+/* arrange the product variant fields */
 .admin-variant-grid { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: 12px; align-items: center; }
 .admin-edit-note { color: var(--shop-muted); font-size: .9rem; }
 
@@ -506,14 +518,17 @@
 .admin-action-form { display:inline-flex;margin:0 }
 .admin-table a.admin-action,.admin-action { display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 15px;border:1px solid var(--shop-border);border-radius:10px;background:#33313b;color:var(--shop-text);font:inherit;font-size:.9rem;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s }
 .admin-table a.admin-action:hover,.admin-action:hover { background:#45414e;border-color:var(--shop-accent);text-decoration:none }
+/* distinguish archive actions from other buttons */
 .admin-action-archive { background:transparent;color:#e8c3cd;border-color:#72515c }
 .admin-action-archive:hover { background:#442b35 }
+/* distinguish restore actions from other buttons */
 .admin-action-restore { background:#293d35;border-color:#4b7864;color:#d6f3e5 }
 .admin-action-restore:hover { background:#345344 }
 .checkout-form textarea,.checkout-form select { width:100%;min-width:0;background:#24242b;color:var(--shop-text);border:1px solid var(--shop-border);border-radius:12px;padding:13px;font:inherit;line-height:1.5;resize:vertical }
 .checkout-form textarea:focus,.checkout-form input:focus,.checkout-form select:focus { outline:2px solid var(--shop-accent);outline-offset:1px }
 .checkout-form label.admin-check-row { display:flex;align-items:center;justify-content:flex-start;gap:12px;cursor:pointer;line-height:1.4;font-weight:600;padding:7px 0 }
 .checkout-form .admin-check-row input[type="checkbox"],.admin-gallery-remove input[type="checkbox"] { width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:0;padding:0;accent-color:var(--shop-accent);cursor:pointer }
+/* align gallery removal controls */
 .admin-gallery-remove { display:inline-flex;align-items:center;gap:7px;font-size:.9rem }
 @media(max-width:600px){.admin-row-actions{min-width:0}.admin-action{min-height:40px}}
 
@@ -522,6 +537,7 @@
 .admin-option-list { display:grid;gap:16px;margin:18px 0 28px }
 .admin-option-form { padding:20px;border:1px solid var(--shop-border);border-radius:14px;background:#24242b }
 .admin-option-form h3 { margin:0;font-size:1rem }
+/* lay out the editable option fields */
 .admin-option-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px }
 .admin-option-form .admin-action { justify-self:start }
 @media(max-width:600px){.admin-option-fields{grid-template-columns:1fr}}
