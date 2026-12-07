@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     <main class="shop-page">
-        {# shop hero #}
+        <!-- shop hero -->
         <section class="shop-hero">
             <p class="shop-eyebrow">SIDE-B STAFF</p>
             <h1>Manage Categories</h1>
@@ -11,14 +11,14 @@
             <div class="admin-top">
                 <a href="{{ url_for('admin_products') }}" class="shop-filter">Back to Products</a>
             </div>
-            {# loop through get_flashed_messages #}
+            <!-- loop through get_flashed_messages -->
             {% for message in get_flashed_messages() %}
                 <p class="cart-notice" role="status">{{ message }}</p>
             {% endfor %}
-            {# cart summary #}
+            <!-- cart summary -->
             <section class="cart-summary">
                 <h2>Add Category</h2>
-                {# submit a new category name #}
+                <!-- submit a new category name -->
                 <form method="post" action="{{ url_for('admin_categories') }}" class="admin-search">
                     <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
                     <input type="text" name="name" required maxlength="100" placeholder="New category name" aria-label="Category name">
@@ -35,13 +35,13 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {# loop through categories #}
+                            <!-- loop through categories -->
                             {% for category in categories %}
                                 <tr>
                                     <td>{{ category.name }}</td>
                                     <td>{{ category.product_count }}</td>
                                     <td>{{ 'Archived' if category.archived else 'Active' }}</td>
-                                    {# archive or restore the category without deleting its products #}
+                                    <!-- archive or restore the category without deleting its products -->
                                     <td>
                                         <form class="admin-action-form" method="post" action="{{ url_for('admin_category_archive') }}" onsubmit="return confirm('Change this category status? Products and orders will be preserved.')">
                                             <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
