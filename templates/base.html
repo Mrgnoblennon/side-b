@@ -15,7 +15,7 @@
         <!-- navigation used on every page -->
         <header>
             <h1 class="nav-header">SIDE B.</h1>
-            {# site layout #}
+            <!-- site layout -->
             <nav>
                 <a href="/">Home</a>
                 <!-- placeholders -->
@@ -31,7 +31,7 @@
                         <span class="cart-nav-count">{{ cart_count }}</span>
                     {% endif %}
                 </a>
-                {# show the admin link only when logged in #}
+                <!-- show the admin link only when logged in -->
                 {% if session.get("admin_authenticated") %}
                     <a href="{{ url_for('admin_orders') }}">Admin</a>
                 {% endif %}
@@ -40,7 +40,7 @@
         <!-- content changes depending on the page -->
         {% block content %}
         {% endblock %}
-        {# site footer #}
+        <!-- site footer -->
         <footer class="site-footer">
             <div>
                 <strong>SIDE B.</strong>
