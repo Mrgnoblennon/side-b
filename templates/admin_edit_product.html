@@ -1,73 +1,159 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="shop-page">
-  {# shop hero #}
-  <section class="shop-hero"><p class="shop-eyebrow">SIDE-B STAFF</p><h1>Edit Product</h1><p>{{ product.artist }} — {{ product.name }}</p></section>
-  <div class="admin-wrap">
-    <div class="admin-top"><a href="{{ url_for('admin_products') }}" class="shop-filter">Back to Products</a><a href="{{ url_for('product_detail', product_id=product.id) }}" class="shop-filter">View in Shop</a></div>
-    {# loop through get_flashed_messages #}
-    {% for message in get_flashed_messages() %}<p class="cart-notice" role="status">{{ message }}</p>{% endfor %}
-    {# cart summary #}
-    <section class="cart-summary" style="max-width:720px">
-      {# submit changes to product details and image #}
-      <form method="post" enctype="multipart/form-data" class="checkout-form">
-        <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
-        <label>Product name <input type="text" name="name" value="{{ product.name }}" maxlength="200" required></label>
-        <label>Price (AUD) <input type="number" name="price" value="{{ '%.2f'|format(product.price|float) }}" min="0" max="999999" step="0.01" required></label>
-        <label>Category <input name="category" list="product-categories" value="{{ product.category }}" maxlength="100" required><datalist id="product-categories">{% for category in categories %}<option value="{{ category }}">{% endfor %}</datalist></label>
-        <label>Description <textarea name="description" rows="4" maxlength="10000">{{ product.description or '' }}</textarea></label>
-        <label>Colour <input type="text" name="colour" value="{{ product.colour or '' }}" maxlength="100"></label>
-        {% if product.variants %}
-          <h2>Stock by Variant</h2>
-          <p class="admin-edit-note">Save product details here. Edit each option's size, edition and stock in its own form below.</p>
-          <input type="hidden" name="stock" value="{{ product.stock }}">
-        {% else %}
-          <label>Stock quantity <input type="number" name="stock" value="{{ product.stock }}" min="0" step="1" required></label>
-        {% endif %}
-        <h2>Product image</h2>
-        {% if product.image %}<img src="{{ image_url(product.image) }}" alt="Current product image" style="width:180px;max-height:180px;object-fit:contain">{% else %}<p>No image uploaded.</p>{% endif %}
-        <label>Replace image <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-        {% if product.image %}<label class="admin-check-row"><input type="checkbox" name="remove_image" value="1"> Remove current image (unless replaced above)</label>{% endif %}
-        <button type="submit" class="product-add-cart">Save Changes</button>
-      </form>
-      <hr>
-      {% if product.variants %}
-      <h2>Edit existing options</h2>
-      <div class="admin-option-list">
-      {# loop through product.variants #}
-      {% for variant in product.variants %}
-        {# update an existing product variant #}
-        <form method="post" action="{{ url_for('admin_edit_variant', product_id=product.id, variant_id=variant.id) }}" class="checkout-form admin-option-form">
-          <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
-          <h3>Option {{ loop.index }}</h3>
-          <div class="admin-option-fields">
-            <label>Size <input name="size" maxlength="100" value="{{ variant.size or '' }}"></label>
-            <label>Edition <input name="edition" maxlength="100" value="{{ variant.edition or '' }}"></label>
-            <label>Fit <input name="fit" maxlength="100" value="{{ variant.fit or '' }}"></label>
-            <label>Finish <input name="finish" maxlength="100" value="{{ variant.finish or '' }}"></label>
-            <label>Other option <input name="option" maxlength="100" value="{{ variant.option or '' }}"></label>
-            <label>Stock <input type="number" name="stock" min="0" step="1" required value="{{ variant.stock }}"></label>
-          </div>
-          <button class="admin-action admin-action-edit" type="submit">Save Option {{ loop.index }}</button>
-        </form>
-      {% endfor %}
-      </div>
-      <hr>
-      {% endif %}
-      <h2>Add a product option</h2>
-      <p class="admin-edit-note">Enter a size, edition or another option. Each combination gets its own stock count. For example: size M, or edition Deluxe.</p>
-      {# add a new product variant #}
-      <form method="post" action="{{ url_for('admin_add_variant', product_id=product.id) }}" class="checkout-form">
-        <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
-        <label>Size (optional) <input name="size" maxlength="100" placeholder="XS, S, M, L, XL, A4, A3"></label>
-        <label>Edition (optional) <input name="edition" maxlength="100" placeholder="Standard, Deluxe"></label>
-        <label>Fit (optional) <input name="fit" maxlength="100" placeholder="Regular, Oversized"></label>
-        <label>Finish (optional) <input name="finish" maxlength="100" placeholder="Matte, Gloss"></label>
-        <label>Other option (optional) <input name="option" maxlength="100"></label>
-        <label>Stock for this option <input name="stock" type="number" min="0" step="1" value="0" required></label>
-        <button type="submit" class="product-add-cart">Add Option</button>
-      </form>
-    </section>
-  </div>
-</main>
+    <main class="shop-page">
+        {# shop hero #}
+        <section class="shop-hero">
+            <p class="shop-eyebrow">SIDE-B STAFF</p>
+            <h1>Edit Product</h1>
+            <p>
+                {{ product.artist }} — {{ product.name }}
+            </p>
+        </section>
+        <div class="admin-wrap">
+            <div class="admin-top">
+                <a href="{{ url_for('admin_products') }}" class="shop-filter">Back to Products</a>
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="shop-filter">View in Shop</a>
+            </div>
+            {# loop through get_flashed_messages #}
+            {% for message in get_flashed_messages() %}
+                <p class="cart-notice" role="status">{{ message }}</p>
+            {% endfor %}
+            {# cart summary #}
+            <section class="cart-summary" style="max-width:720px">
+                {# submit changes to product details and image #}
+                <form method="post" enctype="multipart/form-data" class="checkout-form">
+                    <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
+                    <label>
+                        Product name
+                        <input type="text" name="name" value="{{ product.name }}" maxlength="200" required>
+                    </label>
+                    <label>
+                        Price (AUD)
+                        <input type="number" name="price" value="{{ '%.2f'|format(product.price|float) }}" min="0" max="999999" step="0.01" required>
+                    </label>
+                    <label>
+                        Category
+                        <input name="category" list="product-categories" value="{{ product.category }}" maxlength="100" required>
+                        <datalist id="product-categories">
+                            {% for category in categories %}
+                                <option value="{{ category }}">
+                            {% endfor %}
+                        </datalist>
+                    </label>
+                    <label>
+                        Description
+                        <textarea name="description" rows="4" maxlength="10000">{{ product.description or '' }}</textarea>
+                    </label>
+                    <label>
+                        Colour
+                        <input type="text" name="colour" value="{{ product.colour or '' }}" maxlength="100">
+                    </label>
+                    {% if product.variants %}
+                        <h2>Stock by Variant</h2>
+                        <p class="admin-edit-note">Save product details here. Edit each option's size, edition and stock in its own form below.</p>
+                        <input type="hidden" name="stock" value="{{ product.stock }}">
+                    {% else %}
+                        <label>
+                            Stock quantity
+                            <input type="number" name="stock" value="{{ product.stock }}" min="0" step="1" required>
+                        </label>
+                    {% endif %}
+                    <h2>Product image</h2>
+                    {% if product.image %}
+                        <img src="{{ image_url(product.image) }}" alt="Current product image" style="width:180px;max-height:180px;object-fit:contain">
+                    {% else %}
+                        <p>No image uploaded.</p>
+                    {% endif %}
+                    <label>
+                        Replace image
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+                    </label>
+                    {% if product.image %}
+                        <label class="admin-check-row">
+                            <input type="checkbox" name="remove_image" value="1">
+                            Remove current image (unless replaced above)
+                        </label>
+                    {% endif %}
+                    <button type="submit" class="product-add-cart">Save Changes</button>
+                </form>
+                <hr>
+                {% if product.variants %}
+                    <h2>Edit existing options</h2>
+                    <div class="admin-option-list">
+                        {# loop through product.variants #}
+                        {% for variant in product.variants %}
+                            {# update an existing product variant #}
+                            <form method="post" action="{{ url_for('admin_edit_variant', product_id=product.id, variant_id=variant.id) }}" class="checkout-form admin-option-form">
+                                <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
+                                <h3>
+                                    Option {{ loop.index }}
+                                </h3>
+                                <div class="admin-option-fields">
+                                    <label>
+                                        Size
+                                        <input name="size" maxlength="100" value="{{ variant.size or '' }}">
+                                    </label>
+                                    <label>
+                                        Edition
+                                        <input name="edition" maxlength="100" value="{{ variant.edition or '' }}">
+                                    </label>
+                                    <label>
+                                        Fit
+                                        <input name="fit" maxlength="100" value="{{ variant.fit or '' }}">
+                                    </label>
+                                    <label>
+                                        Finish
+                                        <input name="finish" maxlength="100" value="{{ variant.finish or '' }}">
+                                    </label>
+                                    <label>
+                                        Other option
+                                        <input name="option" maxlength="100" value="{{ variant.option or '' }}">
+                                    </label>
+                                    <label>
+                                        Stock
+                                        <input type="number" name="stock" min="0" step="1" required value="{{ variant.stock }}">
+                                    </label>
+                                </div>
+                                <button class="admin-action admin-action-edit" type="submit">
+                                    Save Option {{ loop.index }}
+                                </button>
+                            </form>
+                        {% endfor %}
+                    </div>
+                    <hr>
+                {% endif %}
+                <h2>Add a product option</h2>
+                <p class="admin-edit-note">Enter a size, edition or another option. Each combination gets its own stock count. For example: size M, or edition Deluxe.</p>
+                {# add a new product variant #}
+                <form method="post" action="{{ url_for('admin_add_variant', product_id=product.id) }}" class="checkout-form">
+                    <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
+                    <label>
+                        Size (optional)
+                        <input name="size" maxlength="100" placeholder="XS, S, M, L, XL, A4, A3">
+                    </label>
+                    <label>
+                        Edition (optional)
+                        <input name="edition" maxlength="100" placeholder="Standard, Deluxe">
+                    </label>
+                    <label>
+                        Fit (optional)
+                        <input name="fit" maxlength="100" placeholder="Regular, Oversized">
+                    </label>
+                    <label>
+                        Finish (optional)
+                        <input name="finish" maxlength="100" placeholder="Matte, Gloss">
+                    </label>
+                    <label>
+                        Other option (optional)
+                        <input name="option" maxlength="100">
+                    </label>
+                    <label>
+                        Stock for this option
+                        <input name="stock" type="number" min="0" step="1" value="0" required>
+                    </label>
+                    <button type="submit" class="product-add-cart">Add Option</button>
+                </form>
+            </section>
+        </div>
+    </main>
 {% endblock %}
