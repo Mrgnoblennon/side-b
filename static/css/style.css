@@ -4,6 +4,7 @@
   --surface: #24222b;
   --text: #f5f2ed;
   --accent: #d8a6c8;
+  --muted-text: #b9b4c0;
 }
 /* add border and padding to each element */
 * {
@@ -133,7 +134,7 @@ nav a {
 .artist-card p {
   margin: 0;
   padding: 0 16px 20px;
-  color: #b9b4c0;
+  color: var(--muted-text);
   font-size: 0.9rem;
 }
 .artist-card {
@@ -570,7 +571,7 @@ header nav {
   background: var(--surface);
 }
 .site-footer p,.site-footer small {
-  color: #b9b4c0;
+  color: var(--muted-text);
 }
 .site-footer-links {
   display: flex;
@@ -762,4 +763,37 @@ header nav {
   #hero .hero-video {
     object-position: center;
   }
+}
+
+/* light mode colours and theme button */
+:root[data-theme="light"] {
+  --background: #f5f2ed;
+  --surface: #ffffff;
+  --text: #151419;
+  --accent: #7a3f6b;
+  --muted-text: #5b5560;
+}
+.theme-toggle {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.theme-toggle:hover, .theme-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--background);
+}
+:root[data-theme="light"] .artist-hero, :root[data-theme="light"] #hero {
+  color: #f5f2ed;
+  --accent: #d8a6c8;
+}
+@media (max-width: 600px) {
+  header nav { flex-wrap: wrap; justify-content: center; align-items: center; }
 }
