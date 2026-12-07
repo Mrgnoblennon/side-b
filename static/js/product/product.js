@@ -21,7 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const variantSelect = document.getElementById("productVariant");
     const stockMessage = document.getElementById("stockMessage");
     const cartMessage = document.getElementById("cartMessage");
-    const addButton = form?.querySelector(".product-add-cart");
+    let addButton = null;
+    if (form) {
+        addButton = form.querySelector(".product-add-cart");
+    }
 
     if (!form || !quantityInput || !decreaseButton || !increaseButton) return;
 
@@ -46,9 +49,13 @@ document.addEventListener("DOMContentLoaded", () => {
         decreaseButton.disabled = stock === 0 || Number(quantityInput.value) <= 1;
         if (addButton) addButton.disabled = stock === 0;
         if (stockMessage) {
-            stockMessage.textContent = waitingForVariant
-                ? "Choose an option to check availability."
-                : stock === 0 ? "Out of stock." : stock + " available";
+            if (waitingForVariant) {
+                stockMessage.textContent = "Choose an option to check availability.";
+            } else if (stock === 0) {
+                stockMessage.textContent = "Out of stock.";
+            } else {
+                stockMessage.textContent = stock + " available";
+            }
         }
     }
 
