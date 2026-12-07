@@ -39,7 +39,7 @@ cloudinary.config(
 )
 
 
-from seed_data import artists as sample_artists
+from seed_data import artists as sample_artists, orders as sample_orders
 
 @app.route("/")
 # define route function that will handle reququests
@@ -102,8 +102,13 @@ def shared_navigation():
 
 # initialise and seed the sqlite catalogue on first startup only.
 initialise_database()
-seed_products(sample_artists)
+new_catalogue = seed_products(sample_artists)
 seed_artists(sample_artists)
+
+# populate sample orders when creating a fresh catalogue
+if new_catalogue:
+    for order in sample_orders:
+        place_order(order["customer"], order["cart"])
 
 
 # retrieve products and attach their artist names
