@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     <main class="shop-page">
-        {# shop hero #}
+        <!-- shop hero -->
         <section class="shop-hero">
             <p class="shop-eyebrow">SIDE-B STAFF</p>
             <h1>Manage Products</h1>
@@ -19,13 +19,13 @@
                     </span>
                 </div>
             </div>
-            {# loop through get_flashed_messages #}
+            <!-- loop through get_flashed_messages -->
             {% for message in get_flashed_messages() %}
                 <p class="cart-notice">{{ message }}</p>
             {% endfor %}
-            {# cart summary #}
+            <!-- cart summary -->
             <section class="cart-summary">
-                {# send the search query as a url parameter #}
+                <!-- send the search query as a url parameter -->
                 <form method="get" class="admin-search">
                     <input type="search" name="q" value="{{ query }}" placeholder="Search product or artist" aria-label="Search products">
                     <button type="submit" class="shop-filter">Search</button>
