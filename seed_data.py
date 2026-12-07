@@ -6,13 +6,13 @@ artists = [
         "slug": "tame-impala",
         "genre": "Psychedelic Rock",
         "description": "Australian psychedelic music project led by Kevin Parker.",
-        "image": "images/artists/tame-impala/heroes/hero 1.jpeg",
-        "portrait": "images/artists/tame-impala/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/portraits/portrait%201",
         "biography": "Tame Impala is the psychedelic music project of Australian multi-instrumentalist Kevin Parker. Emerging from Perth, Parker developed a distinctive sound combining psychedelic rock, electronic music, pop and disco. Albums such as Lonerism, Currents and The Slow Rush helped establish Tame Impala as one of the most influential psychedelic acts of the modern era.",
         "gallery": [
-            "images/artists/tame-impala/gallery/gallery 1.jpeg",
-            "images/artists/tame-impala/gallery/gallery 2.jpeg",
-            "images/artists/tame-impala/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -24,7 +24,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/tame-impala/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "1-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "1-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -42,7 +42,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/tame-impala/merch/hoodies/hoodie.webp",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/hoodies/hoodie",
                 "variants": [
                     {"id": "2-V01", "size": "S", "colour": "Grey", "stock": 3},
                     {"id": "2-V02", "size": "M", "colour": "Grey", "stock": 3},
@@ -60,7 +60,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/tame-impala/merch/caps/cap.jpg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/caps/cap",
                 "variants": [
                     {
                         "id": "3-V01",
@@ -79,7 +79,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/tame-impala/merch/vinyl/vinyl.jpg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/vinyl/vinyl",
                 "variants": [
                     {
                         "id": "4-V01",
@@ -98,7 +98,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/tame-impala/merch/artwork/art 1.webp",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/artwork/art%201",
                 "variants": [
                     {"id": "5-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "5-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -114,7 +114,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/tame-impala/merch/tote-bags/tote 1.webp",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/tote-bags/tote%201",
                 "variants": [{"id": "6-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -126,7 +126,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/tame-impala/merch/sweatshirts/sweatshirt.webp",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/sweatshirts/sweatshirt",
                 "variants": [
                     {"id": "7-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "7-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -144,7 +144,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/tame-impala/merch/accessories/stickers.jpg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tame-impala/merch/accessories/stickers",
                 "variants": [{"id": "8-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -155,13 +155,13 @@ artists = [
         "slug": "mac-demarco",
         "genre": "Indie Rock",
         "description": "Canadian singer-songwriter known for his laid-back indie sound.",
-        "image": "images/artists/mac-demarco/heroes/hero 1.jpeg",
-        "portrait": "images/artists/mac-demarco/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/portraits/portrait%201",
         "biography": "Mac DeMarco is a Canadian singer-songwriter and multi-instrumentalist known for his relaxed approach to indie rock. His music combines jangly guitars, mellow melodies and personal songwriting with a distinctive sense of humour. Albums such as 2, Salad Days and This Old Dog helped establish his reputation as one of indie music’s most recognisable artists.",
         "gallery": [
-            "images/artists/mac-demarco/gallery/gallery 1.jpeg",
-            "images/artists/mac-demarco/gallery/gallery 2.jpeg",
-            "images/artists/mac-demarco/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -173,7 +173,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/mac-demarco/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "9-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "9-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -191,7 +191,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/mac-demarco/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "10-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "10-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -209,7 +209,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/mac-demarco/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "11-V01",
@@ -228,7 +228,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/mac-demarco/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "12-V01",
@@ -247,7 +247,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/mac-demarco/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/artwork/art%201",
                 "variants": [
                     {"id": "13-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "13-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -263,7 +263,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/mac-demarco/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/tote-bags/tote%201",
                 "variants": [{"id": "14-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -275,7 +275,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/mac-demarco/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "15-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "15-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -293,7 +293,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/mac-demarco/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mac-demarco/merch/accessories/stickers%201",
                 "variants": [{"id": "16-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -304,13 +304,13 @@ artists = [
         "slug": "sticky-fingers",
         "genre": "Indie Rock / Reggae",
         "description": "Australian band known for blending indie rock, reggae and psychedelic influences.",
-        "image": "images/artists/sticky-fingers/heroes/hero 1.jpeg",
-        "portrait": "images/artists/sticky-fingers/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/portraits/portrait%201",
         "biography": "Sticky Fingers are an Australian band formed in Sydney, known for combining indie rock, reggae, dub and psychedelic influences. Their relaxed grooves, distinctive vocals and energetic live performances helped them build a dedicated following. Albums such as Caress Your Soul, Land of Pleasure and Westway established their place in Australian alternative music.",
         "gallery": [
-            "images/artists/sticky-fingers/gallery/gallery 1.jpeg",
-            "images/artists/sticky-fingers/gallery/gallery 2.jpeg",
-            "images/artists/sticky-fingers/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -322,7 +322,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/sticky-fingers/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "17-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "17-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -340,7 +340,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/sticky-fingers/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "18-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "18-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -358,7 +358,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/sticky-fingers/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "19-V01",
@@ -377,7 +377,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/sticky-fingers/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "20-V01",
@@ -396,7 +396,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/sticky-fingers/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/artwork/art%201",
                 "variants": [
                     {"id": "21-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "21-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -412,7 +412,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/sticky-fingers/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/tote-bags/tote%201",
                 "variants": [{"id": "22-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -424,7 +424,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/sticky-fingers/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "23-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "23-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -442,7 +442,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/sticky-fingers/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/sticky-fingers/merch/accessories/stickers%201",
                 "variants": [{"id": "24-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -453,13 +453,13 @@ artists = [
         "slug": "frank-ocean",
         "genre": "Alternative R&B",
         "description": "American singer-songwriter known for his experimental R&B, emotional storytelling and atmospheric production.",
-        "image": "images/artists/frank-ocean/heroes/hero 1.jpeg",
-        "portrait": "images/artists/frank-ocean/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/portraits/portrait%201",
         "biography": "Frank Ocean is an American singer-songwriter recognised for his emotional storytelling, experimental production and distinctive approach to contemporary R&B. His projects Channel Orange and Blonde received widespread acclaim for their songwriting and exploration of identity, love and personal experience. His influence extends across R&B, alternative pop and modern hip-hop.",
         "gallery": [
-            "images/artists/frank-ocean/gallery/gallery 1.jpeg",
-            "images/artists/frank-ocean/gallery/gallery 2.jpeg",
-            "images/artists/frank-ocean/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -471,7 +471,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/frank-ocean/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "25-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "25-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -489,7 +489,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/frank-ocean/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "26-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "26-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -507,7 +507,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/frank-ocean/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "27-V01",
@@ -526,7 +526,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/frank-ocean/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "28-V01",
@@ -545,7 +545,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/frank-ocean/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/artwork/art%201",
                 "variants": [
                     {"id": "29-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "29-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -561,7 +561,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/frank-ocean/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/tote-bags/tote%201",
                 "variants": [{"id": "30-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -573,7 +573,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/frank-ocean/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "31-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "31-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -591,7 +591,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/frank-ocean/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/frank-ocean/merch/accessories/stickers%201",
                 "variants": [{"id": "32-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -602,13 +602,13 @@ artists = [
         "slug": "khruangbin",
         "genre": "Psychedelic Funk / Soul",
         "description": "American trio blending psychedelic funk, soul, dub and global musical influences.",
-        "image": "images/artists/khruangbin/heroes/hero 1.jpeg",
-        "portrait": "images/artists/khruangbin/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/portraits/portrait%201",
         "biography": "Khruangbin are an American trio from Houston, Texas, consisting of Laura Lee, Mark Speer and Donald Johnson. Their largely instrumental music blends psychedelic funk, soul, dub and musical influences from around the world. Known for their distinctive guitar tones, smooth basslines and relaxed rhythms, the band has developed an instantly recognisable sound and visual identity.",
         "gallery": [
-            "images/artists/khruangbin/gallery/gallery 1.jpeg",
-            "images/artists/khruangbin/gallery/gallery 2.jpeg",
-            "images/artists/khruangbin/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -620,7 +620,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/khruangbin/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "33-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "33-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -638,7 +638,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/khruangbin/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "34-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "34-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -656,7 +656,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/khruangbin/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "35-V01",
@@ -675,7 +675,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/khruangbin/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "36-V01",
@@ -694,7 +694,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/khruangbin/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/artwork/art%201",
                 "variants": [
                     {"id": "37-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "37-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -710,7 +710,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/khruangbin/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/tote-bags/tote%201",
                 "variants": [{"id": "38-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -722,7 +722,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/khruangbin/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "39-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "39-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -740,7 +740,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/khruangbin/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/khruangbin/merch/accessories/stickers%201",
                 "variants": [{"id": "40-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -751,13 +751,13 @@ artists = [
         "slug": "men-i-trust",
         "genre": "Dream Pop / Indie",
         "description": "Canadian indie band known for their dreamy melodies, smooth basslines and atmospheric sound.",
-        "image": "images/artists/men-i-trust/heroes/hero 1.jpeg",
-        "portrait": "images/artists/men-i-trust/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/portraits/portrait%201",
         "biography": "Men I Trust are a Canadian indie band from Quebec, known for their dreamy production, soft vocals and smooth bass-driven melodies. Their music combines dream pop, indie and electronic influences to create a calm, atmospheric sound. Songs such as Show Me How and Lauren helped introduce their music to a wider international audience.",
         "gallery": [
-            "images/artists/men-i-trust/gallery/gallery 1.jpeg",
-            "images/artists/men-i-trust/gallery/gallery 2.jpeg",
-            "images/artists/men-i-trust/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -769,7 +769,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/men-i-trust/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "41-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "41-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -787,7 +787,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/men-i-trust/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "42-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "42-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -805,7 +805,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/men-i-trust/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "43-V01",
@@ -824,7 +824,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/men-i-trust/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "44-V01",
@@ -843,7 +843,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/men-i-trust/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/artwork/art%201",
                 "variants": [
                     {"id": "45-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "45-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -859,7 +859,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/men-i-trust/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/tote-bags/tote%201",
                 "variants": [{"id": "46-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -871,7 +871,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/men-i-trust/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "47-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "47-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -889,7 +889,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/men-i-trust/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/men-i-trust/merch/accessories/stickers%201",
                 "variants": [{"id": "48-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -900,13 +900,13 @@ artists = [
         "slug": "mf-doom",
         "genre": "Alternative Hip-Hop",
         "description": "British-American rapper and producer celebrated for his intricate wordplay, masked persona and underground hip-hop influence.",
-        "image": "images/artists/mf-doom/heroes/hero 1.jpeg",
-        "portrait": "images/artists/mf-doom/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/portraits/portrait%201",
         "biography": "MF DOOM was a British-American rapper and producer known for his intricate lyricism, comic-book-inspired identity and distinctive metal mask. Born Daniel Dumile, he became one of underground hip-hop’s most influential figures. His music combined unusual samples, complex rhymes and an unmistakable sense of humour.",
         "gallery": [
-            "images/artists/mf-doom/gallery/gallery 1.jpeg",
-            "images/artists/mf-doom/gallery/gallery 2.jpeg",
-            "images/artists/mf-doom/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -918,7 +918,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/mf-doom/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "49-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "49-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -936,7 +936,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/mf-doom/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "50-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "50-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -954,7 +954,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/mf-doom/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "51-V01",
@@ -973,7 +973,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/mf-doom/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "52-V01",
@@ -992,7 +992,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/mf-doom/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/artwork/art%201",
                 "variants": [
                     {"id": "53-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "53-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -1008,7 +1008,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/mf-doom/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/tote-bags/tote%201",
                 "variants": [{"id": "54-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -1020,7 +1020,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/mf-doom/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "55-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "55-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1038,7 +1038,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/mf-doom/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/mf-doom/merch/accessories/stickers%201",
                 "variants": [{"id": "56-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -1049,13 +1049,13 @@ artists = [
         "slug": "pink-pantheress",
         "genre": "UK Garage / Alternative Pop",
         "description": "British singer and producer known for blending UK garage, drum and bass, and nostalgic pop.",
-        "image": "images/artists/pink-pantheress/heroes/hero 1.jpeg",
-        "portrait": "images/artists/pink-pantheress/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/portraits/portrait%201",
         "biography": "PinkPantheress is a British singer-songwriter and producer known for combining UK garage, drum and bass, bedroom pop and nostalgic electronic sounds. Her short, melodic songs first gained widespread attention online before reaching international audiences. Her distinctive production style and soft vocals have made her an influential voice in modern alternative pop.",
         "gallery": [
-            "images/artists/pink-pantheress/gallery/gallery 1.jpeg",
-            "images/artists/pink-pantheress/gallery/gallery 2.jpeg",
-            "images/artists/pink-pantheress/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -1067,7 +1067,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/pink-pantheress/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "57-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "57-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -1085,7 +1085,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/pink-pantheress/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "58-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "58-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1103,7 +1103,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/pink-pantheress/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "59-V01",
@@ -1122,7 +1122,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/pink-pantheress/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "60-V01",
@@ -1141,7 +1141,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/pink-pantheress/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/artwork/art%201",
                 "variants": [
                     {"id": "61-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "61-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -1157,7 +1157,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/pink-pantheress/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/tote-bags/tote%201",
                 "variants": [{"id": "62-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -1169,7 +1169,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/pink-pantheress/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "63-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "63-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1187,7 +1187,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/pink-pantheress/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/pink-pantheress/merch/accessories/stickers%201",
                 "variants": [{"id": "64-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -1198,13 +1198,13 @@ artists = [
         "slug": "dope-lemon",
         "genre": "Psychedelic Rock / Indie Folk",
         "description": "Australian psychedelic music project led by Angus Stone, known for its laid-back grooves, dreamy melodies and mellow sound.",
-        "image": "images/artists/dope-lemon/heroes/hero 1.jpeg",
-        "portrait": "images/artists/dope-lemon/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/portraits/portrait%201",
         "biography": "Dope Lemon is the psychedelic music project of Australian musician Angus Stone. The project combines relaxed guitar melodies, blues influences and hazy psychedelic production to create a distinctive laid-back sound. Albums such as Honey Bones and Smooth Big Cat showcase its dreamy atmosphere, storytelling and mellow grooves.",
         "gallery": [
-            "images/artists/dope-lemon/gallery/gallery 1.jpeg",
-            "images/artists/dope-lemon/gallery/gallery 2.jpeg",
-            "images/artists/dope-lemon/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -1216,7 +1216,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/dope-lemon/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "65-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "65-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -1234,7 +1234,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/dope-lemon/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "66-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "66-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1252,7 +1252,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/dope-lemon/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "67-V01",
@@ -1271,7 +1271,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/dope-lemon/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "68-V01",
@@ -1290,7 +1290,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/dope-lemon/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/artwork/art%201",
                 "variants": [
                     {"id": "69-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "69-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -1306,7 +1306,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/dope-lemon/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/tote-bags/tote%201",
                 "variants": [{"id": "70-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -1318,7 +1318,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/dope-lemon/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "71-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "71-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1336,7 +1336,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/dope-lemon/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/dope-lemon/merch/accessories/stickers%201",
                 "variants": [{"id": "72-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -1347,13 +1347,13 @@ artists = [
         "slug": "kaytranada",
         "genre": "Electronic / House / Hip-Hop",
         "description": "Haitian-Canadian producer and DJ known for his distinctive blend of house, funk, hip-hop and R&B.",
-        "image": "images/artists/kaytranada/heroes/hero 1.jpeg",
-        "portrait": "images/artists/kaytranada/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/portraits/portrait%201",
         "biography": "Kaytranada is a Haitian-Canadian producer and DJ recognised for his distinctive combination of house, funk, hip-hop and R&B. His rhythmic production style features energetic drum patterns, soulful samples and smooth basslines. Albums such as 99.9% and Bubba helped establish him as one of contemporary electronic music’s most recognisable producers.",
         "gallery": [
-            "images/artists/kaytranada/gallery/gallery 1.jpeg",
-            "images/artists/kaytranada/gallery/gallery 2.jpeg",
-            "images/artists/kaytranada/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -1365,7 +1365,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/kaytranada/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "73-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "73-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -1383,7 +1383,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/kaytranada/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "74-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "74-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1401,7 +1401,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/kaytranada/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "75-V01",
@@ -1420,7 +1420,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/kaytranada/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "76-V01",
@@ -1439,7 +1439,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/kaytranada/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/artwork/art%201",
                 "variants": [
                     {"id": "77-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "77-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -1455,7 +1455,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/kaytranada/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/tote-bags/tote%201",
                 "variants": [{"id": "78-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -1467,7 +1467,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/kaytranada/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "79-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "79-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1485,7 +1485,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/kaytranada/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/kaytranada/merch/accessories/stickers%201",
                 "variants": [{"id": "80-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -1496,13 +1496,13 @@ artists = [
         "slug": "tyler-the-creator",
         "genre": "Alternative Hip-Hop / R&B",
         "description": "American rapper, producer and creative artist known for his genre-blending albums, distinctive production and visual style.",
-        "image": "images/artists/tyler-the-creator/heroes/hero 1.jpeg",
-        "portrait": "images/artists/tyler-the-creator/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/portraits/portrait%201",
         "biography": "Tyler, the Creator is an American rapper, producer and creative artist known for his constantly evolving musical and visual identity. Emerging as a founding member of Odd Future, he developed a solo career combining hip-hop, jazz, soul and alternative R&B. Albums such as Flower Boy, Igor and Call Me If You Get Lost demonstrate his distinctive production and storytelling.",
         "gallery": [
-            "images/artists/tyler-the-creator/gallery/gallery 1.jpeg",
-            "images/artists/tyler-the-creator/gallery/gallery 2.jpeg",
-            "images/artists/tyler-the-creator/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -1514,7 +1514,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/tyler-the-creator/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "81-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "81-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -1532,7 +1532,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/tyler-the-creator/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "82-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "82-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1550,7 +1550,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/tyler-the-creator/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "83-V01",
@@ -1569,7 +1569,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/tyler-the-creator/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "84-V01",
@@ -1588,7 +1588,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/tyler-the-creator/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/artwork/art%201",
                 "variants": [
                     {"id": "85-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "85-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -1604,7 +1604,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/tyler-the-creator/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/tote-bags/tote%201",
                 "variants": [{"id": "86-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -1616,7 +1616,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/tyler-the-creator/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "87-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "87-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1634,7 +1634,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/tyler-the-creator/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/tyler-the-creator/merch/accessories/stickers%201",
                 "variants": [{"id": "88-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
@@ -1645,13 +1645,13 @@ artists = [
         "slug": "lorde",
         "genre": "Alternative Pop / Art Pop",
         "description": "New Zealand singer-songwriter known for her distinctive vocals, introspective lyrics and atmospheric pop production.",
-        "image": "images/artists/lorde/heroes/hero 1.jpeg",
-        "portrait": "images/artists/lorde/portraits/portrait 1.jpeg",
+        "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/heroes/hero%201",
+        "portrait": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/portraits/portrait%201",
         "biography": "Lorde is a New Zealand singer-songwriter known for her distinctive vocals, introspective songwriting and atmospheric approach to pop music. She gained international recognition with Royals and her debut album Pure Heroine. Later projects including Melodrama and Solar Power explored personal growth, relationships and changing perspectives through inventive pop production.",
         "gallery": [
-            "images/artists/lorde/gallery/gallery 1.jpeg",
-            "images/artists/lorde/gallery/gallery 2.jpeg",
-            "images/artists/lorde/gallery/gallery 3.jpeg",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/gallery/gallery%201",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/gallery/gallery%202",
+            "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/gallery/gallery%203",
         ],
         "merch": [
             {
@@ -1663,7 +1663,7 @@ artists = [
                 "price": 39.99,
                 "cost_price": 18.00,
                 "stock": 20,
-                "image": "images/artists/lorde/merch/t-shirts/t-shirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/t-shirts/t-shirt%201",
                 "variants": [
                     {"id": "89-V01", "size": "S", "colour": "Black", "stock": 4},
                     {"id": "89-V02", "size": "M", "colour": "Black", "stock": 4},
@@ -1681,7 +1681,7 @@ artists = [
                 "price": 79.99,
                 "cost_price": 35.00,
                 "stock": 15,
-                "image": "images/artists/lorde/merch/hoodies/hoodie 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/hoodies/hoodie%201",
                 "variants": [
                     {"id": "90-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "90-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1699,7 +1699,7 @@ artists = [
                 "price": 29.99,
                 "cost_price": 12.00,
                 "stock": 12,
-                "image": "images/artists/lorde/merch/hats/hat 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/hats/hat%201",
                 "variants": [
                     {
                         "id": "91-V01",
@@ -1718,7 +1718,7 @@ artists = [
                 "price": 49.99,
                 "cost_price": 24.00,
                 "stock": 10,
-                "image": "images/artists/lorde/merch/vinyl/vinyl 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/vinyl/vinyl%201",
                 "variants": [
                     {
                         "id": "92-V01",
@@ -1737,7 +1737,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 25,
-                "image": "images/artists/lorde/merch/artwork/art 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/artwork/art%201",
                 "variants": [
                     {"id": "93-V01", "size": "A4", "finish": "Unframed", "stock": 9},
                     {"id": "93-V02", "size": "A3", "finish": "Unframed", "stock": 8},
@@ -1753,7 +1753,7 @@ artists = [
                 "price": 24.99,
                 "cost_price": 10.00,
                 "stock": 18,
-                "image": "images/artists/lorde/merch/tote-bags/tote 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/tote-bags/tote%201",
                 "variants": [{"id": "94-V01", "colour": "Natural", "stock": 18}],
             },
             {
@@ -1765,7 +1765,7 @@ artists = [
                 "price": 64.99,
                 "cost_price": 28.00,
                 "stock": 14,
-                "image": "images/artists/lorde/merch/sweatshirts/sweatshirt 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/sweatshirts/sweatshirt%201",
                 "variants": [
                     {"id": "95-V01", "size": "S", "colour": "Black", "stock": 3},
                     {"id": "95-V02", "size": "M", "colour": "Black", "stock": 3},
@@ -1783,7 +1783,7 @@ artists = [
                 "price": 9.99,
                 "cost_price": 3.00,
                 "stock": 40,
-                "image": "images/artists/lorde/merch/accessories/stickers 1.jpeg",
+                "image": "https://res.cloudinary.com/dwzlmgxqp/image/upload/side-b/images/artists/lorde/merch/accessories/stickers%201",
                 "variants": [{"id": "96-V01", "option": "Sticker pack", "stock": 40}],
             },
         ],
