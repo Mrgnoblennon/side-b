@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     <main class="shop-page">
-        {# shop hero #}
+        <!-- shop hero -->
         <section class="shop-hero">
             <p class="shop-eyebrow">SIDE-B STAFF</p>
             <h1>
@@ -16,10 +16,10 @@
                 <a href="{{ url_for('admin_orders') }}" class="shop-filter">Back to Orders</a>
             </div>
             <div class="cart-layout">
-                {# cart summary #}
+                <!-- cart summary -->
                 <section class="cart-summary">
                     <h2>Purchased Items</h2>
-                    {# loop through items #}
+                    <!-- loop through items -->
                     {% for item in items %}
                         <div class="checkout-summary-item">
                             <span>
