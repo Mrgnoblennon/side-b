@@ -145,34 +145,45 @@ def place_order(customer, cart):
     # save an order and update stock
     """Validate stock and write an order atomically. Returns its new ID."""
     from decimal import Decimal
+    # reject checkout if the cart is empty
     if not cart:
         raise ValueError("Your cart is empty.")
     with connect() as db:
+        # start a transaction so all order changes succeed or roll back together
         db.execute("BEGIN IMMEDIATE")
         lines = []
+        # validate every cart item before reducing stock
         for entry in cart:
+            # convert the product id and quantity into integers
             try:
                 product_id = int(entry["product_id"])
                 quantity = int(entry["quantity"])
             except (ValueError, TypeError, KeyError):
                 raise ValueError("Invalid cart item.")
+            # retrieve the product only if it and its artist are active
             product = db.execute("SELECT * FROM products WHERE id = ? AND archived=0 AND artist_id IN (SELECT id FROM artists WHERE archived=0)", (product_id,)).fetchone()
             if not product or quantity < 1:
                 raise ValueError("An item in your cart is unavailable.")
+            # retrieve the selected variant and confirm it belongs to the product
             variant_id = entry.get("variant_id") or None
             variant = db.execute("SELECT * FROM variants WHERE id = ? AND product_id = ?",
                                  (variant_id, product_id)).fetchone() if variant_id else None
+            # require a valid option for products with variants
             has_variants = db.execute("SELECT 1 FROM variants WHERE product_id = ? LIMIT 1", (product_id,)).fetchone()
             if has_variants and not variant:
                 raise ValueError("Please choose a valid product option.")
+            # get available stock from the selected variant or product
             stock = variant["stock"] if variant else product["stock"]
+            # reject the order if the requested quantity exceeds available stock
             if quantity > stock:
                 raise ValueError(f"Not enough stock for {product['name']}.")
+            # combine variant attributes into a readable order item label
             labels = []
             for key in ("size", "edition", "fit", "finish", "option"):
                 if variant and variant[key]:
                     labels.append(str(variant[key]))
             label = " · ".join(labels)
+            # convert the selling price to integer cents for accurate calculations
             cents = int(Decimal(str(product["price"])) * 100)
             lines.append((product, variant_id, label, quantity, cents))
         # aggregate quantities for duplicate cart entries before stock changes.
@@ -180,6 +191,8 @@ def place_order(customer, cart):
         for product, variant_id, _, quantity, _ in lines:
             key = (product["id"], variant_id)
             counts[key] = counts.get(key, 0) + quantity
+        # reduce stock only after validating all cart entries
+        # the stock condition also prevents combined quantities exceeding available stock
         for (product_id, variant_id), quantity in counts.items():
             if variant_id:
                 result = db.execute("UPDATE variants SET stock = stock - ? WHERE id = ? AND product_id = ? AND stock >= ?",
@@ -187,19 +200,25 @@ def place_order(customer, cart):
             else:
                 result = db.execute("UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?",
                                     (quantity, product_id, quantity))
+            # roll back the transaction if a stock update fails
             if result.rowcount != 1:
                 raise ValueError("Stock changed. Please review your cart.")
+        # calculate the total selling price of the order in cents
         total = 0
         for product, variant_id, label, quantity, cents in lines:
             total += quantity * cents
+        # save customer details and the order total
         cursor = db.execute("INSERT INTO orders (customer_name, email, phone, suburb, total_cents) VALUES (?, ?, ?, ?, ?)",
                             (customer["name"], customer["email"], customer["phone"], customer["suburb"], total))
+        # retrieve the new order id to link its individual items
         order_id = cursor.lastrowid
+        # save each purchased item with its price and cost at the time of sale
         for product, variant_id, label, quantity, cents in lines:
             db.execute("""INSERT INTO order_items
                 (order_id, product_id, variant_id, product_name, variant_label, quantity, unit_price_cents, unit_cost_cents)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                 (order_id, product["id"], variant_id, product["name"], label, quantity, cents, int(Decimal(str(product["cost_price"])) * 100)))
+    # the transaction commits on successful exit from the database context
     return order_id
 
 
