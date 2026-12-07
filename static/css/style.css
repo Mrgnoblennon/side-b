@@ -485,7 +485,7 @@ footer {
   color: inherit;
 }
 .artist-card h3 {
-  color: #f5f5f5;
+  color: var(--text);
 }
 /* featured merchandise links */
 .product-card a {
@@ -797,3 +797,10 @@ header nav {
 @media (max-width: 600px) {
   header nav { flex-wrap: wrap; justify-content: center; align-items: center; }
 }
+
+/* readable links and badges in light mode */
+:root[data-theme="light"] .shop-link { color: #63358f; }
+:root[data-theme="light"] .shop-link:hover { color: #ffffff; }
+:root[data-theme="light"] .cart-nav-count,
+:root[data-theme="light"] .merch-add-button { color: #ffffff; }
+:root[data-theme="light"] .product-card h3 { color: var(--text); }
