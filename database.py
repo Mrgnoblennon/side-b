@@ -40,6 +40,7 @@ def initialise_database():
                 category TEXT NOT NULL,
                 description TEXT,
                 price REAL NOT NULL CHECK(price >= 0),
+                cost_price REAL NOT NULL CHECK(cost_price >= 0),
                 colour TEXT,
                 image TEXT,
                 stock INTEGER NOT NULL DEFAULT 0 CHECK(stock >= 0)
@@ -80,12 +81,20 @@ def initialise_database():
         )""")
         db.execute("""INSERT OR IGNORE INTO categories(name)
                       SELECT DISTINCT TRIM(category) FROM products WHERE TRIM(category) != ''""")
-        # calculate a simulated cost price for every catalogue product
+        # migrate older databases to a regular editable cost price field
         product_columns = set()
-        for row in db.execute("PRAGMA table_xinfo(products)"):
+        for row in db.execute("PRAGMA table_info(products)"):
             product_columns.add(row["name"])
         if "cost_price" not in product_columns:
-            db.execute("ALTER TABLE products ADD COLUMN cost_price REAL GENERATED ALWAYS AS (ROUND(price / 2.0, 2)) VIRTUAL")
+            for row in db.execute("PRAGMA table_xinfo(products)"):
+                if row["name"] == "cost_price":
+                    db.execute("ALTER TABLE products DROP COLUMN cost_price")
+                    break
+            db.execute("ALTER TABLE products ADD COLUMN cost_price REAL NOT NULL DEFAULT 0 CHECK(cost_price >= 0)")
+            from seed_data import artists
+            for artist in artists:
+                for product in artist.get("merch", []):
+                    db.execute("UPDATE products SET cost_price = ? WHERE id = ?", (product["cost_price"], product["id"]))
         # store simulated cost prices for completed purchases
         order_item_columns = set()
         for row in db.execute("PRAGMA table_info(order_items)"):
@@ -256,10 +265,10 @@ def seed_products(artists):
                 colour = product.get("colour") or (next(iter(colours)) if len(colours) == 1 else None)
                 db.execute(
                     """INSERT INTO products
-                       (id, artist_id, name, category, description, price, colour, image, stock)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       (id, artist_id, name, category, description, price, cost_price, colour, image, stock)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (product["id"], artist["id"], product["name"], product["category"],
-                     product.get("description", ""), product["price"], colour,
+                     product.get("description", ""), product["price"], product["cost_price"], colour,
                      product.get("image", ""), product.get("stock", 0))
                 )
                 for variant in variants:
@@ -326,6 +335,9 @@ def update_product(product_id, fields, variant_stock):
         description = fields["description"].strip()
         image = fields.get("image", "").strip()
         price = Decimal(fields["price"])
+        cost_price = Decimal(fields.get("cost_price", ""))
+        if not cost_price.is_finite() or cost_price < 0 or cost_price > 999999 or cost_price.as_tuple().exponent < -2:
+            raise ValueError
         stock = int(fields["stock"])
         if not name or len(name) > 200 or not category or len(category) > 100 or len(description) > 10000 or len(colour) > 100 or not price.is_finite() or price < 0 or price > 999999 or price.as_tuple().exponent < -2 or stock < 0:
             raise ValueError
@@ -345,8 +357,8 @@ def update_product(product_id, fields, variant_stock):
             existing.add(row["id"])
         if existing != set(parsed_variants):
             raise ValueError("Product options have changed. Refresh the page and try again.")
-        db.execute("UPDATE products SET name = ?, category = ?, description = ?, colour = ?, price = ?, stock = ?, image = ? WHERE id = ?",
-                   (name, category, description, colour, float(price), stock, image, product_id))
+        db.execute("UPDATE products SET name = ?, category = ?, description = ?, colour = ?, price = ?, cost_price = ?, stock = ?, image = ? WHERE id = ?",
+                   (name, category, description, colour, float(price), float(cost_price), stock, image, product_id))
         for variant_id, quantity in parsed_variants.items():
             db.execute("UPDATE variants SET stock = ? WHERE id = ? AND product_id = ?",
                        (quantity, variant_id, product_id))
@@ -429,6 +441,9 @@ def create_product(fields):
         name = fields.get("name", "").strip()
         category = fields.get("category", "").strip()
         price = Decimal(fields.get("price", ""))
+        cost_price = Decimal(fields.get("cost_price", ""))
+        if not cost_price.is_finite() or cost_price < 0 or cost_price > 999999 or cost_price.as_tuple().exponent < -2:
+            raise ValueError
         stock = int(fields.get("stock", ""))
         if not name or not category or len(name) > 200 or len(category) > 100 or len(fields.get("colour", "")) > 100 or len(fields.get("description", "")) > 10000 or not price.is_finite() or price < 0 or price > 999999 or price.as_tuple().exponent < -2 or stock < 0:
             raise ValueError
@@ -438,10 +453,10 @@ def create_product(fields):
         if not db.execute("SELECT 1 FROM artists WHERE id=?", (artist_id,)).fetchone():
             raise ValueError("Select a valid artist.")
         cursor = db.execute("""INSERT INTO products
-            (artist_id, name, category, description, price, colour, image, stock)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (artist_id, name, category, description, price, cost_price, colour, image, stock)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (artist_id, name, category, fields.get("description", "").strip(),
-             float(price), fields.get("colour", "").strip(), fields.get("image", ""), stock))
+             float(price), float(cost_price), fields.get("colour", "").strip(), fields.get("image", ""), stock))
         return cursor.lastrowid
 
 
