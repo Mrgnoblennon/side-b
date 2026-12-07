@@ -557,7 +557,7 @@ def admin_edit_product(product_id):
             abort(403)
         # collect the submitted form values
         fields = {}
-        for key in ("name", "category", "description", "colour", "price", "stock"):
+        for key in ("name", "category", "description", "colour", "price", "cost_price", "stock"):
             fields[key] = request.form.get(key, "")
         # store the existing stock for each product option
         variant_stock = {}
@@ -753,7 +753,7 @@ def admin_new_product():
         try:
             # collect the submitted form values
             fields = {key: request.form.get(key, "") for key in
-                      ("artist_id", "name", "category", "description", "price", "colour", "stock")}
+                      ("artist_id", "name", "category", "description", "price", "cost_price", "colour", "stock")}
             # use the selected artist and category for the image folder
             folder = product_image_folder(fields["artist_id"], fields["category"])
             fields["image"] = store_image(request.files.get("image"), folder=folder)
