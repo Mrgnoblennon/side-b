@@ -31,6 +31,9 @@
                         Price (AUD)
                         <input type="number" name="price" value="{{ '%.2f'|format(product.price|float) }}" min="0" max="999999" step="0.01" required>
                     </label>
+                    <label>Cost price
+                        <input type="number" name="cost_price" value="{{ '%.2f'|format(product.cost_price|float) }}" min="0" max="999999" step="0.01" required>
+                    </label>
                     <label>
                         Category
                         <input name="category" list="product-categories" value="{{ product.category }}" maxlength="100" required>
