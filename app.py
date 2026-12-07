@@ -1,5 +1,14 @@
 # import flask class
-from flask import Flask, render_template, url_for, request, abort, session, redirect, flash
+from flask import (
+    Flask,
+    render_template,
+    url_for,
+    request,
+    abort,
+    session,
+    redirect,
+    flash,
+)
 import os
 import hmac
 import secrets
@@ -12,12 +21,32 @@ import cloudinary
 import cloudinary.uploader
 from cloudinary.exceptions import Error as CloudinaryError
 from werkzeug.utils import secure_filename
-from database import initialise_database, seed_products, load_products, place_order, load_order, list_orders, order_stats, update_product, seed_artists, load_artists, save_artist, create_product, set_archived, list_categories, category_details, create_category, archive_category, add_product_variant, edit_product_variant
+from database import (
+    initialise_database,
+    seed_products,
+    load_products,
+    place_order,
+    load_order,
+    list_orders,
+    order_stats,
+    update_product,
+    seed_artists,
+    load_artists,
+    save_artist,
+    create_product,
+    set_archived,
+    list_categories,
+    category_details,
+    create_category,
+    archive_category,
+    add_product_variant,
+    edit_product_variant,
+)
 
 # initialise flask application
 app = Flask(__name__)
 # set side_b_secret_key in production to keep carts valid across restarts.
-app.secret_key = os.environ.get('SIDE_B_SECRET_KEY', 'side-b-local-development-only')
+app.secret_key = os.environ.get("SIDE_B_SECRET_KEY", "side-b-local-development-only")
 
 
 # resolve cloudinary urls and existing local image paths
@@ -37,11 +66,12 @@ cloudinary.config(
     cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
     api_key=os.getenv("CLOUDINARY_API_KEY"),
     api_secret=os.getenv("CLOUDINARY_API_SECRET"),
-    secure=True
+    secure=True,
 )
 
 
 from seed_data import artists as sample_artists
+
 
 @app.route("/")
 # define route function that will handle reququests
@@ -52,11 +82,15 @@ def home():
     # loop through catalogue and create a new list of artists who are featured
     featured = [artist for artist in catalogue if artist.get("featured")]
     # diplay up to 4 featured artists
-    featured = (featured + [artist for artist in catalogue if artist not in featured])[:4]
+    featured = (featured + [artist for artist in catalogue if artist not in featured])[
+        :4
+    ]
     # loop through featured artists
     for artist in featured:
         # attach artist's merch to artist by looping through products to check that product's artist id matches artists id
-        artist["merch"] = [product for product in products if product["artist_id"] == artist["id"]]
+        artist["merch"] = [
+            product for product in products if product["artist_id"] == artist["id"]
+        ]
     return render_template("index.html", artists=featured)
 
 
@@ -70,11 +104,15 @@ def artist_page(slug):
 
     # find the artist matching the url slug
     for artist in load_artists():
-        
+
         # check if the artist slug matches the url
         if artist["slug"] == slug:
             # get products belonging to this artist
-            artist["merch"] = [product for product in get_products() if product["artist_id"] == artist["id"]]
+            artist["merch"] = [
+                product
+                for product in get_products()
+                if product["artist_id"] == artist["id"]
+            ]
             return render_template("artist.html", artist=artist)
 
     return "Artist not found", 404
@@ -83,7 +121,13 @@ def artist_page(slug):
 @app.context_processor
 # make the cart count available to all templates
 def shared_navigation():
-    return {"cart_count": sum(max(0, int(item.get("quantity", 0))) for item in session.get("cart", []) if str(item.get("quantity", "")).isdigit())}
+    return {
+        "cart_count": sum(
+            max(0, int(item.get("quantity", 0)))
+            for item in session.get("cart", [])
+            if str(item.get("quantity", "")).isdigit()
+        )
+    }
 
 
 # initialise and seed the sqlite catalogue on first startup only.
@@ -96,7 +140,9 @@ seed_artists(sample_artists)
 def get_products(include_archived=False):
     products = load_products(include_archived=include_archived)
     # create a dictionary of artist ids and names
-    artist_names = {artist["id"]: artist["name"] for artist in load_artists(include_archived=True)}
+    artist_names = {
+        artist["id"]: artist["name"] for artist in load_artists(include_archived=True)
+    }
     for product in products:
         # attach the artist name to the product
         product["artist"] = artist_names.get(product["artist_id"], "Unknown Artist")
@@ -109,7 +155,11 @@ def merch_shop():
     # filter and sort merchandise
     products = get_products()
     # only show categories that contain products
-    categories = [c for c in list_categories() if any(p["category"].casefold() == c.casefold() for p in products)]
+    categories = [
+        c
+        for c in list_categories()
+        if any(p["category"].casefold() == c.casefold() for p in products)
+    ]
     # get a sorted list of unique artist names
     artist_names = sorted(set(p["artist"] for p in products))
     selected_category = request.args.get("category", "All")
@@ -135,9 +185,16 @@ def merch_shop():
     elif selected_sort == "name_asc":
         products.sort(key=lambda p: p["name"].casefold())
 
-    return render_template("shop.html", products=products, categories=categories,
-                           artist_names=artist_names, selected_category=selected_category,
-                           selected_artist=selected_artist, selected_sort=selected_sort)
+    return render_template(
+        "shop.html",
+        products=products,
+        categories=categories,
+        artist_names=artist_names,
+        selected_category=selected_category,
+        selected_artist=selected_artist,
+        selected_sort=selected_sort,
+    )
+
 
 # individual product page
 @app.route("/shop/<int:product_id>")
@@ -166,9 +223,7 @@ def product_detail(product_id):
     ][:4]
 
     return render_template(
-        "product.html",
-        product=product,
-        related_products=related_products
+        "product.html", product=product, related_products=related_products
     )
 
 
@@ -182,7 +237,14 @@ def cart_details():
         if not product:
             continue
         # find the selected product option
-        variant = next((v for v in product.get("variants", []) if str(v["id"]) == str(entry.get("variant_id"))), None)
+        variant = next(
+            (
+                v
+                for v in product.get("variants", [])
+                if str(v["id"]) == str(entry.get("variant_id"))
+            ),
+            None,
+        )
         # check that a valid option has been selected
         if product.get("variants") and variant is None:
             continue
@@ -195,11 +257,23 @@ def cart_details():
         # add the cost of this item to the subtotal
         subtotal += price * quantity
         # combine the selected option details into a label
-        label = " · ".join(str(variant[k]) for k in ("size", "colour", "edition", "fit", "finish", "option") if variant and variant.get(k))
+        label = " · ".join(
+            str(variant[k])
+            for k in ("size", "colour", "edition", "fit", "finish", "option")
+            if variant and variant.get(k)
+        )
         # add the product details and total to the cart items
-        items.append({"product": product, "variant": variant, "variant_label": label,
-                      "quantity": quantity, "stock": stock, "line_total": price * quantity,
-                      "variant_id": entry.get("variant_id", "")})
+        items.append(
+            {
+                "product": product,
+                "variant": variant,
+                "variant_label": label,
+                "quantity": quantity,
+                "stock": stock,
+                "line_total": price * quantity,
+                "variant_id": entry.get("variant_id", ""),
+            }
+        )
     return items, round(subtotal, 2)
 
 
@@ -221,7 +295,9 @@ def add_to_cart():
     if not product:
         abort(404)
     # find the selected product option
-    variant = next((v for v in product.get("variants", []) if str(v["id"]) == variant_id), None)
+    variant = next(
+        (v for v in product.get("variants", []) if str(v["id"]) == variant_id), None
+    )
     # check that a valid option has been selected
     if product.get("variants") and variant is None:
         flash("Please select a valid option.")
@@ -235,7 +311,15 @@ def add_to_cart():
     # retrieve the current cart from the session
     cart = list(session.get("cart", []))
     # check if the same product and option are already in the cart
-    existing = next((item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id), None)
+    existing = next(
+        (
+            item
+            for item in cart
+            if str(item["product_id"]) == product_id
+            and str(item.get("variant_id", "")) == variant_id
+        ),
+        None,
+    )
     current = int(existing["quantity"]) if existing else 0
     if quantity < 1 or current + quantity > stock:
         flash("Invalid quantity or not enough stock available.")
@@ -244,7 +328,9 @@ def add_to_cart():
         existing["quantity"] += quantity
     else:
         # add a new item to the cart
-        cart.append({"product_id": product_id, "variant_id": variant_id, "quantity": quantity})
+        cart.append(
+            {"product_id": product_id, "variant_id": variant_id, "quantity": quantity}
+        )
     # save the updated cart in the session
     session["cart"] = cart
     flash("Added to cart.")
@@ -261,7 +347,9 @@ def update_cart():
     if not product:
         abort(404)
     # find the selected product option
-    variant = next((v for v in product.get("variants", []) if str(v["id"]) == variant_id), None)
+    variant = next(
+        (v for v in product.get("variants", []) if str(v["id"]) == variant_id), None
+    )
     # check that a valid option has been selected
     if product.get("variants") and variant is None:
         abort(400)
@@ -274,7 +362,12 @@ def update_cart():
     # retrieve the current cart from the session
     cart = list(session.get("cart", []))
     # find cart entries matching the product and option
-    matching = [item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id]
+    matching = [
+        item
+        for item in cart
+        if str(item["product_id"]) == product_id
+        and str(item.get("variant_id", "")) == variant_id
+    ]
     if not matching:
         abort(404)
     if quantity == 0:
@@ -301,20 +394,32 @@ def checkout():
         flash("Add something to your cart before checking out.")
         return redirect(url_for("view_cart"))
     if request.method == "POST":
-        customer = {key: request.form.get(key, "").strip() for key in ("name", "email", "phone", "suburb")}
+        customer = {
+            key: request.form.get(key, "").strip()
+            for key in ("name", "email", "phone", "suburb")
+        }
         # validate on the server too: browser-side required/type checks can be bypassed.
         errors = []
         # validate the customer name
-        if not 2 <= len(customer["name"]) <= 100 or not re.fullmatch(r"[\w .,'’\-]+", customer["name"], re.UNICODE):
+        if not 2 <= len(customer["name"]) <= 100 or not re.fullmatch(
+            r"[\w .,'’\-]+", customer["name"], re.UNICODE
+        ):
             errors.append("Enter a valid full name (2–100 characters).")
         # validate the email address
-        if len(customer["email"]) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", customer["email"]):
+        if len(customer["email"]) > 254 or not re.fullmatch(
+            r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", customer["email"]
+        ):
             errors.append("Enter a valid email address.")
         phone_digits = re.sub(r"\D", "", customer["phone"])
-        if not re.fullmatch(r"[+\d() .\-]+", customer["phone"]) or not 8 <= len(phone_digits) <= 15:
+        if (
+            not re.fullmatch(r"[+\d() .\-]+", customer["phone"])
+            or not 8 <= len(phone_digits) <= 15
+        ):
             errors.append("Enter a valid phone number (8–15 digits).")
         # validate the suburb
-        if not 2 <= len(customer["suburb"]) <= 100 or not re.fullmatch(r"[\w .,'’\-]+", customer["suburb"], re.UNICODE):
+        if not 2 <= len(customer["suburb"]) <= 100 or not re.fullmatch(
+            r"[\w .,'’\-]+", customer["suburb"], re.UNICODE
+        ):
             errors.append("Enter a valid suburb (2–100 characters).")
         if errors:
             for error in errors:
@@ -335,7 +440,9 @@ def checkout():
                 if send_order_confirmation(saved_order, saved_items):
                     email_status = "sent"
             except (OSError, ValueError, smtplib.SMTPException) as exc:
-                app.logger.warning("Order %s confirmation email failed: %s", order_id, exc)
+                app.logger.warning(
+                    "Order %s confirmation email failed: %s", order_id, exc
+                )
                 email_status = "failed"
             # clear the cart after a successful order
             session.pop("cart", None)
@@ -354,14 +461,21 @@ def order_confirmation(order_id):
     order, items = load_order(order_id)
     if not order:
         abort(404)
-    return render_template("order_confirmation.html", order=order, items=items, email_status=session.get("order_email_status", "not_configured"))
-
+    return render_template(
+        "order_confirmation.html",
+        order=order,
+        items=items,
+        email_status=session.get("order_email_status", "not_configured"),
+    )
 
 
 # admin access is disabled until side_b_admin_password is configured.
 def admin_authenticated():
     # check if admin access is enabled and authenticated
-    return bool(os.environ.get("SIDE_B_ADMIN_PASSWORD")) and session.get("admin_authenticated") is True
+    return (
+        bool(os.environ.get("SIDE_B_ADMIN_PASSWORD"))
+        and session.get("admin_authenticated") is True
+    )
 
 
 @app.route("/admin/login", methods=["GET", "POST"])
@@ -390,7 +504,9 @@ def admin_logout():
     if not admin_authenticated():
         abort(403)
     # check the security token to verify the form submission
-    if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+    if not hmac.compare_digest(
+        request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+    ):
         abort(403)
     session.clear()
     return redirect(url_for("admin_login"))
@@ -401,7 +517,9 @@ def admin_logout():
 def admin_orders():
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
-    return render_template("admin_orders.html", orders=list_orders(), stats=order_stats())
+    return render_template(
+        "admin_orders.html", orders=list_orders(), stats=order_stats()
+    )
 
 
 @app.route("/admin/orders/<int:order_id>")
@@ -415,7 +533,6 @@ def admin_order_detail(order_id):
     return render_template("admin_order_detail.html", order=order, items=items)
 
 
-
 @app.route("/admin/categories", methods=["GET", "POST"])
 # display and create product categories
 def admin_categories():
@@ -423,7 +540,9 @@ def admin_categories():
         return redirect(url_for("admin_login"))
     if request.method == "POST":
         # check the security token to verify the form submission
-        if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+        if not hmac.compare_digest(
+            request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+        ):
             abort(403)
         try:
             # create a category using the submitted name
@@ -442,11 +561,15 @@ def admin_category_archive():
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     # check the security token to verify the form submission
-    if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+    if not hmac.compare_digest(
+        request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+    ):
         abort(403)
     try:
         # archive or restore the selected category
-        archive_category(request.form.get("name", ""), request.form.get("archived") == "1")
+        archive_category(
+            request.form.get("name", ""), request.form.get("archived") == "1"
+        )
     except LookupError:
         abort(404)
     flash("Category status updated.")
@@ -461,12 +584,21 @@ def admin_products():
     products = get_products(include_archived=True)
     for product in products:
         # calculate the total stock across product options
-        product["available_stock"] = sum(int(v["stock"]) for v in product["variants"]) if product["variants"] else int(product["stock"])
+        product["available_stock"] = (
+            sum(int(v["stock"]) for v in product["variants"])
+            if product["variants"]
+            else int(product["stock"])
+        )
     # get the search term from the url
     query = request.args.get("q", "").strip()
     # filter products by name or artist
     if query:
-        products = [p for p in products if query.casefold() in p["name"].casefold() or query.casefold() in p["artist"].casefold()]
+        products = [
+            p
+            for p in products
+            if query.casefold() in p["name"].casefold()
+            or query.casefold() in p["artist"].casefold()
+        ]
     return render_template("admin_products.html", products=products, query=query)
 
 
@@ -476,22 +608,37 @@ def admin_edit_product(product_id):
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     # find the matching product
-    product = next((p for p in get_products(include_archived=True) if p["id"] == product_id), None)
+    product = next(
+        (p for p in get_products(include_archived=True) if p["id"] == product_id), None
+    )
     # return a not found error if the product does not exist
     if product is None:
         abort(404)
     if request.method == "POST":
         # check the security token to verify the form submission
-        if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+        if not hmac.compare_digest(
+            request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+        ):
             abort(403)
         # collect the submitted form values
-        fields = {key: request.form.get(key, "") for key in ("name", "category", "description", "colour", "price", "stock")}
+        fields = {
+            key: request.form.get(key, "")
+            for key in ("name", "category", "description", "colour", "price", "stock")
+        }
         # store the existing stock for each product option
         variant_stock = {str(v["id"]): str(v["stock"]) for v in product["variants"]}
         try:
             # use the artist and selected category for the image folder
             folder = product_image_folder(product["artist_id"], fields["category"])
-            fields["image"] = store_image(request.files.get("image"), "" if request.form.get("remove_image") == "1" else (product.get("image") or ""), folder=folder)
+            fields["image"] = store_image(
+                request.files.get("image"),
+                (
+                    ""
+                    if request.form.get("remove_image") == "1"
+                    else (product.get("image") or "")
+                ),
+                folder=folder,
+            )
             # save the updated product details
             update_product(product_id, fields, variant_stock)
         except ValueError as exc:
@@ -499,8 +646,9 @@ def admin_edit_product(product_id):
         else:
             flash("Product updated successfully.")
             return redirect(url_for("admin_edit_product", product_id=product_id))
-    return render_template("admin_edit_product.html", product=product, categories=list_categories())
-
+    return render_template(
+        "admin_edit_product.html", product=product, categories=list_categories()
+    )
 
 
 @app.route("/admin/products/<int:product_id>/variants/new", methods=["POST"])
@@ -509,12 +657,19 @@ def admin_add_variant(product_id):
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     # check the security token to verify the form submission
-    if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+    if not hmac.compare_digest(
+        request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+    ):
         abort(403)
     try:
         # create a new option for the product
-        add_product_variant(product_id, {key: request.form.get(key, "") for key in
-                            ("size", "edition", "fit", "finish", "option", "stock")})
+        add_product_variant(
+            product_id,
+            {
+                key: request.form.get(key, "")
+                for key in ("size", "edition", "fit", "finish", "option", "stock")
+            },
+        )
     except ValueError as exc:
         flash(str(exc))
     except LookupError:
@@ -524,18 +679,28 @@ def admin_add_variant(product_id):
     return redirect(url_for("admin_edit_product", product_id=product_id))
 
 
-@app.route("/admin/products/<int:product_id>/variants/<variant_id>/edit", methods=["POST"])
+@app.route(
+    "/admin/products/<int:product_id>/variants/<variant_id>/edit", methods=["POST"]
+)
 # edit a product option
 def admin_edit_variant(product_id, variant_id):
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
     # check the security token to verify the form submission
-    if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+    if not hmac.compare_digest(
+        request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+    ):
         abort(403)
     try:
         # save changes to the selected product option
-        edit_product_variant(product_id, variant_id, {key: request.form.get(key, "") for key in
-                             ("size", "edition", "fit", "finish", "option", "stock")})
+        edit_product_variant(
+            product_id,
+            variant_id,
+            {
+                key: request.form.get(key, "")
+                for key in ("size", "edition", "fit", "finish", "option", "stock")
+            },
+        )
     except ValueError as exc:
         flash(str(exc))
     except LookupError:
@@ -578,28 +743,39 @@ def store_image(upload, existing="", folder="side-b/images/uploads"):
     header = upload.stream.read(32)
     upload.stream.seek(0)
     # check that the file header matches the image extension
-    valid = (header.startswith(bytes.fromhex("ffd8ff")) and extension in {".jpg", ".jpeg"}) or (
-        header.startswith(bytes.fromhex("89504e470d0a1a0a")) and extension == ".png") or (
-        header.startswith((b"GIF87a", b"GIF89a")) and extension == ".gif") or (
-        header.startswith(b"RIFF") and header[8:12] == b"WEBP" and extension == ".webp")
+    valid = (
+        (header.startswith(bytes.fromhex("ffd8ff")) and extension in {".jpg", ".jpeg"})
+        or (
+            header.startswith(bytes.fromhex("89504e470d0a1a0a")) and extension == ".png"
+        )
+        or (header.startswith((b"GIF87a", b"GIF89a")) and extension == ".gif")
+        or (
+            header.startswith(b"RIFF")
+            and header[8:12] == b"WEBP"
+            and extension == ".webp"
+        )
+    )
     if not valid:
         raise ValueError("That file is not a recognised image.")
     # check that cloudinary credentials are available
-    if not all(os.getenv(key) for key in (
-        "CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"
-    )):
+    if not all(
+        os.getenv(key)
+        for key in (
+            "CLOUDINARY_CLOUD_NAME",
+            "CLOUDINARY_API_KEY",
+            "CLOUDINARY_API_SECRET",
+        )
+    ):
         raise ValueError("Cloudinary is not configured.")
 
     # upload the image without replacing existing files
     try:
         result = cloudinary.uploader.upload(
-            upload.stream,
-            folder=folder,
-            resource_type="image",
-            overwrite=False
+            upload.stream, folder=folder, resource_type="image", overwrite=False
         )
-    except (CloudinaryError, OSError):
-        raise ValueError("Image upload failed. Please try again.")
+    except (CloudinaryError, OSError) as error:
+        print(f"Cloudinary upload error: {error}")
+        raise ValueError("Image upload failed. Please try again.") from error
 
     # return the url to save in the database
     return result["secure_url"]
@@ -610,7 +786,9 @@ def store_image(upload, existing="", folder="side-b/images/uploads"):
 def admin_artists():
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
-    return render_template("admin_artists.html", artists=load_artists(include_archived=True))
+    return render_template(
+        "admin_artists.html", artists=load_artists(include_archived=True)
+    )
 
 
 @app.route("/admin/artists/new", methods=["GET", "POST"])
@@ -619,25 +797,47 @@ def admin_artists():
 def admin_artist_form(artist_id=None):
     if not admin_authenticated():
         return redirect(url_for("admin_login"))
-    artist = next((a for a in load_artists(include_archived=True) if a["id"] == artist_id), None)
+    artist = next(
+        (a for a in load_artists(include_archived=True) if a["id"] == artist_id), None
+    )
     if artist_id is not None and artist is None:
         abort(404)
     if request.method == "POST":
         # check the security token to verify the form submission
-        if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+        if not hmac.compare_digest(
+            request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+        ):
             abort(403)
         try:
             # collect the submitted form values
-            fields = {key: request.form.get(key, "") for key in
-                      ("name", "slug", "genre", "description", "biography")}
+            fields = {
+                key: request.form.get(key, "")
+                for key in ("name", "slug", "genre", "description", "biography")
+            }
             fields["featured"] = request.form.get("featured") == "1"
             # use the artist slug to organise image uploads
             slug = fields["slug"].strip().lower()
             if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or len(slug) > 100:
                 raise ValueError("Enter a valid artist slug.")
             folder = f"side-b/images/artists/{slug}"
-            fields["image"] = store_image(request.files.get("image"), "" if request.form.get("remove_image") == "1" else (artist["image"] if artist else ""), folder=f"{folder}/heroes")
-            fields["portrait"] = store_image(request.files.get("portrait"), "" if request.form.get("remove_portrait") == "1" else (artist["portrait"] if artist else ""), folder=f"{folder}/portraits")
+            fields["image"] = store_image(
+                request.files.get("image"),
+                (
+                    ""
+                    if request.form.get("remove_image") == "1"
+                    else (artist["image"] if artist else "")
+                ),
+                folder=f"{folder}/heroes",
+            )
+            fields["portrait"] = store_image(
+                request.files.get("portrait"),
+                (
+                    ""
+                    if request.form.get("remove_portrait") == "1"
+                    else (artist["portrait"] if artist else "")
+                ),
+                folder=f"{folder}/portraits",
+            )
             # get the current gallery images
             existing_gallery = list(artist["gallery"]) if artist else []
             # get the images selected for removal
@@ -645,7 +845,11 @@ def admin_artist_form(artist_id=None):
             # keep gallery images that have not been removed
             gallery = [path for path in existing_gallery if path not in removed]
             # add newly uploaded images to the gallery
-            gallery.extend(store_image(upload, folder=f"{folder}/gallery") for upload in request.files.getlist("gallery") if upload.filename)
+            gallery.extend(
+                store_image(upload, folder=f"{folder}/gallery")
+                for upload in request.files.getlist("gallery")
+                if upload.filename
+            )
             fields["gallery"] = gallery
             # save the new or updated artist to the database
             saved_id = save_artist(fields, artist_id)
@@ -664,12 +868,24 @@ def admin_new_product():
         return redirect(url_for("admin_login"))
     if request.method == "POST":
         # check the security token to verify the form submission
-        if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+        if not hmac.compare_digest(
+            request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+        ):
             abort(403)
         try:
             # collect the submitted form values
-            fields = {key: request.form.get(key, "") for key in
-                      ("artist_id", "name", "category", "description", "price", "colour", "stock")}
+            fields = {
+                key: request.form.get(key, "")
+                for key in (
+                    "artist_id",
+                    "name",
+                    "category",
+                    "description",
+                    "price",
+                    "colour",
+                    "stock",
+                )
+            }
             # use the selected artist and category for the image folder
             folder = product_image_folder(fields["artist_id"], fields["category"])
             fields["image"] = store_image(request.files.get("image"), folder=folder)
@@ -680,7 +896,9 @@ def admin_new_product():
         else:
             flash("Product created.")
             return redirect(url_for("admin_products"))
-    return render_template("admin_new_product.html", artists=load_artists(), categories=list_categories())
+    return render_template(
+        "admin_new_product.html", artists=load_artists(), categories=list_categories()
+    )
 
 
 @app.route("/admin/<kind>/<int:record_id>/archive", methods=["POST"])
@@ -692,14 +910,19 @@ def admin_archive(kind, record_id):
     if kind not in ("artists", "products"):
         abort(404)
     # check the security token to verify the form submission
-    if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
+    if not hmac.compare_digest(
+        request.form.get("csrf_token", ""), session.get("admin_csrf", "")
+    ):
         abort(403)
     try:
         # archive or restore the selected record
         set_archived(kind, record_id, request.form.get("archived") == "1")
     except LookupError:
         abort(404)
-    flash(("Archived" if request.form.get("archived") == "1" else "Restored") + " successfully.")
+    flash(
+        ("Archived" if request.form.get("archived") == "1" else "Restored")
+        + " successfully."
+    )
     return redirect(url_for("admin_artists" if kind == "artists" else "admin_products"))
 
 

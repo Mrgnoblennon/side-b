@@ -22,8 +22,17 @@
             <a href="/artists">Artists</a>
             <a href="/shop">Merchandise</a>
             <a href="{{ url_for('view_cart') }}" class="cart-nav" aria-label="Shopping cart, {{ cart_count }} items"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.4 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>{% if cart_count %}<span class="cart-nav-count">{{ cart_count }}</span>{% endif %}</a>
+            <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-pressed="false"
+                aria-label="Switch to light mode">
+                Light Mode
+            </button>
             {# show the admin link only when logged in #}
 {% if session.get("admin_authenticated") %}<a href="{{ url_for('admin_orders') }}">Admin</a>{% endif %}
+           
         </nav>
     </header>
 

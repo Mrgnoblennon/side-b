@@ -1,11 +1,20 @@
 /* css variables assigned as hex colours */
 :root {
   --background: #151419;
-  --surface: #24222b;
-  --text: #f5f2ed;
-  --accent: #d8a6c8;
+  --surface:#24222b;
+  --text:#f5f2ed;
+  --accent:#d8a6c8;
+  --muted-text:#b9b4c0}
+:root[data-theme="light"] {
+  --background: #f5f2ed;
+  --surface: #ffffff;
+  --text: #151419;
+  --accent: #7a3f6b;
+  --muted-text:#5b5560
 }
-/* add border and padding to each element */
+
+
+/* add border and padding to each Selement */
 * {
   box-sizing: border-box;
 }
@@ -30,6 +39,8 @@ nav {
   /* display nav as row */ 
   display: flex;
   gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .nav-header {
@@ -40,6 +51,28 @@ nav a {
   /* remove underline */ 
   color: var(--text);
   text-decoration: none;
+  
+}
+.theme-toggle {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background-color: var(--accent);
+  color:var(--background)
+}
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.theme-toggle[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--background);
 }
 
 /* homepage hero layout */
@@ -155,7 +188,7 @@ nav a {
 .artist-card p {
   margin: 0;
   padding: 0 16px 20px;
-  color: #b9b4c0;
+  color:--muted-text #b9b4c0;
   font-size: 0.9rem;
 }
 
@@ -575,7 +608,7 @@ footer {
 }
 
 .artist-card h3 {
-  color: #f5f5f5;
+  color: var(--text);
 }
 
 /* featured merchandise links */
