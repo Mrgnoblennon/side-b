@@ -51,7 +51,7 @@
 }
 .shop-filter,
 .product-back {
-  background: #24242b;
+  background: var(--shop-card-hover, #24242b);
   border: 1px solid var(--shop-border);
   color: var(--shop-text);
   padding: 12px 23px;
@@ -60,7 +60,7 @@
 }
 .shop-filter:hover,
 .product-back:hover {
-  background: #35313e;
+  background: var(--shop-border, #35313e);
 }
 /* highlight the selected category */
 .shop-filter.active {
@@ -140,7 +140,7 @@
   font-weight: 700;
 }
 .shop-card-button {
-  background: #35313e;
+  background: var(--shop-border, #35313e);
   color: var(--shop-text);
   padding: 10px 16px;
   border-radius: 50px;
@@ -213,8 +213,8 @@
 }
 .product-artist {
   display: inline-block;
-  background: #35303f;
-  color: #c6a1f3;
+  background: var(--shop-border, #35303f);
+  color: var(--shop-link, #c6a1f3);
   padding: 9px 18px;
   border-radius: 50px;
   font-size: 0.9rem;
@@ -244,7 +244,7 @@
   margin-bottom: 12px;
 }
 .product-option select {
-  background: #24242b;
+  background: var(--shop-card-hover, #24242b);
   color: var(--shop-text);
   border: 1px solid var(--shop-border);
   padding: 14px 20px;
@@ -257,10 +257,10 @@
 .quantity-control {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #57515e;
+  border: 1px solid var(--shop-border, #57515e);
   border-radius: 50px;
   overflow: hidden;
-  background: #222228;
+  background: var(--shop-card, #222228);
 }
 .quantity-control button {
   background: transparent;
@@ -271,7 +271,7 @@
   cursor: pointer;
 }
 .quantity-control button:hover {
-  background: #38333f;
+  background: var(--shop-border, #38333f);
 }
 .quantity-control input {
   width: 45px;
@@ -376,7 +376,7 @@
   color: var(--shop-muted);
 }
 .shop-browse-controls select {
-  background: #24242b;
+  background: var(--shop-card-hover, #24242b);
   color: var(--shop-text);
   border: 1px solid var(--shop-border);
   border-radius: 50px;
@@ -443,7 +443,7 @@
   padding: 8px;
   border-radius: 8px;
   border: 1px solid var(--shop-border);
-  background: #24242b;
+  background: var(--shop-card-hover, #24242b);
   color: white;
 }
 .cart-update button {
@@ -452,7 +452,7 @@
 .cart-remove {
   background: none;
   border: 0;
-  color: #d9a6e8;
+  color: var(--shop-link, #d9a6e8);
   padding: 6px 0;
   cursor: pointer;
 }
@@ -513,7 +513,7 @@
   font-weight: 600;
 }
 .checkout-form input {
-  background: #24242b;
+  background: var(--shop-card-hover, #24242b);
   color: var(--shop-text);
   border: 1px solid var(--shop-border);
   border-radius: 12px;
@@ -611,7 +611,7 @@
   margin: 16px 0;
 }
 .admin-search input {
-  background: #24242b;
+  background: var(--shop-card-hover, #24242b);
   color: var(--shop-text);
   border: 1px solid var(--shop-border);
   border-radius: 12px;
@@ -665,7 +665,7 @@
   padding:9px 15px;
   border:1px solid var(--shop-border);
   border-radius:10px;
-  background:#33313b;
+  background:var(--shop-card-hover, #33313b);
   color:var(--shop-text);
   font:inherit;
   font-size:.9rem;
@@ -677,7 +677,7 @@
   transition:background .15s,border-color .15s
 }
 .admin-table a.admin-action:hover,.admin-action:hover {
-  background:#45414e;
+  background:var(--shop-border, #45414e);
   border-color:var(--shop-accent);
   text-decoration:none
 }
@@ -702,7 +702,7 @@
 .checkout-form textarea,.checkout-form select {
   width:100%;
   min-width:0;
-  background:#24242b;
+  background:var(--shop-card-hover, #24242b);
   color:var(--shop-text);
   border:1px solid var(--shop-border);
   border-radius:12px;
@@ -761,7 +761,7 @@
   padding:20px;
   border:1px solid var(--shop-border);
   border-radius:14px;
-  background:#24242b
+  background:var(--shop-card-hover, #24242b)
 }
 .admin-option-form h3 {
   margin:0;
@@ -780,4 +780,17 @@
   .admin-option-fields {
     grid-template-columns:1fr
   }
+}
+
+/* light mode for shop and admin pages */
+:root[data-theme="light"] {
+  --shop-bg: #f5f2ed;
+  --shop-card: #ffffff;
+  --shop-card-hover: #eee9ef;
+  --shop-text: #151419;
+  --shop-muted: #5b5560;
+  --shop-accent: #7544a6;
+  --shop-accent-hover: #63358f;
+  --shop-border: #d6cdd8;
+  --shop-link: #7544a6;
 }
