@@ -22,6 +22,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Tame Impala.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/tame-impala/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -39,6 +40,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Tame Impala.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/tame-impala/merch/hoodies/hoodie.webp",
                 "variants": [
@@ -56,6 +58,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Tame Impala.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/tame-impala/merch/caps/cap.jpg",
                 "variants": [
@@ -74,6 +77,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Tame Impala.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/tame-impala/merch/vinyl/vinyl.jpg",
                 "variants": [
@@ -92,6 +96,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Tame Impala.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/tame-impala/merch/artwork/art 1.webp",
                 "variants": [
@@ -107,6 +112,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Tame Impala.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/tame-impala/merch/tote-bags/tote 1.webp",
                 "variants": [{"id": "6-V01", "colour": "Natural", "stock": 18}],
@@ -118,6 +124,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Tame Impala.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/tame-impala/merch/sweatshirts/sweatshirt.webp",
                 "variants": [
@@ -135,6 +142,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Tame Impala.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/tame-impala/merch/accessories/stickers.jpg",
                 "variants": [{"id": "8-V01", "option": "Sticker pack", "stock": 40}],
@@ -163,6 +171,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Mac DeMarco.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/mac-demarco/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -180,6 +189,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Mac DeMarco.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/mac-demarco/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -197,6 +207,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Mac DeMarco.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/mac-demarco/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -215,6 +226,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Mac DeMarco.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/mac-demarco/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -233,6 +245,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Mac DeMarco.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/mac-demarco/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -248,6 +261,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Mac DeMarco.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/mac-demarco/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "14-V01", "colour": "Natural", "stock": 18}],
@@ -259,6 +273,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Mac DeMarco.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/mac-demarco/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -276,6 +291,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Mac DeMarco.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/mac-demarco/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "16-V01", "option": "Sticker pack", "stock": 40}],
@@ -304,6 +320,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Sticky Fingers.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/sticky-fingers/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -321,6 +338,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Sticky Fingers.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/sticky-fingers/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -338,6 +356,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Sticky Fingers.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/sticky-fingers/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -356,6 +375,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Sticky Fingers.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/sticky-fingers/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -374,6 +394,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Sticky Fingers.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/sticky-fingers/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -389,6 +410,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Sticky Fingers.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/sticky-fingers/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "22-V01", "colour": "Natural", "stock": 18}],
@@ -400,6 +422,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Sticky Fingers.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/sticky-fingers/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -417,6 +440,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Sticky Fingers.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/sticky-fingers/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "24-V01", "option": "Sticker pack", "stock": 40}],
@@ -445,6 +469,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Frank Ocean.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/frank-ocean/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -462,6 +487,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Frank Ocean.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/frank-ocean/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -479,6 +505,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Frank Ocean.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/frank-ocean/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -497,6 +524,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Frank Ocean.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/frank-ocean/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -515,6 +543,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Frank Ocean.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/frank-ocean/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -530,6 +559,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Frank Ocean.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/frank-ocean/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "30-V01", "colour": "Natural", "stock": 18}],
@@ -541,6 +571,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Frank Ocean.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/frank-ocean/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -558,6 +589,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Frank Ocean.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/frank-ocean/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "32-V01", "option": "Sticker pack", "stock": 40}],
@@ -586,6 +618,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Khruangbin.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/khruangbin/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -603,6 +636,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Khruangbin.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/khruangbin/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -620,6 +654,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Khruangbin.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/khruangbin/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -638,6 +673,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Khruangbin.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/khruangbin/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -656,6 +692,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Khruangbin.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/khruangbin/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -671,6 +708,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Khruangbin.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/khruangbin/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "38-V01", "colour": "Natural", "stock": 18}],
@@ -682,6 +720,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Khruangbin.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/khruangbin/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -699,6 +738,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Khruangbin.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/khruangbin/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "40-V01", "option": "Sticker pack", "stock": 40}],
@@ -727,6 +767,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Men I Trust.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/men-i-trust/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -744,6 +785,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Men I Trust.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/men-i-trust/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -761,6 +803,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Men I Trust.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/men-i-trust/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -779,6 +822,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Men I Trust.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/men-i-trust/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -797,6 +841,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Men I Trust.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/men-i-trust/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -812,6 +857,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Men I Trust.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/men-i-trust/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "46-V01", "colour": "Natural", "stock": 18}],
@@ -823,6 +869,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Men I Trust.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/men-i-trust/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -840,6 +887,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Men I Trust.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/men-i-trust/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "48-V01", "option": "Sticker pack", "stock": 40}],
@@ -868,6 +916,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for MF DOOM.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/mf-doom/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -885,6 +934,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for MF DOOM.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/mf-doom/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -902,6 +952,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for MF DOOM.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/mf-doom/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -920,6 +971,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for MF DOOM.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/mf-doom/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -938,6 +990,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for MF DOOM.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/mf-doom/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -953,6 +1006,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for MF DOOM.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/mf-doom/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "54-V01", "colour": "Natural", "stock": 18}],
@@ -964,6 +1018,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for MF DOOM.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/mf-doom/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -981,6 +1036,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for MF DOOM.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/mf-doom/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "56-V01", "option": "Sticker pack", "stock": 40}],
@@ -1009,6 +1065,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for PinkPantheress.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/pink-pantheress/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -1026,6 +1083,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for PinkPantheress.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/pink-pantheress/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -1043,6 +1101,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for PinkPantheress.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/pink-pantheress/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -1061,6 +1120,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for PinkPantheress.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/pink-pantheress/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -1079,6 +1139,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for PinkPantheress.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/pink-pantheress/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -1094,6 +1155,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for PinkPantheress.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/pink-pantheress/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "62-V01", "colour": "Natural", "stock": 18}],
@@ -1105,6 +1167,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for PinkPantheress.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/pink-pantheress/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -1122,6 +1185,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for PinkPantheress.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/pink-pantheress/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "64-V01", "option": "Sticker pack", "stock": 40}],
@@ -1150,6 +1214,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Dope Lemon.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/dope-lemon/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -1167,6 +1232,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Dope Lemon.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/dope-lemon/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -1184,6 +1250,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Dope Lemon.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/dope-lemon/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -1202,6 +1269,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Dope Lemon.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/dope-lemon/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -1220,6 +1288,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Dope Lemon.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/dope-lemon/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -1235,6 +1304,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Dope Lemon.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/dope-lemon/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "70-V01", "colour": "Natural", "stock": 18}],
@@ -1246,6 +1316,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Dope Lemon.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/dope-lemon/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -1263,6 +1334,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Dope Lemon.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/dope-lemon/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "72-V01", "option": "Sticker pack", "stock": 40}],
@@ -1291,6 +1363,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Kaytranada.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/kaytranada/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -1308,6 +1381,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Kaytranada.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/kaytranada/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -1325,6 +1399,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Kaytranada.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/kaytranada/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -1343,6 +1418,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Kaytranada.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/kaytranada/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -1361,6 +1437,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Kaytranada.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/kaytranada/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -1376,6 +1453,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Kaytranada.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/kaytranada/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "78-V01", "colour": "Natural", "stock": 18}],
@@ -1387,6 +1465,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Kaytranada.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/kaytranada/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -1404,6 +1483,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Kaytranada.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/kaytranada/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "80-V01", "option": "Sticker pack", "stock": 40}],
@@ -1432,6 +1512,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Tyler, the Creator.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/tyler-the-creator/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -1449,6 +1530,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Tyler, the Creator.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/tyler-the-creator/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -1466,6 +1548,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Tyler, the Creator.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/tyler-the-creator/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -1484,6 +1567,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Tyler, the Creator.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/tyler-the-creator/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -1502,6 +1586,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Tyler, the Creator.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/tyler-the-creator/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -1517,6 +1602,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Tyler, the Creator.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/tyler-the-creator/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "86-V01", "colour": "Natural", "stock": 18}],
@@ -1528,6 +1614,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Tyler, the Creator.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/tyler-the-creator/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -1545,6 +1632,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Tyler, the Creator.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/tyler-the-creator/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "88-V01", "option": "Sticker pack", "stock": 40}],
@@ -1573,6 +1661,7 @@ artists = [
                 "category": "t-shirts",
                 "description": "Sample t shirts merchandise for Lorde.",
                 "price": 39.99,
+                "cost_price": 18.00,
                 "stock": 20,
                 "image": "images/artists/lorde/merch/t-shirts/t-shirt 1.jpeg",
                 "variants": [
@@ -1590,6 +1679,7 @@ artists = [
                 "category": "hoodies",
                 "description": "Sample hoodies merchandise for Lorde.",
                 "price": 79.99,
+                "cost_price": 35.00,
                 "stock": 15,
                 "image": "images/artists/lorde/merch/hoodies/hoodie 1.jpeg",
                 "variants": [
@@ -1607,6 +1697,7 @@ artists = [
                 "category": "hats",
                 "description": "Sample hats merchandise for Lorde.",
                 "price": 29.99,
+                "cost_price": 12.00,
                 "stock": 12,
                 "image": "images/artists/lorde/merch/hats/hat 1.jpeg",
                 "variants": [
@@ -1625,6 +1716,7 @@ artists = [
                 "category": "vinyl",
                 "description": "Sample vinyl merchandise for Lorde.",
                 "price": 49.99,
+                "cost_price": 24.00,
                 "stock": 10,
                 "image": "images/artists/lorde/merch/vinyl/vinyl 1.jpeg",
                 "variants": [
@@ -1643,6 +1735,7 @@ artists = [
                 "category": "artwork",
                 "description": "Sample artwork merchandise for Lorde.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 25,
                 "image": "images/artists/lorde/merch/artwork/art 1.jpeg",
                 "variants": [
@@ -1658,6 +1751,7 @@ artists = [
                 "category": "tote-bags",
                 "description": "Sample tote bags merchandise for Lorde.",
                 "price": 24.99,
+                "cost_price": 10.00,
                 "stock": 18,
                 "image": "images/artists/lorde/merch/tote-bags/tote 1.jpeg",
                 "variants": [{"id": "94-V01", "colour": "Natural", "stock": 18}],
@@ -1669,6 +1763,7 @@ artists = [
                 "category": "sweatshirts",
                 "description": "Sample sweatshirts merchandise for Lorde.",
                 "price": 64.99,
+                "cost_price": 28.00,
                 "stock": 14,
                 "image": "images/artists/lorde/merch/sweatshirts/sweatshirt 1.jpeg",
                 "variants": [
@@ -1686,6 +1781,7 @@ artists = [
                 "category": "accessories",
                 "description": "Sample accessories merchandise for Lorde.",
                 "price": 9.99,
+                "cost_price": 3.00,
                 "stock": 40,
                 "image": "images/artists/lorde/merch/accessories/stickers 1.jpeg",
                 "variants": [{"id": "96-V01", "option": "Sticker pack", "stock": 40}],
