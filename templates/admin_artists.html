@@ -13,7 +13,7 @@
             <a class="shop-filter" href="{{ url_for('admin_artist_form') }}">Add Artist</a>
         </div>
 
-        {# display feedback after an admin action #}
+        <!-- display feedback after an admin action -->
         {% for message in get_flashed_messages() %}
             <p class="cart-notice">{{ message }}</p>
         {% endfor %}
@@ -30,7 +30,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {# display each artist with their current status #}
+                        <!-- display each artist with their current status -->
                         {% for artist in artists %}
                             <tr>
                                 <td>{{ artist.name }}</td>
@@ -43,12 +43,12 @@
                                             Edit
                                         </a>
 
-                                        {# confirm before archiving or restoring an artist #}
+                                        <!-- confirm before archiving or restoring an artist -->
                                         <form method="post"
                                               action="{{ url_for('admin_archive', kind='artists', record_id=artist.id) }}"
                                               class="admin-action-form"
                                               onsubmit="return confirm('Change this artist archive status? This also hides their products from the shop.')">
-                                            {# protect the request and send the new archive status #}
+                                            <!-- protect the request and send the new archive status -->
                                             <input type="hidden" name="csrf_token" value="{{ session.admin_csrf }}">
                                             <input type="hidden" name="archived" value="{{ 0 if artist.archived else 1 }}">
 
