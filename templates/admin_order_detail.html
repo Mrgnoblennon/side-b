@@ -36,9 +36,11 @@
                     {% endfor %}
                     <hr>
                     <p>
-                        Total sale price <strong>${{ "%.2f"|format(order.total_cents / 100) }}</strong>
+                        Total sale price (revenue) <strong>${{ "%.2f"|format(order.total_cents / 100) }}</strong>
                     </p>
                     <p>Total cost price <strong>${{ "%.2f"|format(order.cost_cents / 100) }}</strong></p>
+                    <!-- subtract product costs from sale revenue -->
+                    <p>Gross profit <strong>${{ "%.2f"|format((order.total_cents - order.cost_cents) / 100) }}</strong></p>
                 </section>
                 <aside class="cart-summary">
                     <h2>Customer</h2>
