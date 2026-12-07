@@ -232,7 +232,11 @@ def cart_details():
         # add the cost of this item to the subtotal
         subtotal += price * quantity
         # combine the selected option details into a label
-        label = " · ".join(str(variant[k]) for k in ("size", "colour", "edition", "fit", "finish", "option") if variant and variant.get(k))
+        labels = []
+        for key in ("size", "colour", "edition", "fit", "finish", "option"):
+            if variant and variant.get(key):
+                labels.append(str(variant[key]))
+        label = " · ".join(labels)
         # add the product details and total to the cart items
         items.append({"product": product, "variant": variant, "variant_label": label,
                       "quantity": quantity, "stock": stock, "line_total": price * quantity,
@@ -331,11 +335,18 @@ def update_cart():
     # retrieve the current cart from the session
     cart = list(session.get("cart", []))
     # find cart entries matching the product and option
-    matching = [item for item in cart if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id]
+    matching = []
+    for item in cart:
+        if str(item["product_id"]) == product_id and str(item.get("variant_id", "")) == variant_id:
+            matching.append(item)
     if not matching:
         abort(404)
     if quantity == 0:
-        cart = [item for item in cart if item not in matching]
+        remaining = []
+        for item in cart:
+            if item not in matching:
+                remaining.append(item)
+        cart = remaining
     # update the quantity if enough stock is available
     elif 1 <= quantity <= stock:
         matching[0]["quantity"] = quantity
@@ -508,12 +519,21 @@ def admin_products():
     products = get_products(include_archived=True)
     for product in products:
         # calculate the total stock across product options
-        product["available_stock"] = sum(int(v["stock"]) for v in product["variants"]) if product["variants"] else int(product["stock"])
+        if product["variants"]:
+            product["available_stock"] = 0
+            for variant in product["variants"]:
+                product["available_stock"] += int(variant["stock"])
+        else:
+            product["available_stock"] = int(product["stock"])
     # get the search term from the url
     query = request.args.get("q", "").strip()
     # filter products by name or artist
     if query:
-        products = [p for p in products if query.casefold() in p["name"].casefold() or query.casefold() in p["artist"].casefold()]
+        filtered = []
+        for product in products:
+            if query.casefold() in product["name"].casefold() or query.casefold() in product["artist"].casefold():
+                filtered.append(product)
+        products = filtered
     return render_template("admin_products.html", products=products, query=query)
 
 
@@ -536,9 +556,13 @@ def admin_edit_product(product_id):
         if not hmac.compare_digest(request.form.get("csrf_token", ""), session.get("admin_csrf", "")):
             abort(403)
         # collect the submitted form values
-        fields = {key: request.form.get(key, "") for key in ("name", "category", "description", "colour", "price", "stock")}
+        fields = {}
+        for key in ("name", "category", "description", "colour", "price", "stock"):
+            fields[key] = request.form.get(key, "")
         # store the existing stock for each product option
-        variant_stock = {str(v["id"]): str(v["stock"]) for v in product["variants"]}
+        variant_stock = {}
+        for variant in product["variants"]:
+            variant_stock[str(variant["id"])] = str(variant["stock"])
         try:
             # use the artist and selected category for the image folder
             folder = product_image_folder(product["artist_id"], fields["category"])
@@ -698,9 +722,14 @@ def admin_artist_form(artist_id=None):
             # get the images selected for removal
             removed = set(request.form.getlist("remove_gallery"))
             # keep gallery images that have not been removed
-            gallery = [path for path in existing_gallery if path not in removed]
+            gallery = []
+            for path in existing_gallery:
+                if path not in removed:
+                    gallery.append(path)
             # add newly uploaded images to the gallery
-            gallery.extend(store_image(upload, folder=f"{folder}/gallery") for upload in request.files.getlist("gallery") if upload.filename)
+            for upload in request.files.getlist("gallery"):
+                if upload.filename:
+                    gallery.append(store_image(upload, folder=f"{folder}/gallery"))
             fields["gallery"] = gallery
             # save the new or updated artist to the database
             saved_id = save_artist(fields, artist_id)
