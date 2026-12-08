@@ -1,5 +1,5 @@
 # import flask class
-from flask import Flask, render_template, url_for, request, abort, session, redirect, flash
+from flask import send_from_directory, Flask, render_template, url_for, request, abort, session, redirect, flash
 import os
 import hmac
 import secrets
@@ -40,6 +40,12 @@ cloudinary.config(
 
 
 from seed_data import artists as sample_artists, orders as sample_orders
+
+# serve crawler instructions at the website root
+@app.route("/robots.txt")
+def robots():
+    return send_from_directory(app.root_path, "robots.txt")
+
 
 @app.route("/")
 # define route function that will handle reququests
