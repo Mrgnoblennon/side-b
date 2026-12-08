@@ -55,6 +55,10 @@ The dashboard lets you view orders, customer details, revenue, costs and gross p
 
 For deployment, install dependencies from `requirements.txt` and use `gunicorn app:app` as the start command.
 
+## AI Acknowledgement
+
+ChatGPT was used throughout the development of SIDE B to assist with ideas, direction, debugging, troubleshooting, database implementation and improving website design and functionality.
+
 ## Disclaimer
 
 SIDE B. is an unofficial demo storefront and is not affiliated with or endorsed by the featured artists including the video on the homescreen. Its for education purposes, take it easy!
