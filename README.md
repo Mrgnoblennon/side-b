@@ -57,4 +57,4 @@ For deployment, install dependencies from `requirements.txt` and use `gunicorn a
 
 ## Disclaimer
 
-SIDE B. is an unofficial demo storefront and is not affiliated with or endorsed by the featured artists.
+SIDE B. is an unofficial demo storefront and is not affiliated with or endorsed by the featured artists including the video on the homescreen. Its for education purposes, take it easy!
