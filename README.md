@@ -1,103 +1,60 @@
-
 # SIDE B.
 
-**Discover the sound. Explore the artist.**
+SIDE B. is an unofficial music and merchandise website for exploring artists, reading about their backgrounds and browsing their merch. The shop includes a working cart, checkout and admin dashboard. All purchases are simulated — no real payments are taken.
 
-SIDE B. is a full-stack music discovery and merchandise platform developed for CST150 Web Technologies Project 3 at SAE.
+Built with HTML, CSS, JavaScript, Python (Flask), Jinja and SQLite. Images are hosted on Cloudinary.
 
-The website combines detailed artist profiles, music discovery and an online shopping experience.
+## Getting started
 
-## Project Overview
+You will need Python 3 and pip installed. Download or clone the repository and open a terminal in the project folder.
 
-SIDE B. allows visitors to explore a growing collection of musicians, discover their music and browse artist-related merchandise.
-
-Each artist has a dedicated profile featuring their background, musical identity, releases, Spotify integration and merchandise collection.
-
-The platform is designed to support multiple artists through a database-driven system rather than hardcoded individual artist pages.
-
-### Initial Example Artists
-
-- Tame Impala
-- Mac DeMarco
-- Sticky Fingers
-
-These artists are initial placeholders. The platform will support additional artists through its database.
-
-## Core Features
-
-- **Homepage:** Featured artists and merchandise collections.
-- **Artist Profiles:** Biographies, musical backgrounds, releases and images.
-- **Spotify Integration:** Embedded music for artist discovery (planned).
-- **Product Catalogue:** At least 10 database-driven products.
-- **Shopping Cart:** Add products, update quantities and remove items.
-- **Checkout:** Collect customer details and record simulated purchases.
-- **Order Confirmation:** Display completed transaction information.
-- **Admin Dashboard:** View orders, customers and financial information.
-- **Responsive Design:** Support desktop, tablet and mobile devices.
-
-## Technology Stack
-
-| Component | Technology |
-|-----------|------------|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python Flask, Jinja2 |
-| Database | SQLite |
-| Music Integration | Spotify Embeds (planned) |
-
-## Merchandise
-
-SIDE B. will support a flexible merchandise catalogue capable of representing:
-
-- Digital products
-- Simulated physical products
-- A combination of both
-
-The final product format is pending lecturer clarification.
-
-All transactions will be simulated. No real payments will be processed.
-
-## Planned Project Structure
-
-```text
-side-b/
-├── app.py
-├── database.py
-├── requirements.txt
-├── README.md
-├── templates/
-│   ├── index.html
-│   ├── artists.html
-│   ├── artist.html
-│   ├── product.html
-│   ├── cart.html
-│   ├── checkout.html
-│   └── admin.html
-└── static/
-    ├── css/
-    │   └── style.css
-    ├── js/
-    │   └── main.js
-    └── images/
+```bash
+python3 -m pip install -r requirements.txt
+python3 app.py
 ```
 
-## Development Approach
+Open http://localhost:5001 in your browser.
 
-The website will use a database-driven structure to support multiple artists.
+On Windows, use `python` instead of `python3` if needed.
 
-Rather than creating separate HTML files for each artist, SIDE B. will use reusable Flask routes and Jinja2 templates.
+The SQLite database is created and populated with sample artists, products and orders on the first run. No separate database installation is required.
 
-Example artist URLs:
+## Using the website
 
-- `/artists/tame-impala`
-- `/artists/mac-demarco`
-- `/artists/sticky-fingers`
+- Browse artists and their merchandise, or visit the shop to filter products.
+- Select a product, choose an option if required and add it to your cart.
+- Update quantities or remove items in the cart.
+- Enter your details at checkout to complete a simulated order.
+- Switch between light and dark mode using the theme control.
 
-New artists can be added to the database without creating additional page templates.
+## Admin dashboard
 
-## Project Status
+To enable admin access locally on macOS or Linux, set a password before starting the app:
 
-**Planning and initial development.**
+```bash
+export SIDE_B_ADMIN_PASSWORD="your-own-password"
+python3 app.py
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:SIDE_B_ADMIN_PASSWORD = "your-own-password"
+python app.py
+```
+
+Visit http://localhost:5001/admin/login and enter the password you set.
+
+The dashboard lets you view orders, customer details, revenue, costs and gross profit, as well as manage artists, products, categories and stock.
+
+## Environment variables
+
+- `SIDE_B_ADMIN_PASSWORD` — required for admin access.
+- `SIDE_B_SECRET_KEY` — set a unique, random secret for deployed instances.
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` — required for uploading new images through the admin dashboard. Existing hosted images do not require these credentials to display.
+
+For deployment, install dependencies from `requirements.txt` and use `gunicorn app:app` as the start command.
 
 ## Disclaimer
 
-SIDE B. is an unofficial educational project and is not affiliated with or endorsed by any featured artist or Spotify.
+SIDE B. is an unofficial demo storefront and is not affiliated with or endorsed by the featured artists.
