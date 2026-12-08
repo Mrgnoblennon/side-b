@@ -61,23 +61,25 @@
                                 <option value="" selected disabled>-- No option selected --</option>
                                 <!-- list product options and disable unavailable variants -->
                                 {% for variant in product.variants %}
-                                    <option value="{{ variant.id }}"
-                                data-stock="{{ variant.stock | default(0) }}"
-                                {% if variant.stock | default(0) | int <= 0 %}disabled{% endif %}>
+                                    <option 
+                                        value="{{ variant.id }}"
+                                        data-stock="{{ variant.stock | default(0) }}"
+                                        {% if variant.stock | default(0) | int <= 0 %}disabled{% endif %}
+                                    >
                                     {% if variant.size %}
                                         {{ variant.size }}
                                     {% endif %}
                                     {% if variant.edition %}
-                                        · {{ variant.edition }}
+                                        {{ variant.edition }}
                                     {% endif %}
                                     {% if variant.fit %}
-                                        · {{ variant.fit }}
+                                        {{ variant.fit }}
                                     {% endif %}
                                     {% if variant.finish %}
-                                        · {{ variant.finish }}
+                                        {{ variant.finish }}
                                     {% endif %}
                                     {% if variant.option %}
-                                        · {{ variant.option }}
+                                        {{ variant.option }}
                                     {% endif %}
                                     {% if variant.stock | default(0) | int <= 0 %}
                                         (Out of stock)
@@ -98,7 +100,8 @@
                                value="1"
                                min="1"
                                max="{{ product.stock | default(0) }}"
-                               readonly>
+                               readonly
+                            >
                             <button type="button" id="increaseQuantity">+</button>
                         </div>
                     </div>

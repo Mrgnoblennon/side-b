@@ -1,4 +1,3 @@
-"""SIDE B. SQLite product catalogue. Run 'python3 database.py' to initialise."""
 import json
 import sqlite3
 from pathlib import Path
@@ -143,7 +142,6 @@ def archive_category(name, archived):
 
 def place_order(customer, cart):
     # save an order and update stock
-    """Validate stock and write an order atomically. Returns its new ID."""
     from decimal import Decimal
     # reject checkout if the cart is empty
     if not cart:
@@ -240,7 +238,6 @@ def load_order(order_id):
 
 def seed_products(artists):
     # populate the initial product catalogue
-    """Import sample products once; never overwrite later DB edits."""
     initialise_database()
     with connect() as db:
         if db.execute("SELECT COUNT(*) FROM products").fetchone()[0]:
@@ -317,7 +314,6 @@ def order_stats():
 
 def update_product(product_id, fields, variant_stock):
     # update product details and variant stock
-    """Persist editable product fields and stock in a single transaction."""
     from decimal import Decimal, InvalidOperation
     try:
         name = fields["name"].strip()
@@ -357,7 +353,6 @@ def update_product(product_id, fields, variant_stock):
 
 def seed_artists(catalogue):
     # populate the initial artist catalogue
-    """One-time, non-destructive migration of existing artist dictionaries."""
     initialise_database()
     with connect() as db:
         for artist in catalogue:
@@ -453,7 +448,6 @@ def create_product(fields):
 
 def add_product_variant(product_id, fields):
     # add a product option
-    """Add a stock-tracked option; retain existing variants for order history."""
     from uuid import uuid4
     try:
         stock = int(fields.get("stock", ""))
@@ -485,7 +479,6 @@ def add_product_variant(product_id, fields):
 
 def edit_product_variant(product_id, variant_id, fields):
     # update an existing product option
-    """Edit an existing option without changing its ID or historical order references."""
     try:
         stock = int(fields.get("stock", ""))
         if stock < 0:

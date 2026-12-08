@@ -1,4 +1,4 @@
-# side b. sample artist catalogue (aud). replace sample prices and stock as needed.
+# seed data previously used as database
 artists = [
     {
         "id": 1,
